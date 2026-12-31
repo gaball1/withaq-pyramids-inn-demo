@@ -971,6 +971,21 @@ body.route-home .hdr{padding-top:40px}
   body{padding-bottom:0}
 }
 
+/* ================= uniform chrome: notice under the pill on every page,
+   and every page clears the floating capsule bar ================= */
+main{padding-top:86px}
+body.route-home main{padding-top:86px}
+body.route-home .hdr{padding-top:10px}
+@media(min-width:820px){
+  main{padding-top:98px}
+  body.route-home main{padding-top:98px}
+  body.route-home .hdr{padding-top:10px}
+}
+@media(max-width:819px){
+  body{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+  .sitefoot{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body>
@@ -5179,11 +5194,6 @@ tourCard = function (x) {
     var oldH = document.querySelector("body > .hdr"); if (oldH) oldH.remove();
     var hd = document.querySelector("#app .hdr");
     if (hd) document.body.insertBefore(hd, document.body.firstChild);
-    /* home: the demo notice sits under the hero so the pill never covers it */
-    if (S.route === "home") {
-      var db = document.querySelector("#app main .demobar"), hero = document.querySelector("#app main .hero");
-      if (db && hero && db.nextElementSibling === hero) hero.parentNode.insertBefore(db, hero.nextSibling);
-    }
     var sheet = document.querySelector(".menu-sheet"); if (sheet) sheet.remove();
     if (S.menuOpen) document.body.insertAdjacentHTML("beforeend", menuHTML());
     decorateCards();
