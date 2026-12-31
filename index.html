@@ -4446,6 +4446,8 @@ document.addEventListener("DOMContentLoaded", function () {
       '<a class="btn gold sm" href="#/rooms" data-go="rooms">' + t("book_now") + "</a></div>" +
       "</div></header>";
   };
+  /* tab labels shorter than the nav labels, so 5 tabs fit at 360px */
+  var TAB_LABEL = { es: { rooms: "Cuartos" }, pt: { rooms: "Quartos" }, ru: { rooms: "Номера" } };
   tabbar = function () {
     var items = [["home", ["home"]], ["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]],
                  ["packages", ["packages", "package"]], ["more", ["more", "shore", "train", "faq", "contact", "offers", "blog", "cruise", "transfers", "plan", "dest", "gallery", "bookings"]]];
@@ -4459,7 +4461,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var on = it[1].indexOf(S.route) > -1;
       h += '<a href="#/' + it[0] + '" data-go="' + it[0] + '" class="' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : "") + '>' +
         '<span class="ti"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">' + icons[it[0]] + "</svg></span>" +
-        "<span>" + t("nav_" + it[0]) + "</span></a>";
+        "<span>" + ((TAB_LABEL[S.lang] && TAB_LABEL[S.lang][it[0]]) || t("nav_" + it[0])) + "</span></a>";
     });
     return h + "</nav>";
   };
