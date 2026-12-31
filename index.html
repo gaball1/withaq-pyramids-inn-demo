@@ -571,6 +571,38 @@ body:has(.holdbar) .fab{bottom:132px}
   .transferrow>.btn{flex:0 0 100%}
 }
 
+/* ============ v5: tour / package page order ============ */
+.tphead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tpmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tpbar{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.tpp{text-align:end}
+.tpp span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);display:block}
+.tpp b{font-family:var(--serif);font-size:24px;line-height:1.1}
+.tpp small{font-size:10px;color:var(--muted2)}
+.tpbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tpgallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:18px}
+.tpgallery .gcell{border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.tpgallery .gcell.big{grid-row:span 2;aspect-ratio:auto}
+.tpgallery img{width:100%;height:100%;object-fit:cover}
+@media (max-width:700px){.tpgallery{grid-template-columns:1fr 1fr}.tpgallery .gcell.big{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}.tpbar{align-items:flex-start;width:100%}.tpp{text-align:start}}
+.factrow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.factrow span{color:var(--muted2)}
+.factrow b{text-align:end;font-weight:600}
+.occtable{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;margin-top:12px}
+.occrow,.occhead{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;padding:11px 14px;font-size:12.5px;border-bottom:1px solid var(--line)}
+.occrow:last-child{border-bottom:0}
+.occrow b{text-align:end;font-weight:600}
+.occhead{background:var(--paper2);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--line)}
+.occhead i{text-align:end;font-style:normal}
+.notebox{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12px;color:var(--muted2);background:rgba(255,255,255,.5)}
+.revs{display:grid;gap:10px}
+.rev{border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px 15px}
+.rv-top{display:flex;align-items:center;gap:9px;font-size:12px}
+.rv-top span{color:var(--muted2)}
+.rv-top .stars{margin-inline-start:auto;font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.1em}
+.rev p{font-size:12.5px;color:rgba(16,28,25,.78);margin-top:7px;line-height:1.55}
+.toolsrow{display:flex;gap:8px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -1491,6 +1523,93 @@ I18N.pt = {
       contact_hotel: "O hotel",
       search_ph: "Buscar passeios, pacotes, lugares", search_empty: "Ainda não há nada com isso.", search_h: "Buscar",
       search_all: "Tudo" }
+  };
+  for (var l in X) { if (!I18N[l]) I18N[l] = { dir: "ltr" }; for (var k in X[l]) I18N[l][k] = X[l][k]; }
+})();
+
+/* WITHAQ demo — tour page field labels, eight languages */
+(function () {
+  var X = {
+    en: { tp_inquire: "Inquire booking", tp_options: "Additional options", tp_guide_langs: "Guide languages", tp_notes: "Notes",
+      tp_occupancy: "Price by occupancy", tp_single: "Single", tp_double: "Double or triple", tp_stars: "{n}-star hotel",
+      tp_children: "Children policy", tp_children_a: "0 to 5 years free, airfare only. 6 to 11 years 50% sharing the parents' room.",
+      tp_payment: "Payment", tp_payment_a: "Full payment online in the live site. Here nothing is charged.",
+      tp_holiday: "New Year, Easter and Christmas: +40% on the rate.",
+      tp_map: "Route map", tp_pdf: "PDF fact sheet", tp_pdf_note: "In the live site this downloads a one-page PDF.",
+      tp_share: "Share", tp_shared: "Link copied.", tp_itinerary: "Itinerary", tp_highlights: "Highlights",
+      tp_reviews: "Reviews", tp_related: "You may also like", tp_meals: "Meals", tp_day: "Day {n}",
+      tp_ask: "Ask reception about this", tp_rev1: "The guide was early, the car cool and the whole morning ran on time.",
+      tp_rev2: "We booked the night before and it still worked. Worth the early start." },
+    ar: { tp_inquire: "استفسار وحجز", tp_options: "خيارات إضافية", tp_guide_langs: "لغات المرشد", tp_notes: "ملاحظات",
+      tp_occupancy: "السعر حسب الإشغال", tp_single: "فردي", tp_double: "مزدوج أو ثلاثي", tp_stars: "فندق {n} نجوم",
+      tp_children: "سياسة الأطفال", tp_children_a: "من ٠ لـ٥ سنين مجانًا بس سعر الطيران. من ٦ لـ١١ سنة ٥٠٪ في غرفة الأهل.",
+      tp_payment: "الدفع", tp_payment_a: "في الموقع الحقيقي الدفع كامل أونلاين. هنا مفيش أي مبلغ بيتخصم.",
+      tp_holiday: "رأس السنة وعيد الفصح والكريسماس: +٤٠٪ على السعر.",
+      tp_map: "خريطة المسار", tp_pdf: "ملف PDF بالتفاصيل", tp_pdf_note: "في الموقع الحقيقي بينزّل صفحة PDF.",
+      tp_share: "مشاركة", tp_shared: "اللينك اتنسخ.", tp_itinerary: "البرنامج", tp_highlights: "أهم الحاجات",
+      tp_reviews: "تقييمات", tp_related: "ممكن يعجبك كمان", tp_meals: "الوجبات", tp_day: "اليوم {n}",
+      tp_ask: "اسأل الاستقبال عن الرحلة", tp_rev1: "المرشد وصل بدري، والعربية مكيفة، والصباح كله مشي في وقته.",
+      tp_rev2: "حجزنا ليلة قبلها ونفع. يستاهل تصحى بدري." },
+    fr: { tp_inquire: "Demander une réservation", tp_options: "Options supplémentaires", tp_guide_langs: "Langues du guide", tp_notes: "Notes",
+      tp_occupancy: "Prix selon l'occupation", tp_single: "Individuel", tp_double: "Double ou triple", tp_stars: "Hôtel {n} étoiles",
+      tp_children: "Politique enfants", tp_children_a: "0 à 5 ans gratuit, vol seulement. 6 à 11 ans 50% en chambre parentale.",
+      tp_payment: "Paiement", tp_payment_a: "Sur le site réel, paiement intégral en ligne. Ici rien n'est débité.",
+      tp_holiday: "Nouvel An, Pâques et Noël : +40% sur le tarif.",
+      tp_map: "Carte du parcours", tp_pdf: "Fiche PDF", tp_pdf_note: "Sur le site réel, télécharge une fiche d'une page.",
+      tp_share: "Partager", tp_shared: "Lien copié.", tp_itinerary: "Programme", tp_highlights: "Points forts",
+      tp_reviews: "Avis", tp_related: "Vous aimerez aussi", tp_meals: "Repas", tp_day: "Jour {n}",
+      tp_ask: "Demander à la réception", tp_rev1: "Le guide était en avance, la voiture climatisée, et la matinée a tenu ses horaires.",
+      tp_rev2: "Réservé la veille, et tout a fonctionné. Le réveil tôt valait la peine." },
+    de: { tp_inquire: "Anfrage senden", tp_options: "Zusätzliche Optionen", tp_guide_langs: "Guidensprachen", tp_notes: "Hinweise",
+      tp_occupancy: "Preis nach Belegung", tp_single: "Einzel", tp_double: "Doppel oder Dreibett", tp_stars: "{n}-Sterne-Hotel",
+      tp_children: "Kinderregelung", tp_children_a: "0 bis 5 Jahre gratis, nur Flug. 6 bis 11 Jahre 50% im Zimmer der Eltern.",
+      tp_payment: "Zahlung", tp_payment_a: "Auf der echten Seite volle Zahlung online. Hier wird nichts belastet.",
+      tp_holiday: "Silvester, Ostern und Weihnachten: +40% auf den Preis.",
+      tp_map: "Routenkarte", tp_pdf: "PDF-Datenblatt", tp_pdf_note: "Auf der echten Seite lädt eine einseitige PDF.",
+      tp_share: "Teilen", tp_shared: "Link kopiert.", tp_itinerary: "Ablauf", tp_highlights: "Höhepunkte",
+      tp_reviews: "Bewertungen", tp_related: "Das könnte Ihnen gefallen", tp_meals: "Mahlzeiten", tp_day: "Tag {n}",
+      tp_ask: "Rezeption fragen", tp_rev1: "Der Guide war früh, das Auto kühl, und der ganze Vormittag lief nach Plan.",
+      tp_rev2: "Am Vorabend gebucht, hat trotzdem geklappt. Das frühe Aufstehen lohnt." },
+    es: { tp_inquire: "Consultar reserva", tp_options: "Opciones adicionales", tp_guide_langs: "Idiomas del guía", tp_notes: "Notas",
+      tp_occupancy: "Precio por ocupación", tp_single: "Individual", tp_double: "Doble o triple", tp_stars: "Hotel {n} estrellas",
+      tp_children: "Política de niños", tp_children_a: "0 a 5 años gratis, solo el vuelo. 6 a 11 años 50% en la habitación de los padres.",
+      tp_payment: "Pago", tp_payment_a: "En el sitio real, pago completo en línea. Aquí no se cobra nada.",
+      tp_holiday: "Año Nuevo, Pascua y Navidad: +40% sobre la tarifa.",
+      tp_map: "Mapa de la ruta", tp_pdf: "Ficha PDF", tp_pdf_note: "En el sitio real descarga una ficha de una página.",
+      tp_share: "Compartir", tp_shared: "Enlace copiado.", tp_itinerary: "Itinerario", tp_highlights: "Lo mejor",
+      tp_reviews: "Opiniones", tp_related: "También te puede gustar", tp_meals: "Comidas", tp_day: "Día {n}",
+      tp_ask: "Pregunta en recepción", tp_rev1: "El guía llegó antes, el coche frío y toda la mañana salió a tiempo.",
+      tp_rev2: "Reservamos la noche anterior y funcionó igual. Vale la pena madrugar." },
+    it: { tp_inquire: "Richiedi prenotazione", tp_options: "Opzioni aggiuntive", tp_guide_langs: "Lingue della guida", tp_notes: "Note",
+      tp_occupancy: "Prezzo per occupazione", tp_single: "Singola", tp_double: "Doppia o tripla", tp_stars: "Hotel {n} stelle",
+      tp_children: "Politica bambini", tp_children_a: "0-5 anni gratis, solo volo. 6-11 anni 50% in camera con i genitori.",
+      tp_payment: "Pagamento", tp_payment_a: "Sul sito reale pagamento completo online. Qui non viene addebitato nulla.",
+      tp_holiday: "Capodanno, Pasqua e Natale: +40% sulla tariffa.",
+      tp_map: "Mappa del percorso", tp_pdf: "Scheda PDF", tp_pdf_note: "Sul sito reale scarica una scheda di una pagina.",
+      tp_share: "Condividi", tp_shared: "Link copiato.", tp_itinerary: "Programma", tp_highlights: "In evidenza",
+      tp_reviews: "Recensioni", tp_related: "Potrebbe piacerti anche", tp_meals: "Pasti", tp_day: "Giorno {n}",
+      tp_ask: "Chiedi alla reception", tp_rev1: "La guida è arrivata prima, l'auto fresca e la mattina è filata via in orario.",
+      tp_rev2: "Prenotato la sera prima e ha funzionato lo stesso. Vale la sveglia presto." },
+    ru: { tp_inquire: "Запросить бронь", tp_options: "Дополнительные опции", tp_guide_langs: "Языки гида", tp_notes: "Примечания",
+      tp_occupancy: "Цена по размещению", tp_single: "Одноместное", tp_double: "Двух- или трёхместное", tp_stars: "Отель {n} звёзд",
+      tp_children: "Правила для детей", tp_children_a: "0–5 лет бесплатно, только перелёт. 6–11 лет 50% в номере родителей.",
+      tp_payment: "Оплата", tp_payment_a: "На настоящем сайте полная оплата онлайн. Здесь ничего не списывается.",
+      tp_holiday: "Новый год, Пасха и Рождество: +40% к цене.",
+      tp_map: "Карта маршрута", tp_pdf: "PDF-описание", tp_pdf_note: "На настоящем сайте скачивает одну страницу PDF.",
+      tp_share: "Поделиться", tp_shared: "Ссылка скопирована.", tp_itinerary: "Программа", tp_highlights: "Главное",
+      tp_reviews: "Отзывы", tp_related: "Вам может понравиться", tp_meals: "Питание", tp_day: "День {n}",
+      tp_ask: "Спросить на ресепшене", tp_rev1: "Гид приехал раньше, машина прохладная, и всё утро шло по времени.",
+      tp_rev2: "Забронировали вечером накануне, всё сработало. Рано вставать стоило." },
+    pt: { tp_inquire: "Consultar reserva", tp_options: "Opções adicionais", tp_guide_langs: "Idiomas do guia", tp_notes: "Notas",
+      tp_occupancy: "Preço por ocupação", tp_single: "Individual", tp_double: "Duplo ou triplo", tp_stars: "Hotel {n} estrelas",
+      tp_children: "Política para crianças", tp_children_a: "0 a 5 anos grátis, só o voo. 6 a 11 anos 50% no quarto dos pais.",
+      tp_payment: "Pagamento", tp_payment_a: "No site real, pagamento total online. Aqui nada é cobrado.",
+      tp_holiday: "Ano Novo, Páscoa e Natal: +40% na tarifa.",
+      tp_map: "Mapa do percurso", tp_pdf: "Ficha em PDF", tp_pdf_note: "No site real baixa uma ficha de uma página.",
+      tp_share: "Compartilhar", tp_shared: "Link copiado.", tp_itinerary: "Roteiro", tp_highlights: "Destaques",
+      tp_reviews: "Avaliações", tp_related: "Você também pode gostar", tp_meals: "Refeições", tp_day: "Dia {n}",
+      tp_ask: "Pergunte na recepção", tp_rev1: "O guia chegou antes, o carro gelado e a manhã toda correu no horário.",
+      tp_rev2: "Reservamos na véspera e funcionou igual. Vale acordar cedo." }
   };
   for (var l in X) { if (!I18N[l]) I18N[l] = { dir: "ltr" }; for (var k in X[l]) I18N[l][k] = X[l][k]; }
 })();
@@ -3776,6 +3895,152 @@ document.addEventListener("DOMContentLoaded", function () {
   render = function () {
     _render();
     if (S.searchOpen && !document.querySelector(".search-sheet")) document.body.insertAdjacentHTML("beforeend", searchSheet());
+  };
+})();
+
+/* WITHAQ demo — tour and package pages in the emotours field order */
+(function () {
+  function hh(mins) {
+    var m = 8 * 60 + mins, h = Math.floor(m / 60), mm = m % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm;
+  }
+  function guides() { return "English · العربية · Français · Deutsch · Español · Italiano · Русский · Português"; }
+  function occTable(price) {
+    var stars = [5, 4, 3];
+    return '<div class="occtable">' + stars.map(function (s) {
+      var mult = s === 5 ? 1.15 : s === 4 ? 1 : 0.85;
+      return '<div class="occrow"><span>' + t("tp_stars", { n: s }) + "</span>" +
+        "<b>" + money(price * 1.6 * mult) + "</b><b>" + money(price * mult) + "</b></div>";
+    }).join("") +
+      '<div class="occhead"><span></span><i>' + t("tp_single") + "</i><i>" + t("tp_double") + "</i></div></div>";
+  }
+  function reviews() {
+    var rows = [["A.", "France", t("tp_rev1")], ["M.", "Germany", t("tp_rev2")]];
+    return rows.map(function (r) {
+      return '<div class="rev"><div class="rv-top"><b>' + r[0] + "</b><span>" + r[1] + '</span><i class="stars">★★★★★</i></div>' +
+        "<p>" + r[2] + "</p></div>";
+    }).join("");
+  }
+  function actionBar(price, act, id) {
+    return '<div class="tpbar"><div class="tpp"><span>' + t("from") + '</span><b>' + money(price) + "</b><small>" + t("per_person") + "</small></div>" +
+      '<div class="tpbtns">' + '<button class="btn" data-act="' + act + '" data-id="' + id + '">' + t("book_now") + "</button>" +
+      '<a class="btn ghost" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a></div></div>";
+  }
+  function factRow(a, b) {
+    return '<div class="factrow"><span>' + a + "</span><b>" + b + "</b></div>";
+  }
+
+  /* ---------- tour ---------- */
+  var _tour = VIEWS.tour;
+  VIEWS.tour = function (id) {
+    var x = tour(id);
+    var mid = Math.round(x.hours * 60 / 2), end = x.hours * 60;
+    var itin = [[hh(0), t("inc_pickup")], [hh(mid), L(x.name) + " · " + x.hours + "h"], [hh(end), t("inc_pickup")]].map(function (r) {
+      return '<div class="stop"><div class="tm">' + r[0] + "</div><div><b>" + esc(r[1]) + "</b></div></div>";
+    }).join("");
+    var opts = '<div class="ogroup"><div class="gl"><span>' + t("tp_options") + "</span><em>" + t("price_changes") + "</em></div>" +
+      '<div class="opts">' + DATA.tourOptions.map(function (g) {
+        return g.items.map(function (it) {
+          var on = S.tourSel && S.tourSel.id === x.id && S.tourSel[g.key] === it.id;
+          return '<button class="opt' + (on ? " on" : "") + '" data-act="tourOpt" data-key="' + g.key + '" data-id="' + it.id + '">' +
+            '<span class="rad"></span><span class="l">' + esc(L(it.label)) + "<span>" + esc(L(it.sub)) + "</span></span>" +
+            '<span class="r' + (it.price > 0 ? "" : " free") + '">' + (it.price > 0 ? "+ " + money(it.price) : t("free")) + "</span></button>";
+        }).join("");
+      }).join("") + "</div></div>";
+    var inc = ["inc_car", "inc_guide", "inc_pickup", "inc_water"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
+    var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
+    var related = DATA.tours.filter(function (y) { return y.id !== x.id && y.city === x.city; }).slice(0, 3).map(tourCard).join("");
+    var gallery = [x.img, x.city === "cairo" ? "hp01" : "d-aswan-philae", "hp08"].map(function (im, i) {
+      return '<div class="gcell' + (i === 0 ? " big" : "") + '"><img src="img/' + im + '.webp" alt=""></div>';
+    }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb"><a href="#/tours" data-go="tours">' + t("nav_tours") + "</a> / <b>" + esc(L(x.name)) + "</b></div></div>" +
+      '<div class="wrap mt16"><div class="tphead"><div><h1 style="font-size:clamp(26px,6.4vw,42px)">' + esc(L(x.name)) + "</h1>" +
+      '<div class="tpmeta"><span class="badge ok">' + x.hours + "h</span><span class=\"badge gold\">★ " + x.score + "</span>" +
+      '<span class="badge ok">' + esc(cityName(x.city)) + "</span></div></div>" + actionBar(x.price, "addTour", x.id) + "</div>" +
+      '<div class="tpgallery">' + gallery + "</div></div>" +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      '<p class="body">' + esc(L(x.desc)) + "</p>" +
+      factRow(t("tp_guide_langs"), guides()) +
+      factRow(t("duration"), x.hours + "h") +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_itinerary") + '</h3><div class="stops mt8">' + itin + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_options") + "</h3>" + opts +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_occupancy") + "</h3>" + occTable(x.price) +
+      '<h3 class="mt32" style="font-size:21px">' + t("included") + '</h3><div class="incs mt8">' + inc + "</div>" +
+      '<h3 class="mt20" style="font-size:21px">' + t("not_included") + '</h3><div class="incs mt8">' + exc + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_children") + '</h3><p class="body mt8">' + t("tp_children_a") + "</p>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_payment") + '</h3><p class="body mt8">' + t("tp_payment_a") + "</p>" +
+      '<div class="notebox mt16">' + t("tp_holiday") + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_reviews") + '</h3><div class="revs mt8">' + reviews() + "</div>" +
+      '<div class="toolsrow mt24"><button class="btn ghost sm" data-act="pdfNote">' + t("tp_pdf") + "</button>" +
+      '<button class="btn ghost sm" data-act="share">' + t("tp_share") + "</button>" +
+      '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent(L(x.name) + " Egypt") + '">' + t("tp_map") + "</a></div>" +
+      (S.pdfNote ? '<p class="small muted mt8">' + t("tp_pdf_note") + "</p>" : "") +
+      (S.shared ? '<p class="small mt8" style="color:var(--gold)">' + t("tp_shared") + "</p>" : "") +
+      "</div><aside class=\"sticky-side\"><div class=\"sidecard\">" +
+      '<div class="price-lg">' + money(x.price) + '</div><span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
+      '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("basket_add") + "</button>" +
+      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>" +
+      '<section class="sec"><div class="wrap"><div class="overline dark">' + t("tp_related") + '</div><div class="grid g3 mt12">' + related + "</div></div></section>";
+  };
+
+  /* ---------- package ---------- */
+  VIEWS.package = function (id) {
+    var p = DATA.packages.filter(function (x) { return x.id === id; })[0] || DATA.packages[0];
+    var cityTours = DATA.tours.filter(function (t2) { return t2.city === p.city; });
+    var days = [];
+    for (var d = 1; d <= p.days; d++) {
+      if (d === 1) days.push([t("tp_day", { n: d }), t("checkin") + " · " + cityName(p.city)]);
+      else if (d === p.days) days.push([t("tp_day", { n: d }), t("checkout") + " · " + cityName(p.city)]);
+      else {
+        var tt = cityTours[(d - 2) % Math.max(1, cityTours.length)];
+        days.push([t("tp_day", { n: d }), tt ? L(tt.name) + " · " + tt.hours + "h" : t("plan_free")]);
+      }
+    }
+    var itin = days.map(function (r) {
+      return '<div class="stop"><div class="tm">' + esc(r[0]) + "</div><div><b>" + esc(r[1]) + "</b></div></div>";
+    }).join("");
+    var inc = (p.incl || []).map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
+    var exc = ["exc_tickets", "exc_tips"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb"><a href="#/packages" data-go="packages">' + t("nav_packages") + "</a> / <b>" + esc(L(p.name)) + "</b></div></div>" +
+      '<div class="wrap mt16"><div class="tphead"><div><h1 style="font-size:clamp(26px,6.4vw,42px)">' + esc(L(p.name)) + "</h1>" +
+      '<div class="tpmeta"><span class="badge ok">' + t("pkg_days", { n: p.days, m: p.nights }) + '</span><span class="badge ok">' + esc(cityName(p.city)) + "</span></div></div>" +
+      actionBar(p.price, "addPkg", p.id) + "</div></div>" +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      '<p class="body">' + esc(L(p.desc)) + "</p>" +
+      factRow(t("tp_guide_langs"), guides()) +
+      factRow(t("duration"), t("pkg_days", { n: p.days, m: p.nights })) +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_itinerary") + '</h3><div class="stops mt8">' + itin + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_occupancy") + "</h3>" + occTable(p.price) +
+      '<h3 class="mt32" style="font-size:21px">' + t("included") + '</h3><div class="incs mt8">' + inc + "</div>" +
+      '<h3 class="mt20" style="font-size:21px">' + t("not_included") + '</h3><div class="incs mt8">' + exc + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_children") + '</h3><p class="body mt8">' + t("tp_children_a") + "</p>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_payment") + '</h3><p class="body mt8">' + t("tp_payment_a") + "</p>" +
+      '<div class="notebox mt16">' + t("tp_holiday") + "</div>" +
+      '<h3 class="mt32" style="font-size:21px">' + t("tp_reviews") + '</h3><div class="revs mt8">' + reviews() + "</div>" +
+      '<div class="toolsrow mt24"><button class="btn ghost sm" data-act="pdfNote">' + t("tp_pdf") + "</button>" +
+      '<button class="btn ghost sm" data-act="share">' + t("tp_share") + "</button></div>" +
+      (S.pdfNote ? '<p class="small muted mt8">' + t("tp_pdf_note") + "</p>" : "") +
+      "</div><aside class=\"sticky-side\"><div class=\"sidecard\">" +
+      '<div class="price-lg">' + t("pkg_from", { p: money(p.price) }) + '</div><span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
+      '<button class="btn full mt16" data-act="addPkg" data-id="' + p.id + '">' + t("basket_add") + "</button>" +
+      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>";
+  };
+
+  var _onClick = window.onClick;
+  window.onClick = function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) { _onClick(e); return; }
+    var act = el.getAttribute("data-act");
+    if (act === "pdfNote") { e.preventDefault(); S.pdfNote = true; render(); return; }
+    if (act === "share") {
+      e.preventDefault();
+      try { navigator.clipboard.writeText(location.href); } catch (err) {}
+      S.shared = true; render(); return;
+    }
+    _onClick(e);
   };
 })();
 
