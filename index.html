@@ -5381,6 +5381,16 @@ document.addEventListener("DOMContentLoaded", function () {
       "</div></div>";
   }
   window.searchSheet = searchSheet;
+  var SEARCH_CHIPS = {
+    en: ["pyramids", "room", "transfer", "cruise", "offer", "luxor"],
+    ar: ["الأهرامات", "غرفة", "توصيل", "كروز", "عرض", "الأقصر"],
+    fr: ["pyramides", "chambre", "transfert", "croisière", "offre", "louxor"],
+    de: ["Pyramiden", "Zimmer", "Transfer", "Kreuzfahrt", "Angebot", "Luxor"],
+    es: ["pirámides", "habitación", "traslado", "crucero", "oferta", "Luxor"],
+    it: ["piramidi", "camera", "transfer", "crociera", "offerta", "Luxor"],
+    ru: ["пирамиды", "номер", "трансфер", "круиз", "скидка", "Луксор"],
+    pt: ["pirâmides", "quarto", "transfere", "cruzeiro", "oferta", "Luxor"]
+  };
   VIEWS.search = function () {
     var q = (S.q || "").trim();
     return '<section class="wrap spage">' +
@@ -5389,7 +5399,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<input id="q" data-model3="q" placeholder="' + esc(t("search_ph")) + '" value="' + esc(S.q || "") + '" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="' + esc(t("search_lbl")) + '">' +
       '<button class="clr" data-act="clearQ" aria-label="' + tt("clear", "Clear") + '" style="display:' + (q ? "grid" : "none") + '">×</button></div>' +
       '<div id="sres">' + (q ? resultsHTML() : "") + "</div>" +
-      '<div class="schips" id="schips" style="display:' + (q ? "none" : "flex") + '">' + ["pyramids", "room", "transfer", "cruise", "offer", "luxor"].map(function (k) {
+      '<div class="schips" id="schips" style="display:' + (q ? "none" : "flex") + '">' + (SEARCH_CHIPS[S.lang] || SEARCH_CHIPS.en).map(function (k) {
         return '<button class="schip" data-act="searchChip" data-q="' + k + '">' + esc(tt("search_ph", "") ? k : k) + "</button>";
       }).join("") + "</div>" +
       "</section>";
