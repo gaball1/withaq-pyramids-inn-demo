@@ -731,6 +731,13 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 .tpgallery:has(.gcell.solo){grid-template-columns:1fr}
 .tpgallery .gcell.solo{aspect-ratio:16/9;grid-row:auto}
+.tpgallery{display:grid;grid-template-columns:1.9fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
+.tpgallery .gcell{min-width:0;aspect-ratio:16/11}
+.tpgallery .gcell.big{grid-column:1;grid-row:1 / span 2;aspect-ratio:auto}
+.tpgallery .gcell:nth-child(2){grid-column:2;grid-row:1}
+.tpgallery .gcell:nth-child(3){grid-column:2;grid-row:2}
+.tpgallery:has(.gcell.solo){grid-template-columns:1fr;grid-template-rows:auto}
+.tpgallery .gcell.solo{grid-column:1;grid-row:1;aspect-ratio:16/9}
 
 </style>
 </head>
