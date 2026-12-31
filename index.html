@@ -359,9 +359,11 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-
 .hero[data-light="dusk"] .hero-scrim{background:linear-gradient(180deg,rgba(70,30,10,.34) 0%,rgba(90,40,12,.22) 40%,rgba(20,12,8,.86) 100%)}
 .hero[data-light="night"] .hero-scrim{background:linear-gradient(180deg,rgba(6,12,26,.62) 0%,rgba(8,14,30,.5) 45%,rgba(4,8,16,.92) 100%)}
 .hero-in{position:relative;z-index:2}
-.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:7px;z-index:3}
-.hdot{width:7px;height:7px;border-radius:99px;background:rgba(248,243,234,.42);transition:width .3s,background .3s}
-.hdot.on{width:22px;background:var(--paper)}
+.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:6px;display:flex;gap:2px;z-index:3}
+.hdot{width:28px;height:28px;display:grid;place-items:center;background:none;border:0;padding:0}
+.hdot::before{content:"";width:7px;height:7px;border-radius:99px;background:rgba(248,243,234,.42);transition:width .3s,background .3s}
+.hdot.on::before{width:22px;background:var(--paper)}
+
 .harrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:99px;
   background:rgba(16,28,25,.34);color:var(--paper);display:grid;place-items:center;font-size:19px;line-height:1;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(248,243,234,.22)}
@@ -448,7 +450,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-
 .rl i{font-size:10.5px;color:var(--muted2);font-style:normal}
 .rr{margin-inline-start:auto;text-align:end;font-weight:600;font-size:12.5px;white-space:nowrap}
 .rr small{display:block;font-size:9.5px;color:var(--muted2);font-weight:400}
-.radd{width:22px;height:22px;border-radius:99px;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+.radd{width:26px;height:26px;border-radius:99px;background:var(--ink);color:var(--paper);display:grid;place-items:center;
   font-size:14px;line-height:1;flex:0 0 auto}
 .cargrid{display:grid;gap:10px}
 @media (min-width:720px){.cargrid{grid-template-columns:repeat(3,1fr)}}
@@ -852,7 +854,7 @@ body.route-home .hdr{padding-top:40px}
 .hp-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--ink);transition:background .18s}
 .hp-ic svg{width:21px;height:21px}
 .hp-ic:hover{background:rgba(16,28,25,.07)}
-.hp-brand{grid-column:2;justify-self:center;display:flex;align-items:center;gap:8px}
+.hp-brand{grid-column:2;justify-self:center;display:flex;align-items:center;gap:8px;padding:8px 6px;margin:-8px -6px}
 .hp-brand img{height:24px;width:auto}
 .hp-brand b{display:none}
 .hp-nav,.hp-lang,.hp-book{display:none}
@@ -2034,6 +2036,113 @@ I18N.pt = {
   });
 })();
 
+/* WITHAQ demo — itinerary stop names, Arabic */
+var ITIN_T = {
+  ar: {
+  "Al-Muizz Street, Fatimid Cairo": "شارع المعز، القاهرة الفاطمية",
+  "Alabaster workshop, West Bank": "ورشة الألاباستر، البر الغربي",
+  "Amr Ibn al-As Mosque": "جامع عمرو بن العاص",
+  "Anfushi fish market": "سوق السمك في الأنفوشي",
+  "Antiquities museum inside the library": "متحف الآثار جوه المكتبة",
+  "Aswan High Dam": "السد العالي",
+  "Aswan market": "سوق أسوان",
+  "Avenue of Sphinxes": "طريق الكباش",
+  "Bab Zuweila & the tentmakers' street": "باب زويلة وشارع الخيامية",
+  "Babylon Fort, photo stop": "حصن بابليون، وقفة تصوير",
+  "Ben Ezra Synagogue": "معبد بن عزرا",
+  "Bibliotheca Alexandrina": "مكتبة الإسكندرية",
+  "Boat across the Nile": "مركب عبر النيل",
+  "Boat to Agilkia Island": "مركب لجزيرة أجيليكا",
+  "Catacombs of Kom el-Shoqafa": "مقابر كوم الشقافة",
+  "Church of Saints Sergius & Bacchus": "كنيسة سرجيوس وواخس",
+  "Citadel of Qaitbay": "قلعة قايتباي",
+  "Citadel of Saladin & Muhammad Ali Mosque": "قلعة صلاح الدين وجامع محمد علي",
+  "Cleopatra's Spring": "عين كليوباترا",
+  "Colossi of Memnon": "تمثالا ممنون",
+  "Corniche walk": "مشي على الكورنيش",
+  "Desert lunch": "غدا في الصحرا",
+  "Drive back to Giza": "رجوع بالعربية للجيزة",
+  "Drive into the desert": "دخول الصحرا بالعربية",
+  "Drive south to Saqqara": "نزول جنوب لسقارة",
+  "Drive to Alexandria": "الطريق للإسكندرية",
+  "Drive to Fayoum": "الطريق للفيوم",
+  "Drive to Memphis": "الطريق لممفيس",
+  "Drive to Siwa": "الطريق لسيوة",
+  "Drive to Wadi el-Rayan": "الطريق لوادي الريان",
+  "Drive to the West Bank": "الطريق للبر الغربي",
+  "Egyptian Museum, ground floor galleries": "المتحف المصري، قاعات الدور الأرضي",
+  "El-Mamoura beach & corniche": "شاطئ المعمورة والكورنيش",
+  "Felucca sail between the islands": "فلوكة بين الجزر",
+  "Felucca sail on the Nile": "فلوكة على النيل",
+  "First view of the oasis": "أول نظرة على الواحة",
+  "Flight Abu Simbel → Cairo": "طيران أبو سمبل ← القاهرة",
+  "Flight Aswan → Cairo": "طيران أسوان ← القاهرة",
+  "Flight Cairo → Abu Simbel": "طيران القاهرة ← أبو سمبل",
+  "Flight Cairo → Aswan": "طيران القاهرة ← أسوان",
+  "Flight Cairo → Luxor": "طيران القاهرة ← الأقصر",
+  "Flight Luxor → Cairo": "طيران الأقصر ← القاهرة",
+  "Flight over the West Bank": "طيران فوق البر الغربي",
+  "Free time on the corniche": "وقت حر على الكورنيش",
+  "Free time on the terrace": "وقت حر على السطح",
+  "Giza plateau — Khufu, Khafre, Menkaure": "هضبة الجيزة — خوفو وخفرع ومنقرع",
+  "Giza plateau, free time": "هضبة الجيزة، وقت حر",
+  "Great Pyramid of Khufu": "الهرم الأكبر (خوفو)",
+  "Great Sphinx of Giza": "أبو الهول",
+  "Great Temple of Ramses II": "معبد رمسيس الثاني الكبير",
+  "Ground briefing & balloon inflation": "شرح أرضي ونفخ البالون",
+  "Hanging Church, Coptic Cairo": "الكنيسة المعلقة، مصر القديمة",
+  "Home lunch in a Nubian house": "غدا في بيت نوبي",
+  "Karnak temples & the hypostyle hall": "معابد الكرنك وقاعة الأعمدة",
+  "Karnak temples": "معابد الكرنك",
+  "Khan el-Khalili bazaar": "خان الخليلي",
+  "Kiosk of Trajan, photo stop": "كشك تراجان، وقفة تصوير",
+  "Lake Qarun shore & birdlife": "شاطئ بحيرة قارون والطيور",
+  "Landing & flight certificate": "الهبوط وشهادة الطيران",
+  "Lunch at Tunis": "غدا في قرية تونس",
+  "Lunch in Siwa": "غدا في سيوة",
+  "Lunch in the oasis": "غدا في الواحة",
+  "Lunch in the old city": "غدا في البلد القديمة",
+  "Lunch on the Nile": "غدا على النيل",
+  "Lunch on the Saqqara road": "غدا على طريق سقارة",
+  "Lunch on the West Bank": "غدا في البر الغربي",
+  "Lunch on the corniche": "غدا على الكورنيش",
+  "Luxor Temple": "معبد الأقصر",
+  "Magic Lake": "البحيرة السحرية",
+  "Memphis open-air museum": "متحف ممفيس المفتوح",
+  "Museum garden & shop": "جنينة المتحف والهدايا",
+  "Nubian village on Elephantine Island": "قرية نوبية في جزيرة إلفنتين",
+  "Nubian village walk, Soheil Island": "مشي في قرية نوبية، جزيرة سهيل",
+  "Oasis back roads": "الطرق الخلفية في الواحة",
+  "Oracle of Amun, Aghurmi": "معبد آمون، أغورمي",
+  "Panorama point, the nine pyramids": "نقطة البانوراما، الأهرامات التسعة",
+  "Philae Temple by boat": "معبد فيلة بالمركب",
+  "Philae Temple of Isis": "معبد فيلة (إيزيس)",
+  "Pompey's Pillar": "عمود السواري",
+  "Salt lakes, photo stop": "بحيرات الملح، وقفة تصوير",
+  "Sandboarding on the dunes": "تزحلق على الرمل",
+  "Shali fortress, old town": "قلعة شالي، البلدة القديمة",
+  "Stanley Bridge, photo stop": "كوبري ستانلي، وقفة تصوير",
+  "Step Pyramid of Djoser": "الهرم المدرج (زوسر)",
+  "Tea on the roof terrace": "شاي على السطح",
+  "Temple of Hathor, Nefertari": "معبد حتحور، نفرتاري",
+  "Temple of Hatshepsut": "معبد حتشبسوت",
+  "Temple of Hatshepsut, Deir el-Bahari": "معبد حتشبسوت، الدير البحري",
+  "The waterfalls": "الشلالات",
+  "Tomb of Mereruka, Saqqara": "مقبرة ميروكا، سقارة",
+  "Tombs of the Nobles & Deir el-Medina": "مقابر النبلاء ودير المدينة",
+  "Transfer to Aswan airport": "توصيل لمطار أسوان",
+  "Transfer to Cairo airport": "توصيل لمطار القاهرة",
+  "Transfer to Luxor airport": "توصيل لمطار الأقصر",
+  "Tunis village pottery workshops": "ورش الفخار في قرية تونس",
+  "Tutankhamun galleries": "قاعات توت عنخ آمون",
+  "Valley Temple of Khafre": "معبد الوادي (خفرع)",
+  "Valley of the Kings, three tombs": "وادي الملوك، ٣ مقابر",
+  "Valley viewpoint": "نقطة مشاهدة الوادي",
+  "Wadi el-Hitan, the whale skeletons": "وادي الحيتان، هياكل الحيتان",
+  "Wadi el-Rayan lakes": "بحيرات وادي الريان"
+}
+};
+
 
 /* safety labels for the demo build */
 (function () {
@@ -2287,13 +2396,17 @@ var DATA = {
 
   seeded: [
     { ref: "WTH-TR-4821", type: "tour", title: "Giza Pyramids & Sphinx", when: "Sat, 16 Jan 2027 · 08:00",
-      meta: "2 adults · English guide", total: 229, status: "confirmed", pay: "paid", past: false },
+      meta: "2 adults · English guide", total: 229, status: "confirmed", pay: "paid", past: false,
+      i18n: { ar: { title: "أهرامات الجيزة وأبو الهول", when: "السبت ١٦ يناير ٢٠٢٧ · ٠٨:٠٠", meta: "فردين · مرشد إنجليزي" } } },
     { ref: "WTH-ST-3117", type: "stay", title: "Deluxe Double with Balcony", when: "16 to 19 Jan 2027 · 3 nights",
-      meta: "2 adults · 1 room", total: 540, status: "confirmed", pay: "cash", past: false },
+      meta: "2 adults · 1 room", total: 540, status: "confirmed", pay: "cash", past: false,
+      i18n: { ar: { title: "ديلوكس دوبل بشرفة", when: "١٦ إلى ١٩ يناير ٢٠٢٧ · ٣ ليالي", meta: "فردين · غرفة واحدة" } } },
     { ref: "WTH-TR-2280", type: "tour", title: "Khan el-Khalili at night", when: "Mar 2026 · 2 guests",
-      meta: "2 adults · English guide", total: 70, status: "confirmed", pay: "paid", past: true },
+      meta: "2 adults · English guide", total: 70, status: "confirmed", pay: "paid", past: true,
+      i18n: { ar: { title: "خان الخليلي بالليل", when: "مارس ٢٠٢٦ · ضيفين", meta: "فردين · مرشد إنجليزي" } } },
     { ref: "WTH-TR-2145", type: "tour", title: "Luxor in a day", when: "Mar 2026 · 2 guests",
-      meta: "2 adults · English guide", total: 310, status: "confirmed", pay: "paid", past: true }
+      meta: "2 adults · English guide", total: 310, status: "confirmed", pay: "paid", past: true,
+      i18n: { ar: { title: "الأقصر في يوم", when: "مارس ٢٠٢٦ · ضيفين", meta: "فردين · مرشد إنجليزي" } } }
   ]
 };
 
@@ -3484,9 +3597,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var all = S.bookings.concat(DATA.seeded);
     var up = all.filter(function (b) { return !b.past; }), past = all.filter(function (b) { return b.past; });
     function cardOf(b) {
+      var lb = (b.i18n && b.i18n[S.lang]) || b;
       return '<div style="border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;margin-top:12px">' +
         '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
-        "<div><b style=\"font-size:15px\">" + esc(b.title) + '</b><span class="ill">' + esc(b.when) + " · " + esc(b.meta || "") + "</span></div>" +
+        "<div><b style=\"font-size:15px\">" + esc(lb.title) + '</b><span class="ill">' + esc(lb.when) + " · " + esc(lb.meta || "") + "</span></div>" +
         '<span class="badge ' + (b.pay === "paid" ? "gold" : "ok") + '">' + (b.pay === "paid" ? t("status_paid") : t("pay_cash")) + "</span></div>" +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)">' +
         '<span class="small muted">' + t("reference") + ": <b style=\"color:var(--ink)\">" + esc(b.ref) + "</b></span>" +
@@ -4647,17 +4761,27 @@ document.addEventListener("DOMContentLoaded", function () {
   var _tour = VIEWS.tour;
   VIEWS.tour = function (id) {
     var x = tour(id);
+    if (!S.tourSel || S.tourSel.id !== x.id) {
+      S.tourSel = { id: x.id, duration: "half", breakfast: "no", language: "en", group: "small" };
+    }
+    var optExtra = 0;
+    DATA.tourOptions.forEach(function (g) {
+      g.items.forEach(function (it) { if (S.tourSel[g.key] === it.id) optExtra += it.price; });
+    });
+    var perPerson = x.price + optExtra;
     var mid = Math.round(x.hours * 60 / 2), end = x.hours * 60;
     var stops = (DATA.itin && DATA.itin[x.id]) || [];
     var itin = stops.map(function (st) {
-      var label = st[2].charAt(0) === "@" ? t(st[2].slice(1)) : st[2];
+      var raw = st[2];
+      var label = raw.charAt(0) === "@" ? t(raw.slice(1)) :
+        ((window.ITIN_T && ITIN_T[S.lang] && ITIN_T[S.lang][raw]) || raw);
       var note = st[3] ? t(st[3].slice(1)) : "";
       return '<div class="stop"><div class="tm">' + st[0] + "</div><div><b>" + esc(label) + "</b>" +
         '<div class="sd"><bdi>' + st[1] + " min</bdi>" + (note ? " · " + esc(note) : "") + "</div></div></div>";
     }).join("");
     var opts = DATA.tourOptions.map(function (g) {
       var rows = g.items.map(function (it) {
-        var on = S.tourSel && S.tourSel.id === x.id && S.tourSel[g.key] === it.id;
+        var on = S.tourSel[g.key] === it.id;
         return '<button class="opt' + (on ? " on" : "") + '" data-act="tourOpt" data-key="' + g.key + '" data-id="' + it.id + '">' +
           '<span class="rad"></span><span class="l">' + esc(L(it.label)) + "<span>" + esc(L(it.sub)) + "</span></span>" +
           '<span class="r' + (it.price > 0 ? "" : " free") + '">' + (it.price > 0 ? "+ " + money(it.price) : t("free")) + "</span></button>";
@@ -4708,8 +4832,9 @@ document.addEventListener("DOMContentLoaded", function () {
       (S.pdfNote ? '<p class="small muted mt8">' + t("tp_pdf_note") + "</p>" : "") +
       (S.shared ? '<p class="small mt8" style="color:var(--gold)">' + t("tp_shared") + "</p>" : "") +
       "</div><aside class=\"tpaside\"><div class=\"tpbook\">" +
-      '<div class="tpb-label">' + t("from") + "</div>" +
-      '<div class="price-lg">' + money(x.price) + '</div><span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
+      '<div class="tpb-label">' + (optExtra > 0 ? t("total") : t("from")) + "</div>" +
+      '<div class="price-lg">' + money(perPerson) + '</div><span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
+      (optExtra > 0 ? '<p class="small muted mt8">' + t("tp_options") + ": + " + money(optExtra) + "</p>" : "") +
       '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("book_now") + "</button>" +
       '<a class="btn ghost full mt8" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a>" +
       '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
