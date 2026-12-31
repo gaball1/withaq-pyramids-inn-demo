@@ -4634,7 +4634,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var strip = "";
     DATA.facts.forEach(function (f) { strip += "<div><b>" + f.k + "</b><span>" + t(f.label) + "</span></div>"; });
     var cities = DATA.cities.map(function (c) {
-      return '<a class="citycard" href="#/dest" data-go="dest"><img src="img/' + c.img + '.webp" alt=""><span>' + esc(L(c.name)) + "</span></a>";
+      return '<a class="citycard" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '"><img src="img/' + c.img + '.webp" alt=""><span>' + esc(L(c.name)) + "</span></a>";
     }).join("");
     var gal = DATA.photos.slice(0, 4).map(function (p) {
       return '<div style="border-radius:12px;overflow:hidden;aspect-ratio:1.2"><img src="img/hp' + p.n + '.webp" alt="" style="width:100%;height:100%;object-fit:cover"></div>';
@@ -4693,14 +4693,33 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ---------- destinations ---------- */
-  VIEWS.dest = function () {
-    var cards = DATA.cities.map(function (c) {
-      var n = DATA.tours.filter(function (t) { return t.city === c.id; }).length;
-      return '<a class="destcard" href="#/tours" data-act="fCity" data-v="' + c.id + '">' +
-        '<div class="ph"><img src="img/' + c.img + '.webp" alt=""></div>' +
-        '<div class="b"><h3>' + esc(L(c.name)) + "</h3><p>" + esc(L(c.tag)) + "</p>" +
-        "<span>" + n + " " + t("tours_word") + " · " + t("city_cars") + "</span></div></a>";
-    }).join("");
+  function cityCard(c) {
+    var n = DATA.tours.filter(function (t) { return t.city === c.id; }).length;
+    return '<a class="destcard" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' +
+      '<div class="ph"><img src="img/' + c.img + '.webp" alt=""></div>' +
+      '<div class="b"><h3>' + esc(L(c.name)) + "</h3><p>" + esc(L(c.tag)) + "</p>" +
+      "<span>" + n + " " + t("tours_word") + " · " + t("city_cars") + "</span></div></a>";
+  }
+  VIEWS.dest = function (id) {
+    var c = id ? DATA.cities.filter(function (x) { return x.id === id; })[0] : null;
+    if (c) {
+      var list = DATA.tours.filter(function (t) { return t.city === c.id; });
+      var others = DATA.cities.filter(function (x) { return x.id !== c.id; }).slice(0, 6).map(cityCard).join("");
+      return demoBanner() +
+        '<section class="tphero"><img src="img/' + c.img + '.webp" alt="' + esc(L(c.name)) + '"><div class="tphero-in"><div class="wrap">' +
+        '<div class="crumb"><a href="#/dest" data-go="dest">' + t("nav_dest") + "</a> / <b>" + esc(L(c.name)) + "</b></div>" +
+        "<h1>" + esc(L(c.name)) + "</h1>" +
+        '<div class="tpmeta"><span class="badge">' + list.length + " " + t("tours_word") + '</span><span class="badge">' + t("city_cars") + "</span></div>" +
+        "</div></div></section>" +
+        '<div class="wrap mt24"><p class="body" style="max-width:60ch">' + esc(L(c.tag)) + "</p></div>" +
+        '<section class="sec"><div class="wrap"><div class="sec-head stack">' +
+        '<div><div class="overline dark">' + t("nav_tours") + '</div><h2 class="mt8">' + esc(L(c.name)) + "</h2></div>" +
+        '<a class="link" href="#/tours" data-go="tours">' + t("see_all") + ' <span class="arrow">→</span></a></div>' +
+        (list.length ? '<div class="grid g3">' + list.map(tourCard).join("") + "</div>" : '<div class="note">' + t("search_empty") + "</div>") +
+        "</div></section>" +
+        '<section class="sec"><div class="wrap"><div class="overline dark">' + t("nav_dest") + '</div><div class="destgrid mt12">' + others + "</div></div></section>";
+    }
+    var cards = DATA.cities.map(cityCard).join("");
     return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_dest") + "</b></div>" +
       "<h1>" + t("dest_h1") + "</h1><p class=\"body\">" + t("dest_body") + "</p></div>" +
       '<div class="wrap mt24"><div class="destgrid">' + cards + "</div></div>" + routesBlock();
