@@ -768,6 +768,57 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .tabbar a{font-size:9px}
 }
 
+/* ================= navigation bars v4 ================= */
+.fab{display:none !important}
+
+/* mobile: five-tab bar, 64px + safe area, big icons, obvious active tab */
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:80;display:flex;align-items:stretch;justify-content:space-around;
+  background:rgba(250,246,239,.985);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid rgba(16,28,25,.10);box-shadow:0 -10px 30px rgba(16,28,25,.09);
+  padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.tabbar a{flex:1 1 0;min-width:0;min-height:48px;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:600;color:rgba(16,28,25,.55);text-decoration:none;transition:color .18s}
+.tabbar .ti{display:grid;place-items:center;width:38px;height:30px;border-radius:11px;transition:background .2s,color .2s}
+.tabbar svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tabbar a.on{color:var(--ink)}
+.tabbar a.on svg{stroke-width:2.1}
+.tabbar a.on .ti{background:rgba(181,139,87,.18)}
+.tabbar a.on::before{content:"";position:absolute;top:-8px;inset-inline-start:50%;margin-inline-start:-14px;
+  width:28px;height:2.5px;border-radius:2px;background:var(--gold)}
+.tabbar a:active{opacity:.62}
+
+/* desktop: slim 56px bar pinned to the bottom */
+.deskbar{display:none}
+@media(min-width:820px){
+  .tabbar{display:none}
+  .deskbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:80;
+    background:rgba(250,246,239,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-top:1px solid rgba(16,28,25,.10);box-shadow:0 -8px 26px rgba(16,28,25,.06)}
+  .deskbar-in{display:flex;align-items:center;gap:16px;height:56px}
+  .db-brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none}
+  .db-brand img{height:20px;width:auto}
+  .db-brand b{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+  .db-links{display:flex;align-items:center;gap:24px;margin-inline-start:16px}
+  .db-links a{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;
+    color:rgba(16,28,25,.58);text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent;transition:color .18s,border-color .18s}
+  .db-links a:hover{color:var(--ink)}
+  .db-links a.on{color:var(--ink);border-bottom-color:var(--gold)}
+  .db-wa{display:flex;align-items:center;gap:7px;margin-inline-start:auto;font-size:10px;letter-spacing:.1em;
+    text-transform:uppercase;font-weight:600;color:rgba(16,28,25,.7);text-decoration:none}
+  .db-wa svg{width:16px;height:16px;color:#1fa855}
+  .db-wa:hover{color:var(--ink)}
+  .deskbar .btn.sm{height:34px;font-size:9.5px}
+  body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+}
+
+/* content never hides behind the bars */
+@media(max-width:819px){
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .sitefoot{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
+@media(max-width:819px){body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
+
 </style>
 </head>
 <body>
@@ -2824,12 +2875,13 @@ function render() {
   var v = VIEWS[S.route] || VIEWS.home;
   var body = v(S.params.id);
   if (body.indexOf('class="demobar"') < 0) body = demoBanner() + body;
-  var html = header() + "<main>" + body + "</main>" + footer() + tabbar();
+  var html = header() + "<main>" + body + "</main>" + footer() + tabbar() + (typeof deskbar === "function" ? deskbar() : "");
   if (S.waNote) html += '<div class="wa-note" data-act="closeWa"><b>' + t("wa_demo") + '</b><span>' + t("close") + "</span></div>";
   document.getElementById("app").innerHTML = html;
   var _oldTab = document.querySelector("body > .tabbar"); if (_oldTab) _oldTab.remove();
-  var _tb = document.querySelector("#app .tabbar");
-  if (_tb) document.body.appendChild(_tb);
+  var _tb = document.querySelector("#app .tabbar"); if (_tb) document.body.appendChild(_tb);
+  var _oldDb = document.querySelector("body > .deskbar"); if (_oldDb) _oldDb.remove();
+  var _db = document.querySelector("#app .deskbar"); if (_db) document.body.appendChild(_db);
   document.documentElement.lang = S.lang;
   document.documentElement.dir = (I18N[S.lang].dir === "rtl") ? "rtl" : "ltr";
   var oldLb = document.querySelector(".lb"); if (oldLb) oldLb.remove();
@@ -3733,9 +3785,7 @@ document.addEventListener("DOMContentLoaded", function () {
     heroStart();
     var old = document.querySelector(".picker-sheet"); if (old) old.remove();
     if (S.pickerOpen) document.body.insertAdjacentHTML("beforeend", pickerHTML());
-    var wa = document.querySelector(".fab"); if (wa) wa.remove();
-    document.body.insertAdjacentHTML("beforeend", '<a class="fab" href="' + waLink() + '" target="_blank" rel="noopener" aria-label="' + t("wa_cta") + '">' +
-      '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></a>');
+    var wa = document.querySelector(".fab"); if (wa) wa.remove();   /* no floating button: contact lives in the bars */
     var hb = document.querySelector(".holdbar"); if (hb) hb.remove();
     if (S.hold && holdLeft() > 0) document.body.insertAdjacentHTML("beforeend", holdBar());
     reveal(); initPano();
@@ -3877,18 +3927,35 @@ document.addEventListener("DOMContentLoaded", function () {
   tabbar = function () {
     var items = [["home", ["home"]], ["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]],
                  ["packages", ["packages", "package"]], ["more", ["more", "shore", "train", "faq", "contact", "offers", "blog", "cruise", "transfers", "plan", "dest", "gallery", "bookings"]]];
-    var icons = { home: '<path d="M3 10.5 12 3l9 7.5V21H3z"/>', rooms: '<path d="M3 18V7h8v5h10v6M3 15h18"/>',
-      tours: '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/>',
-      packages: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M3 12h18"/>',
-      more: '<path d="M4 7h16M4 12h16M4 17h16"/>' };
+    var icons = { home: '<path d="M3 10.2 12 3l9 7.2V21H3z"/><path d="M9.5 21v-6h5v6"/>',
+      rooms: '<path d="M3 18V7h8v5h10v6M3 15h18M6.5 7V5h3v2"/>',
+      tours: '<circle cx="12" cy="12" r="9"/><path d="m15.2 8.8-2.4 4.4-4.4 2.4 2.4-4.4z"/>',
+      packages: '<rect x="3" y="6.5" width="18" height="13.5" rx="2.5"/><path d="M8.5 6.5V4.5h7v2M3 12.5h18M10 12.5v2h4v-2"/>',
+      more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>' };
     var h = '<nav class="tabbar">';
     items.forEach(function (it) {
-      var on = it[1].indexOf(S.route) > -1 ? " on" : "";
-      h += '<a href="#/' + it[0] + '" data-go="' + it[0] + '" class="' + on.trim() + '">' +
-        '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">' + icons[it[0]] + "</svg>" +
+      var on = it[1].indexOf(S.route) > -1;
+      h += '<a href="#/' + it[0] + '" data-go="' + it[0] + '" class="' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : "") + '>' +
+        '<span class="ti"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">' + icons[it[0]] + "</svg></span>" +
         "<span>" + t("nav_" + it[0]) + "</span></a>";
     });
     return h + "</nav>";
+  };
+
+  /* ---------- desktop bottom bar ---------- */
+  deskbar = function () {
+    function on(k, more) { return ((more || [k]).indexOf(S.route) > -1 ? " on" : ""); }
+    return '<div class="deskbar"><div class="wrap deskbar-in">' +
+      '<a class="db-brand" href="#/home" data-go="home"><img src="img/logo-ink.png" alt=""><b>Withaq</b></a>' +
+      '<nav class="db-links">' +
+        '<a href="#/rooms" data-go="rooms" class="' + on("rooms", ["rooms", "room", "booking"]).trim() + '">' + t("nav_rooms") + "</a>" +
+        '<a href="#/tours" data-go="tours" class="' + on("tours", ["tours", "tour"]).trim() + '">' + t("nav_tours") + "</a>" +
+        '<a href="#/packages" data-go="packages" class="' + on("packages", ["packages", "package"]).trim() + '">' + t("nav_packages") + "</a>" +
+        '<a href="#/more" data-go="more" class="' + on("more", ["more", "cruise", "transfers", "shore", "train", "offers", "blog", "faq", "contact", "plan", "dest", "gallery", "bookings"]).trim() + '">' + t("nav_more") + "</a>" +
+      "</nav>" +
+      '<a class="db-wa wa" href="#demo-whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>' + t("wa_cta") + "</a>" +
+      '<a class="btn gold sm" href="#/rooms" data-go="rooms">' + t("book_now") + "</a>" +
+      "</div></div>";
   };
 
   /* ---------- shared bits ---------- */
