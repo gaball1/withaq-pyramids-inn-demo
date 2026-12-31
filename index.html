@@ -4647,7 +4647,9 @@ document.addEventListener("DOMContentLoaded", function () {
   }
   function paintResults() {
     var box = document.getElementById("sres");
-    if (box) box.innerHTML = resultsHTML();
+    if (box) box.innerHTML = (S.q || "").trim() ? resultsHTML() : "";
+    var chips = document.getElementById("schips");
+    if (chips) chips.style.display = (S.q || "").trim() ? "none" : "flex";
     var clr = document.querySelector(".sbar .clr");
     if (clr) clr.style.display = (S.q || "").trim() ? "grid" : "none";
   }
@@ -4668,8 +4670,8 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="sbar spage-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>' +
       '<input id="q" data-model3="q" placeholder="' + esc(t("search_ph")) + '" value="' + esc(S.q || "") + '" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="' + esc(t("search_lbl")) + '">' +
       '<button class="clr" data-act="clearQ" aria-label="' + tt("clear", "Clear") + '" style="display:' + (q ? "grid" : "none") + '">×</button></div>' +
-      '<div id="sres">' + resultsHTML() + "</div>" +
-      (q ? "" : '<div class="schips">' + ["pyramids", "room", "transfer", "cruise", "offer", "luxor"].map(function (k) {
+      '<div id="sres">' + (q ? resultsHTML() : "") + "</div>" +
+      (q ? "" : '<div class="schips" id="schips">' + ["pyramids", "room", "transfer", "cruise", "offer", "luxor"].map(function (k) {
         return '<button class="schip" data-act="searchChip" data-q="' + k + '">' + esc(tt("search_ph", "") ? k : k) + "</button>";
       }).join("") + "</div>") +
       "</section>";
