@@ -4633,7 +4633,9 @@ document.addEventListener("DOMContentLoaded", function () {
   function resultsHTML() {
     var q = (S.q || "").toLowerCase().trim();
     if (!q) return '<p class="small muted" style="padding:16px 4px">' + t("search_all") + "</p>";
-    var hits = searchHits(q).slice(0, 12);
+    var all = searchHits(q);
+    var strong = all.filter(function (h) { return h.sc <= 3; });
+    var hits = (strong.length >= 4 ? strong : all).slice(0, 12);
     if (!hits.length) return '<p class="small muted" style="padding:16px 4px">' + t("search_empty") + "</p>";
     return '<p class="smeta">' + hits.length + " · " + esc(q) + "</p>" + '<div class="slist">' + hits.map(function (h) {
       return '<a class="sres" href="#/' + h.r.go + '" data-go="' + h.r.go + '"><span>' + esc(h.r.t) + "</span><b>" + esc(h.r.s) + "</b></a>";
@@ -4658,8 +4660,7 @@ document.addEventListener("DOMContentLoaded", function () {
   VIEWS.search = function () {
     var q = (S.q || "").trim();
     return '<section class="wrap spage">' +
-      '<div class="overline dark">' + esc(t("search_h")) + "</div>" +
-      '<h1 class="mt8 spage-h">' + esc(t("search_h")) + "</h1>" +
+      '<h1 class="spage-h">' + esc(t("search_h")) + "</h1>" +
       '<div class="sbar spage-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>' +
       '<input id="q" data-model3="q" placeholder="' + esc(t("search_ph")) + '" value="' + esc(S.q || "") + '" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="' + esc(t("search_lbl")) + '">' +
       '<button class="clr" data-act="clearQ" aria-label="' + tt("clear", "Clear") + '" style="display:' + (q ? "grid" : "none") + '">×</button></div>' +
