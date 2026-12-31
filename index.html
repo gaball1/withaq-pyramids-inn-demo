@@ -2,6 +2,8 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="googlebot" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Withaq Pyramids Inn · interactive design demo</title>
 <meta name="description" content="Interactive design demo for Withaq Pyramids Inn, Giza. Not a live booking site.">
@@ -740,6 +742,17 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .tpgallery .gcell.solo{grid-column:1;grid-row:1;aspect-ratio:16/9}
 .tpgallery.n2{grid-template-columns:1fr 1fr;grid-template-rows:auto}
 .tpgallery.n2 .gcell{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+
+/* ---- demo-safety bits ---- */
+.foot-plain{display:block;font-size:12.5px;color:rgba(16,28,25,.72);line-height:1.95}
+.demo-note{border:1px dashed rgba(16,28,25,.24);border-radius:12px;padding:11px 13px;font-size:11.5px;
+  color:rgba(16,28,25,.62);background:rgba(255,255,255,.6);line-height:1.6}
+.wa-note{position:fixed;inset-inline:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--paper);
+  border-radius:14px;padding:13px 15px;font-size:12.5px;box-shadow:0 16px 40px rgba(9,18,15,.28);cursor:pointer}
+.wa-note b{font-weight:500}
+.wa-note span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+@media(min-width:820px){.wa-note{inset-inline:auto;inset-inline-end:20px;max-width:360px;bottom:24px}}
 
 </style>
 </head>
@@ -1762,6 +1775,16 @@ I18N.pt = {
   });
 })();
 
+
+/* safety labels for the demo build */
+(function () {
+  var K = {"en": {"f_demo_line": "Demo built for review — not the hotel's official site", "wa_demo": "Design demo — WhatsApp is not connected.", "demo_no_book": "This is a design demo: nothing was booked, no payment was taken and no email was sent.", "contact_demo": "Demo form — your message is not sent anywhere.", "demo_tag": "demo"}, "ar": {"f_demo_line": "ديمو تصميم للمراجعة — مش الموقع الرسمي للفندق", "wa_demo": "ديمو تصميم — الواتساب مش متوصل.", "demo_no_book": "ده ديمو تصميم: مفيش حجز اتعمل، ومفيش دفع اتحصّل، ومفيش إيميل اتبعت.", "contact_demo": "فورم ديمو — الرسالة مش بتتبعت لأي حد.", "demo_tag": "ديمو"}, "fr": {"f_demo_line": "Démo de design pour relecture — pas le site officiel de l'hôtel", "wa_demo": "Démo de design — WhatsApp n'est pas connecté.", "demo_no_book": "Ceci est une démo : rien n'a été réservé, aucun paiement n'a été pris et aucun e-mail n'a été envoyé.", "contact_demo": "Formulaire de démo — votre message n'est envoyé nulle part.", "demo_tag": "démo"}, "de": {"f_demo_line": "Design-Demo zur Ansicht — nicht die offizielle Website des Hotels", "wa_demo": "Design-Demo — WhatsApp ist nicht verbunden.", "demo_no_book": "Dies ist eine Design-Demo: nichts wurde gebucht, keine Zahlung erfolgt und keine E-Mail versendet.", "contact_demo": "Demo-Formular — die Nachricht wird nirgendwohin gesendet.", "demo_tag": "Demo"}, "es": {"f_demo_line": "Demo de diseño para revisión — no es la web oficial del hotel", "wa_demo": "Demo de diseño — WhatsApp no está conectado.", "demo_no_book": "Esto es una demo: no se reservó nada, no se cobró ningún pago y no se envió ningún correo.", "contact_demo": "Formulario de demo — tu mensaje no se envía.", "demo_tag": "demo"}, "it": {"f_demo_line": "Demo di design per revisione — non è il sito ufficiale dell'hotel", "wa_demo": "Demo di design — WhatsApp non è collegato.", "demo_no_book": "Questa è una demo: nulla è stato prenotato, nessun pagamento è stato addebitato e nessuna email è partita.", "contact_demo": "Modulo demo — il messaggio non viene inviato.", "demo_tag": "demo"}, "ru": {"f_demo_line": "Дизайн-демо для просмотра — не официальный сайт отеля", "wa_demo": "Дизайн-демо — WhatsApp не подключён.", "demo_no_book": "Это демо: ничего не забронировано, оплата не списана, письмо не отправлено.", "contact_demo": "Демо-форма — сообщение никуда не отправляется.", "demo_tag": "демо"}, "pt": {"f_demo_line": "Demo de design para revisão — não é o site oficial do hotel", "wa_demo": "Demo de design — o WhatsApp não está ligado.", "demo_no_book": "Isto é uma demo: nada foi reservado, nenhum pagamento foi cobrado e nenhum email foi enviado.", "contact_demo": "Formulário de demo — a mensagem não é enviada.", "demo_tag": "demo"}};
+  Object.keys(K).forEach(function (lg) {
+    if (!I18N[lg]) return;
+    Object.keys(K[lg]).forEach(function (k) { I18N[lg][k] = K[lg][k]; });
+  });
+})();
+
 /* WITHAQ demo — content. All prices are illustrative placeholders. */
 var DATA = {
   hotel: { name: "Withaq Pyramids Inn", addr: "8 Amira Fadia St, Giza", phone: "+20 102 992 4043",
@@ -2634,14 +2657,14 @@ function footer() {
       '<a href="#/cars" data-go="cars">' + t("nav_cars") + "</a>" +
       '<a href="#/gallery" data-go="gallery">' + t("nav_gallery") + "</a></div>" +
     "<div><h4>" + t("f_contact") + "</h4><a href=\"#\">" + DATA.hotel.addr + "</a>" +
-      '<a href="tel:' + DATA.hotel.phone.replace(/ /g, "") + '">' + DATA.hotel.phone + "</a>" +
-      '<a href="#" data-act="noop">' + t("whatsapp_hotel") + "</a></div>" +
+      '<span class="foot-plain">' + DATA.hotel.phone + "</span>" +
+      '<span class="foot-plain">' + t("whatsapp_hotel") + " · " + t("demo_tag") + "</span></div>" +
     "<div><h4>" + t("f_langs") + "</h4>" + langs + "</div>" +
-    '</div><div class="legal"><div>' + t("f_disclaimer") + "</div><div>" + t("f_photo") + "</div></div>" +
+    '</div><div class="legal"><div>' + t("f_demo_line") + "</div><div>" + t("f_disclaimer") + " · " + t("f_photo") + "</div></div>" +
     "</div></footer>";
 }
 function demoBanner() {
-  return '<div style="background:var(--ink);color:rgba(248,243,234,.86);font-size:11px;letter-spacing:.02em;' +
+  return '<div class="demobar" style="background:var(--ink);color:rgba(248,243,234,.86);font-size:11px;letter-spacing:.02em;' +
     'padding:7px 0"><div class="wrap center">' + t("demo_banner") + "</div></div>";
 }
 
@@ -2785,7 +2808,10 @@ function parseHash() {
 }
 function render() {
   var v = VIEWS[S.route] || VIEWS.home;
-  var html = header() + "<main>" + v(S.params.id) + "</main>" + footer() + tabbar();
+  var body = v(S.params.id);
+  if (body.indexOf('class="demobar"') < 0) body = demoBanner() + body;
+  var html = header() + "<main>" + body + "</main>" + footer() + tabbar();
+  if (S.waNote) html += '<div class="wa-note" data-act="closeWa"><b>' + t("wa_demo") + '</b><span>' + t("close") + "</span></div>";
   document.getElementById("app").innerHTML = html;
   document.documentElement.lang = S.lang;
   document.documentElement.dir = (I18N[S.lang].dir === "rtl") ? "rtl" : "ltr";
@@ -3037,6 +3063,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "<h1>" + t("confirm_h1") + "</h1>" +
       '<p class="body" style="margin-inline:auto;max-width:44ch">' + t("confirm_body", { email: esc(S.guest.email) }) + "</p>" +
       '<div class="ref-box" style="max-width:420px;margin-inline:auto"><span>' + t("reference") + "</span><b>" + b.ref + "</b></div>" +
+      '<div class="demo-note" style="max-width:560px;margin:18px auto 0">' + t("demo_no_book") + "</div>" +
       "</div>" +
       '<div class="wrap mt24"><div class="split"><div>' +
       '<div style="border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden">' +
@@ -3607,13 +3634,8 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- WhatsApp ---------- */
   var WA = "201029924043";
   function waLink() {
-    var l = cartLines(), tot = cartTotal();
-    var msg = t("wa_hello") + "\n";
-    if (S.cart.stay) msg += "• " + t("wa_room") + ": " + S.cart.stay.title + " (" + S.cart.stay.when + ")\n";
-    l.forEach(function (x) { if (!S.cart.stay || x.label !== S.cart.stay.title) msg += "• " + x.label + " — " + x.sub + "\n"; });
-    if (tot) msg += t("wa_total") + ": " + money(tot).replace(/[\u2066\u2067]/g, "");
-    if (!l.length) msg += "• " + S.checkin + " → " + S.checkout + ", " + (S.adults + S.children) + " " + t("guests");
-    return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    /* the demo never opens a real WhatsApp chat with the hotel */
+    return "#demo-whatsapp";
   }
 
   /* ---------- hold a room for 15 minutes ---------- */
@@ -4006,6 +4028,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="field mt12"><label>' + t("contact_msg") + '</label><textarea data-model2="msg" rows="4">' + esc(S.contact.msg || "") + "</textarea></div>" +
       '<button class="btn mt16" data-act="sendContact">' + t("contact_send") + "</button>" +
       (S.contactSent ? '<p class="small" style="color:var(--gold);margin-top:10px">' + t("contact_ok") + "</p>" : "") +
+      '<p class="demo-note mt12">' + t("contact_demo") + "</p>" +
       "</div><aside class=\"sticky-side\"><div class=\"sidecard\"><h3 style=\"font-size:18px\">" + t("contact_hotel") + "</h3>" +
       '<p class="small muted mt8">' + DATA.hotel.name + "<br>" + DATA.hotel.addr + "<br>" + DATA.hotel.phone + "</p>" +
       '<a class="btn ghost full mt12 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("contact_whatsapp") + "</a>" +
@@ -4264,6 +4287,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var el = e.target.closest("[data-act]");
     if (!el) { _onClick(e); return; }
     var act = el.getAttribute("data-act");
+    if (el.classList.contains("wa") || el.classList.contains("fab")) { e.preventDefault(); S.waNote = true; render(); return; }
+    if (act === "closeWa") { e.preventDefault(); S.waNote = false; render(); return; }
     if (act === "pdfNote") { e.preventDefault(); S.pdfNote = true; render(); return; }
     if (act === "share") {
       e.preventDefault();
