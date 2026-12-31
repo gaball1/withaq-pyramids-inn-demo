@@ -819,6 +819,158 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 @media(max-width:819px){body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}}
 
+/* ================= CART ROUND: floating pill header ================= */
+body{padding-top:0}
+main{padding-top:86px}
+body.route-home main{padding-top:0}
+body.route-home .hdr{padding-top:40px}
+@media(min-width:820px){ main{padding-top:98px} body.route-home .hdr{padding-top:46px} }
+
+.hdr{position:fixed;top:0;inset-inline:0;z-index:120;padding:10px 12px;background:none;border:0;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.hdrpill{pointer-events:auto;max-width:1180px;margin-inline:auto;display:flex;align-items:center;gap:4px;
+  height:56px;padding:0 6px 0 4px;border-radius:999px;
+  background:rgba(250,246,239,.78);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);
+  border:1px solid rgba(255,255,255,.62);
+  box-shadow:0 12px 34px -14px rgba(10,20,17,.5),0 1px 0 rgba(255,255,255,.7) inset;
+  transition:height .22s ease,background .22s ease,box-shadow .22s ease}
+.hdr.mini .hdrpill{height:44px;background:rgba(250,246,239,.94);box-shadow:0 8px 22px -12px rgba(10,20,17,.45)}
+.hdr.mini .hp-brand img{height:21px}
+.hdr.mini .hp-ic{width:36px;height:36px}
+.hdr.mini .cartbadge{top:0;inset-inline-end:0}
+.hp-l,.hp-r{display:flex;align-items:center;gap:2px}
+.hp-r{margin-inline-start:auto}
+.hp-ic{width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--ink);transition:background .18s}
+.hp-ic svg{width:21px;height:21px}
+.hp-ic:hover{background:rgba(16,28,25,.07)}
+.hp-brand{margin-inline:auto;display:flex;align-items:center;gap:8px}
+.hp-brand img{height:24px;width:auto}
+.hp-brand b{display:none}
+.hp-nav,.hp-lang,.hp-book{display:none}
+.hp-cart{position:relative}
+.cartbadge{position:absolute;top:2px;inset-inline-end:2px;min-width:18px;height:18px;padding:0 5px;
+  border-radius:999px;background:var(--gold);color:#fff;font-family:var(--sans);font-style:normal;
+  font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1;
+  border:2px solid rgba(250,246,239,.96);box-sizing:content-box}
+.cartbadge.hide{display:none}
+@media(min-width:820px){
+  .hdr{padding:12px 20px}
+  .hdrpill{height:60px;padding:0 10px 0 16px;gap:16px}
+  .hp-burger{display:none}
+  .hp-brand{margin-inline:0}
+  .hp-brand b{display:block;font-family:var(--serif);font-size:15px;letter-spacing:-.01em}
+  .hp-nav{display:flex;gap:20px;margin-inline-start:14px;font-size:12.5px}
+  .hp-nav a{color:rgba(16,28,25,.7);padding:4px 0;border-bottom:1px solid transparent;white-space:nowrap}
+  .hp-nav a:hover{color:var(--ink)}
+  .hp-nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
+  .hp-lang{display:block;font-size:10.5px;letter-spacing:.1em;font-weight:600;color:rgba(16,28,25,.72);
+    padding:8px 12px;border:1px solid var(--line);border-radius:999px}
+  .hp-book{display:inline-flex;align-items:center}
+  .hp-r{gap:6px}
+}
+
+/* menu sheet */
+.menu-sheet{position:fixed;inset:0;z-index:210;background:rgba(16,28,25,.34);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .18s ease}
+.menu-card{position:absolute;inset-inline:12px;top:74px;max-width:420px;background:var(--paper);
+  border-radius:26px;padding:16px 18px 18px;box-shadow:0 30px 70px -20px rgba(10,20,17,.6);
+  max-height:calc(100vh - 130px);overflow:auto;animation:pop .2s ease}
+.mc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mc-top b{font-family:var(--serif);font-size:18px}
+.mc-links{display:grid}
+.mc-links a{padding:11px 2px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:17px;color:var(--ink)}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+
+/* add-to-cart button on cards */
+.card .ph,.tcard .ph,.rowcard .ph{position:relative}
+.addc{position:absolute;inset-inline-end:10px;bottom:10px;width:40px;height:40px;border-radius:999px;
+  display:grid;place-items:center;background:rgba(250,246,239,.94);color:var(--ink);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 20px -8px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);z-index:4;transition:transform .16s,background .16s,color .16s}
+.addc svg{width:21px;height:21px}
+.addc:hover{background:var(--gold);color:#fff;transform:translateY(-1px)}
+.addc:active{transform:scale(.93)}
+.rowcard{position:relative}
+
+/* floating capsule tab bar */
+@media(max-width:819px){
+  .tabbar{inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:999px;
+    border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 34px -14px rgba(10,20,17,.5);
+    background:rgba(250,246,239,.97);padding:8px 5px}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .carttoast{bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+
+/* toast */
+.carttoast{position:fixed;inset-inline:14px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:150;
+  display:flex;align-items:center;gap:9px;padding:11px 16px;border-radius:999px;background:var(--ink);
+  color:var(--paper);box-shadow:0 16px 40px -16px rgba(0,0,0,.6);font-size:12.5px;animation:pop .2s ease}
+.carttoast svg{width:16px;height:16px;color:var(--goldl);flex:0 0 auto}
+.carttoast a{margin-inline-start:auto;color:var(--goldl);font-weight:600;font-size:12px;white-space:nowrap}
+@media(min-width:820px){.carttoast{inset-inline:auto;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));min-width:330px}}
+
+/* cart page */
+.cartbar{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted2);padding-bottom:6px}
+.clink{font-size:11.5px;color:var(--clay);text-decoration:underline;text-underline-offset:3px;letter-spacing:0;text-transform:none}
+.cartrow{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;padding:12px;
+  border:1px solid var(--line);border-radius:18px;background:#fff;margin-top:10px}
+.cartrow img{width:86px;height:86px;object-fit:cover;border-radius:13px;background:var(--paper2)}
+.ckind{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:3px}
+.cartrow .ci>b,.co-row b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:500;line-height:1.2}
+.ci .ill,.co-row .ill{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.cctl{display:flex;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap}
+.cstep{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.cstep button{width:32px;height:32px;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--ink)}
+.cstep button:active{background:var(--paper2)}
+.cstep b{min-width:26px;text-align:center;font-size:12.5px;font-family:var(--sans);font-weight:600}
+.cprice{text-align:end}
+.cprice b{font-size:15px;font-family:var(--serif);font-weight:500}
+.cprice .ill{display:block;font-size:10.5px;color:var(--muted2);margin-top:3px}
+@media(max-width:560px){
+  .cartrow{grid-template-columns:74px 1fr;gap:12px;align-items:start}
+  .cartrow img{width:74px;height:74px}
+  .cprice{grid-column:1 / -1;display:flex;align-items:baseline;justify-content:space-between;text-align:start;
+    border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+}
+.cartempty{border:1px dashed rgba(16,28,25,.22);border-radius:26px;background:#fff;padding:46px 22px;
+  text-align:center;max-width:560px;margin-inline:auto}
+.ce-ic{width:58px;height:58px;border-radius:999px;background:var(--paper2);display:grid;place-items:center;
+  margin:0 auto 16px;color:var(--gold)}
+.ce-ic svg{width:27px;height:27px}
+.cartempty h3{font-size:25px}
+.cartempty p{color:var(--muted);font-size:13.5px;margin-top:9px;max-width:42ch;margin-inline:auto;line-height:1.6}
+.ce-btns{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
+/* checkout list */
+.co-list{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;margin-top:10px}
+.co-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.co-row:last-child{border-bottom:0}
+.co-row img{width:58px;height:58px;border-radius:11px;object-fit:cover;background:var(--paper2)}
+
+/* date / guest pickers on detail pages */
+.cpick{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.7);padding:4px 12px;margin-bottom:10px}
+.cpick-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;font-size:11.5px;
+  letter-spacing:.04em;color:var(--muted)}
+.cpick-row + .cpick-row{border-top:1px solid var(--line)}
+.cpick-row input[type=date]{border:0;background:none;font-size:12.5px;font-weight:600;color:var(--ink);text-align:end;max-width:52%}
+
+/* transfers: price cells become add buttons */
+.tcar{display:grid;gap:1px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  text-align:center;transition:background .16s,border-color .16s}
+.tcar b{font-size:12.5px;font-family:var(--serif);font-weight:500}
+.tcar span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.tcar:hover{background:var(--paper2);border-color:var(--gold)}
+
+/* the floating pill header carries navigation on desktop now: no second nav bar */
+@media(min-width:820px){
+  .deskbar{display:none !important}
+  body{padding-bottom:0}
+}
+
 </style>
 </head>
 <body>
@@ -1850,6 +2002,112 @@ I18N.pt = {
   });
 })();
 
+/* WITHAQ demo — cart strings in all eight languages */
+(function () {
+  var K = {
+    en: { cart: "Cart", cart_h1: "Your cart", cart_body: "Everything you picked in one place: one booking, one payment.",
+      cart_empty_t: "Your cart is empty", cart_empty_b: "Add a room, a tour, a cruise or a transfer and they will all be booked together.",
+      cart_empty_cta: "Browse the rooms", add_cart: "Add to cart", added_cart: "Added to your cart", view_cart: "View cart",
+      remove: "Remove", clear_cart: "Empty the cart", keep_shopping: "Keep exploring", go_checkout: "Continue to checkout",
+      item_word: "item", items_word: "items", qty_word: "Quantity", cart_summary: "Order summary",
+      cart_note: "Illustrative prices. Nothing is charged in this demo.", menu: "Menu", account: "My bookings",
+      search_lbl: "Search", toast_added: "Added to cart", promo_word: "Promo code", edit_dates: "Edit dates",
+      cart_clear_q: "Remove everything from the cart?", cart_tax_incl: "City tax included",
+      cart_one_payment: "One payment for everything in the cart.", cart_in: "In your cart", cart_line: "Line total",
+      kind_stay: "Room", kind_tour: "Tour", kind_transfer: "Transfer", kind_package: "Package", kind_cruise: "Cruise",
+      kind_shore: "Shore day", kind_train: "Train", kind_promo: "Promo", kind_car: "Car", kind_route: "Route",
+      kind_vip: "VIP service", kind_plan: "Planned day", rooms_word: "rooms", checkout_from_cart: "Book everything" },
+    ar: { cart: "السلة", cart_h1: "سلتك", cart_body: "كل اللي اخترته في مكان واحد: حجز واحد ودفعة واحدة.",
+      cart_empty_t: "السلة فاضية", cart_empty_b: "ضيف غرفة أو جولة أو كروز أو ترانسفير، وكلهم هيتحجزوا مع بعض.",
+      cart_empty_cta: "اتفرج على الغرف", add_cart: "أضف للسلة", added_cart: "اتضاف للسلة", view_cart: "اعرض السلة",
+      remove: "احذف", clear_cart: "فضّي السلة", keep_shopping: "كمّل استكشاف", go_checkout: "كمّل الحجز",
+      item_word: "عنصر", items_word: "عناصر", qty_word: "الكمية", cart_summary: "ملخص الطلب",
+      cart_note: "الأسعار توضيحية، ومفيش أي مبلغ بيتحصّل في الديمو ده.", menu: "القائمة", account: "حجوزاتي",
+      search_lbl: "بحث", toast_added: "اتضاف للسلة", promo_word: "كود خصم", edit_dates: "عدّل التواريخ",
+      cart_clear_q: "تحذف كل اللي في السلة؟", cart_tax_incl: "شامل ضريبة المدينة",
+      cart_one_payment: "دفعة واحدة لكل اللي في السلة.", cart_in: "في سلتك", cart_line: "إجمالي السطر",
+      kind_stay: "غرفة", kind_tour: "جولة", kind_transfer: "ترانسفير", kind_package: "باكدج", kind_cruise: "كروز",
+      kind_shore: "يوم شاطئ", kind_train: "قطر", kind_promo: "خصم", kind_car: "عربية", kind_route: "مسار",
+      kind_vip: "خدمة VIP", kind_plan: "يوم مخطط", rooms_word: "غرف", checkout_from_cart: "احجز الكل" },
+    fr: { cart: "Panier", cart_h1: "Votre panier", cart_body: "Tout ce que vous avez choisi au même endroit : une réservation, un paiement.",
+      cart_empty_t: "Votre panier est vide", cart_empty_b: "Ajoutez une chambre, une excursion, une croisière ou un transfert : tout sera réservé ensemble.",
+      cart_empty_cta: "Voir les chambres", add_cart: "Ajouter au panier", added_cart: "Ajouté au panier", view_cart: "Voir le panier",
+      remove: "Retirer", clear_cart: "Vider le panier", keep_shopping: "Continuer la visite", go_checkout: "Passer au paiement",
+      item_word: "article", items_word: "articles", qty_word: "Quantité", cart_summary: "Récapitulatif",
+      cart_note: "Prix indicatifs. Aucun montant n'est débité dans cette démo.", menu: "Menu", account: "Mes réservations",
+      search_lbl: "Rechercher", toast_added: "Ajouté au panier", promo_word: "Code promo", edit_dates: "Modifier les dates",
+      cart_clear_q: "Retirer tout le panier ?", cart_tax_incl: "Taxe de séjour incluse",
+      cart_one_payment: "Un seul paiement pour tout le panier.", cart_in: "Dans votre panier", cart_line: "Total de la ligne",
+      kind_stay: "Chambre", kind_tour: "Excursion", kind_transfer: "Transfert", kind_package: "Forfait", kind_cruise: "Croisière",
+      kind_shore: "Journée port", kind_train: "Train", kind_promo: "Promo", kind_car: "Voiture", kind_route: "Trajet",
+      kind_vip: "Service VIP", kind_plan: "Journée planifiée", rooms_word: "chambres", checkout_from_cart: "Tout réserver" },
+    de: { cart: "Warenkorb", cart_h1: "Ihr Warenkorb", cart_body: "Alles an einem Ort: eine Buchung, eine Zahlung.",
+      cart_empty_t: "Ihr Warenkorb ist leer", cart_empty_b: "Zimmer, Tour, Kreuzfahrt oder Transfer hinzufügen – alles wird zusammen gebucht.",
+      cart_empty_cta: "Zimmer ansehen", add_cart: "In den Warenkorb", added_cart: "Zum Warenkorb hinzugefügt", view_cart: "Warenkorb ansehen",
+      remove: "Entfernen", clear_cart: "Warenkorb leeren", keep_shopping: "Weiter entdecken", go_checkout: "Zur Kasse",
+      item_word: "Artikel", items_word: "Artikel", qty_word: "Menge", cart_summary: "Bestellübersicht",
+      cart_note: "Unverbindliche Preise. In dieser Demo wird nichts berechnet.", menu: "Menü", account: "Meine Buchungen",
+      search_lbl: "Suchen", toast_added: "Zum Warenkorb hinzugefügt", promo_word: "Aktionscode", edit_dates: "Daten ändern",
+      cart_clear_q: "Alles aus dem Warenkorb entfernen?", cart_tax_incl: "Stadtsteuer inklusive",
+      cart_one_payment: "Eine Zahlung für den ganzen Warenkorb.", cart_in: "In Ihrem Warenkorb", cart_line: "Zeilensumme",
+      kind_stay: "Zimmer", kind_tour: "Tour", kind_transfer: "Transfer", kind_package: "Paket", kind_cruise: "Kreuzfahrt",
+      kind_shore: "Landausflug", kind_train: "Zug", kind_promo: "Rabatt", kind_car: "Auto", kind_route: "Strecke",
+      kind_vip: "VIP-Service", kind_plan: "Geplanter Tag", rooms_word: "Zimmer", checkout_from_cart: "Alles buchen" },
+    es: { cart: "Carrito", cart_h1: "Tu carrito", cart_body: "Todo lo que elegiste en un solo lugar: una reserva, un pago.",
+      cart_empty_t: "Tu carrito está vacío", cart_empty_b: "Añade una habitación, un tour, un crucero o un traslado: se reservan juntos.",
+      cart_empty_cta: "Ver las habitaciones", add_cart: "Añadir al carrito", added_cart: "Añadido al carrito", view_cart: "Ver el carrito",
+      remove: "Quitar", clear_cart: "Vaciar el carrito", keep_shopping: "Seguir explorando", go_checkout: "Continuar al pago",
+      item_word: "artículo", items_word: "artículos", qty_word: "Cantidad", cart_summary: "Resumen del pedido",
+      cart_note: "Precios ilustrativos. En esta demo no se cobra nada.", menu: "Menú", account: "Mis reservas",
+      search_lbl: "Buscar", toast_added: "Añadido al carrito", promo_word: "Código promocional", edit_dates: "Cambiar fechas",
+      cart_clear_q: "¿Vaciar todo el carrito?", cart_tax_incl: "Tasa municipal incluida",
+      cart_one_payment: "Un solo pago para todo el carrito.", cart_in: "En tu carrito", cart_line: "Total de la línea",
+      kind_stay: "Habitación", kind_tour: "Tour", kind_transfer: "Traslado", kind_package: "Paquete", kind_cruise: "Crucero",
+      kind_shore: "Día en puerto", kind_train: "Tren", kind_promo: "Descuento", kind_car: "Coche", kind_route: "Ruta",
+      kind_vip: "Servicio VIP", kind_plan: "Día planificado", rooms_word: "habitaciones", checkout_from_cart: "Reservar todo" },
+    it: { cart: "Carrello", cart_h1: "Il tuo carrello", cart_body: "Tutto in un posto: una prenotazione, un pagamento.",
+      cart_empty_t: "Il carrello è vuoto", cart_empty_b: "Aggiungi una camera, un tour, una crociera o un transfer: si prenotano insieme.",
+      cart_empty_cta: "Guarda le camere", add_cart: "Aggiungi al carrello", added_cart: "Aggiunto al carrello", view_cart: "Vedi il carrello",
+      remove: "Rimuovi", clear_cart: "Svuota il carrello", keep_shopping: "Continua a esplorare", go_checkout: "Vai al pagamento",
+      item_word: "articolo", items_word: "articoli", qty_word: "Quantità", cart_summary: "Riepilogo ordine",
+      cart_note: "Prezzi indicativi. In questa demo non viene addebitato nulla.", menu: "Menu", account: "Le mie prenotazioni",
+      search_lbl: "Cerca", toast_added: "Aggiunto al carrello", promo_word: "Codice promo", edit_dates: "Modifica date",
+      cart_clear_q: "Svuotare tutto il carrello?", cart_tax_incl: "Tassa di soggiorno inclusa",
+      cart_one_payment: "Un unico pagamento per tutto il carrello.", cart_in: "Nel tuo carrello", cart_line: "Totale riga",
+      kind_stay: "Camera", kind_tour: "Tour", kind_transfer: "Transfer", kind_package: "Pacchetto", kind_cruise: "Crociera",
+      kind_shore: "Giornata al porto", kind_train: "Treno", kind_promo: "Sconto", kind_car: "Auto", kind_route: "Tratta",
+      kind_vip: "Servizio VIP", kind_plan: "Giornata pianificata", rooms_word: "camere", checkout_from_cart: "Prenota tutto" },
+    ru: { cart: "Корзина", cart_h1: "Ваша корзина", cart_body: "Всё в одном месте: одно бронирование, одна оплата.",
+      cart_empty_t: "Корзина пуста", cart_empty_b: "Добавьте номер, экскурсию, круиз или трансфер — всё забронируется вместе.",
+      cart_empty_cta: "Смотреть номера", add_cart: "В корзину", added_cart: "Добавлено в корзину", view_cart: "Открыть корзину",
+      remove: "Удалить", clear_cart: "Очистить корзину", keep_shopping: "Продолжить просмотр", go_checkout: "Перейти к оплате",
+      item_word: "позиция", items_word: "позиции", qty_word: "Количество", cart_summary: "Итог заказа",
+      cart_note: "Цены ориентировочные. В демо ничего не списывается.", menu: "Меню", account: "Мои брони",
+      search_lbl: "Поиск", toast_added: "Добавлено в корзину", promo_word: "Промокод", edit_dates: "Изменить даты",
+      cart_clear_q: "Удалить всё из корзины?", cart_tax_incl: "Городской сбор включён",
+      cart_one_payment: "Одна оплата за всю корзину.", cart_in: "В вашей корзине", cart_line: "Сумма строки",
+      kind_stay: "Номер", kind_tour: "Экскурсия", kind_transfer: "Трансфер", kind_package: "Пакет", kind_cruise: "Круиз",
+      kind_shore: "День в порту", kind_train: "Поезд", kind_promo: "Скидка", kind_car: "Авто", kind_route: "Маршрут",
+      kind_vip: "VIP-сервис", kind_plan: "Запланированный день", rooms_word: "номера", checkout_from_cart: "Забронировать всё" },
+    pt: { cart: "Carrinho", cart_h1: "O seu carrinho", cart_body: "Tudo num só lugar: uma reserva, um pagamento.",
+      cart_empty_t: "O carrinho está vazio", cart_empty_b: "Adicione um quarto, um passeio, um cruzeiro ou um transfer: fica tudo reservado junto.",
+      cart_empty_cta: "Ver os quartos", add_cart: "Adicionar ao carrinho", added_cart: "Adicionado ao carrinho", view_cart: "Ver carrinho",
+      remove: "Remover", clear_cart: "Esvaziar o carrinho", keep_shopping: "Continuar a explorar", go_checkout: "Continuar para o pagamento",
+      item_word: "item", items_word: "itens", qty_word: "Quantidade", cart_summary: "Resumo do pedido",
+      cart_note: "Preços ilustrativos. Nesta demo nada é cobrado.", menu: "Menu", account: "As minhas reservas",
+      search_lbl: "Pesquisar", toast_added: "Adicionado ao carrinho", promo_word: "Código promocional", edit_dates: "Alterar datas",
+      cart_clear_q: "Esvaziar todo o carrinho?", cart_tax_incl: "Taxa municipal incluída",
+      cart_one_payment: "Um único pagamento para todo o carrinho.", cart_in: "No seu carrinho", cart_line: "Total da linha",
+      kind_stay: "Quarto", kind_tour: "Passeio", kind_transfer: "Transfer", kind_package: "Pacote", kind_cruise: "Cruzeiro",
+      kind_shore: "Dia no porto", kind_train: "Comboio", kind_promo: "Desconto", kind_car: "Carro", kind_route: "Rota",
+      kind_vip: "Serviço VIP", kind_plan: "Dia planeado", rooms_word: "quartos", checkout_from_cart: "Reservar tudo" }
+  };
+  Object.keys(K).forEach(function (lg) {
+    if (!I18N[lg]) return;
+    Object.keys(K[lg]).forEach(function (k) { I18N[lg][k] = K[lg][k]; });
+  });
+})();
+
 /* WITHAQ demo — content. All prices are illustrative placeholders. */
 var DATA = {
   hotel: { name: "Withaq Pyramids Inn", addr: "8 Amira Fadia St, Giza", phone: "+20 102 992 4043",
@@ -2636,7 +2894,7 @@ function t(k, vars) {
   return s;
 }
 function L(o) { return (o && (o[S.lang] || o.en)) || ""; }
-function money(n) { return "\u2066$" + (Math.round(n * 100) / 100).toLocaleString("en-US") + "\u2067"; }
+function money(n) { return "\u2066$" + (Math.round(n * 100) / 100).toLocaleString("en-US") + "\u2069"; }
 function nights() {
   var a = new Date(S.checkin + "T12:00:00"), b = new Date(S.checkout + "T12:00:00");
   return Math.max(1, Math.round((b - a) / 86400000));
@@ -3357,7 +3615,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var out;
     try { out = new Intl.NumberFormat(LOCALES[S.lang] || "en", opts).format(v); }
     catch (e) { out = cc.cur + " " + Math.round(v); }
-    return "\u2066" + out + "\u2067";
+    return "\u2066" + out + "\u2069";
   };
 
   /* ---------- sunrise / sunset for Giza ---------- */
@@ -4407,6 +4665,539 @@ tourCard = function (x) {
     else if (y < last - 6) fab.classList.remove("hide");
     last = y;
   }, { passive: true });
+})();
+
+/* WITHAQ demo — real cart: localStorage, pricing, /cart page, one checkout, floating header pill */
+(function () {
+  var KEY = "wth_cart_v1";
+  var items = [];
+
+  /* ---------------- storage ---------------- */
+  function read() {
+    try { var r = localStorage.getItem(KEY); var a = r ? JSON.parse(r) : []; items = Array.isArray(a) ? a : []; }
+    catch (e) { items = []; }
+  }
+  function write() { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+  read();
+
+  function uid() { return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function pick(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function nightsBetween(a, b) {
+    var x = new Date(a + "T12:00:00"), y = new Date(b + "T12:00:00");
+    return Math.max(1, Math.round((y - x) / 86400000));
+  }
+  function optSum(opts) {
+    var s = 0;
+    (opts || []).forEach(function (k) {
+      DATA.tourOptions.forEach(function (g) { g.items.forEach(function (it) { if (it.id === k) s += it.price; }); });
+    });
+    return s;
+  }
+  function cityImg(cid) {
+    var c = pick(DATA.cities, cid);
+    return c ? c.img : "hp01";
+  }
+
+  /* ---------------- one line of the cart, resolved in the current language ---------------- */
+  function line(it) {
+    var m = it.meta || {}, q = it.qty || 1;
+    var o = { uid: it.uid, kind: it.kind, ref: it.ref, qty: q, meta: m, img: "hp01",
+              title: "", sub: "", unit: 0, amount: 0, step: 0, kindLabel: t("kind_" + it.kind) };
+    if (it.kind === "stay") {
+      var r = room(it.ref), n = m.nights || nightsBetween(m.checkin, m.checkout);
+      o.img = r.img; o.title = L(r.name);
+      o.unit = (r.price + 4) * n;                       /* room rate + city tax per night */
+      o.amount = o.unit * q;
+      o.step = 1;                                        /* rooms */
+      o.sub = fmtDateShort(m.checkin) + " → " + fmtDateShort(m.checkout) + " · " + n + " " + t("nights") +
+        " · " + (m.adults + m.children) + " " + t("guests");
+    } else if (it.kind === "tour") {
+      var x = tour(it.ref);
+      o.img = x.img; o.title = L(x.name);
+      o.unit = x.price + optSum(it.opts);
+      o.amount = o.unit * q; o.step = 1;
+      o.sub = (m.date ? fmtDateShort(m.date) + " · " : "") + q + " " + t("guests") + " · " + cityName(x.city);
+    } else if (it.kind === "package") {
+      var p = pick(DATA.packages, it.ref) || DATA.packages[0];
+      o.img = p.img; o.title = L(p.name); o.unit = p.price; o.amount = p.price * q; o.step = 1;
+      o.sub = (m.date ? fmtDateShort(m.date) + " · " : "") + t("pkg_days", { n: p.days, m: p.nights }) + " · " + q + " " + t("guests");
+    } else if (it.kind === "cruise") {
+      var c = pick(DATA.cruises, it.ref) || DATA.cruises[0];
+      o.img = c.img; o.title = L(c.name); o.unit = c.price; o.amount = c.price * q; o.step = 1;
+      o.sub = (m.date ? fmtDateShort(m.date) + " · " : "") + t("pkg_days", { n: c.days, m: c.nights }) + " · " + q + " " + t("guests");
+    } else if (it.kind === "transfer") {
+      var a = pick(DATA.airports, it.ref);
+      var carKey = m.car || "sedan";
+      o.img = a ? cityImg(a.city) : "hp01";
+      o.title = (a ? cityName(a.city) : "") + " · " + t("tr_airport");
+      o.unit = a ? a[carKey] : 0; o.amount = o.unit * q;
+      o.sub = (car(carKey) ? L(car(carKey).name) : carKey) + " → " + DATA.hotel.name;
+    } else if (it.kind === "route") {
+      var rt = DATA.routes[it.ref] || DATA.routes[0];
+      o.img = cityImg(rt.from); o.title = cityName(rt.from) + " → " + cityName(rt.to);
+      o.unit = rt.per === "car" ? rt.price : rt.price * q;
+      o.amount = o.unit; o.step = rt.per === "car" ? 0 : 1;
+      o.sub = t("mode_" + rt.mode) + " · " + rt.dur + (rt.per === "car" ? "" : " · " + q + " " + t("guests"));
+    } else if (it.kind === "car") {
+      var lst = (DATA.cityCars[m.city] || []), cc = null;
+      for (var i = 0; i < lst.length; i++) if (lst[i].id === it.ref) cc = lst[i];
+      o.img = cityImg(m.city); o.title = (car(it.ref) ? L(car(it.ref).name) : it.ref) + " · " + cityName(m.city);
+      o.unit = cc ? cc.price : 0; o.amount = o.unit * q; o.step = 0;
+      o.sub = t("city_cars") + " · " + cityName(m.city);
+    } else if (it.kind === "vip") {
+      o.img = "hp11"; o.title = t("tr_vip"); o.unit = 35; o.amount = 35 * q;
+      o.sub = t("nav_transfers");
+    } else if (it.kind === "shore") {
+      var po = pick(DATA.ports, it.ref);
+      o.img = po ? po.img : "hp01"; o.title = t("nav_shore") + " · " + (po ? cityName(po.city) : "");
+      o.unit = po ? po[m.time || "day"] : 0; o.amount = o.unit * q; o.step = 1;
+      o.sub = (m.time === "night" ? t("shore_night") : t("shore_day")) + " · " + q + " " + t("guests");
+    } else if (it.kind === "train") {
+      var tr = pick(DATA.train, it.ref) || DATA.train[0];
+      o.img = cityImg(tr.from); o.title = cityName(tr.from) + " → " + cityName(tr.to);
+      o.unit = tr.price; o.amount = tr.price * q; o.step = 1;
+      o.sub = (tr.sleeper ? t("train_sleeper") : t("train_day")) + " · " + tr.dur + " · " + q + " " + t("guests");
+    } else if (it.kind === "promo") {
+      o.img = "hp01"; o.title = t("promo_word") + " · " + (it.ref || ""); o.unit = 0; o.amount = 0;
+      o.sub = t("offers_code", { c: it.ref || "" });
+    }
+    return o;
+  }
+  function lines() { return items.map(line); }
+  function cartTotal() { var s = 0; lines().forEach(function (l) { s += l.amount; }); return s; }
+
+  /* ---------------- mutations ---------------- */
+  function add(it) {
+    it.uid = uid();
+    items.push(it);
+    write();
+    return it;
+  }
+  function remove(uid) { items = items.filter(function (x) { return x.uid !== uid; }); write(); }
+  function setQty(uid, q) {
+    for (var i = 0; i < items.length; i++) if (items[i].uid === uid) items[i].qty = Math.max(1, Math.min(12, q));
+    write();
+  }
+  function clear() { items = []; write(); }
+  function count() { return items.length; }
+
+  /* old checkout code reads these */
+  cartLines = function () {
+    return lines().map(function (l) { return { label: l.title, sub: l.sub, amount: l.amount }; });
+  };
+
+  /* ---------------- toast + badge ---------------- */
+  function badge() { return count(); }
+  function syncBadges() {
+    var n = count();
+    var all = document.querySelectorAll(".cartbadge");
+    for (var i = 0; i < all.length; i++) {
+      all[i].textContent = n > 99 ? "99+" : String(n);
+      all[i].classList.toggle("hide", n === 0);
+    }
+  }
+  var toastT = null;
+  function toast() {
+    var old = document.querySelector(".carttoast"); if (old) old.remove();
+    var d = document.createElement("div");
+    d.className = "carttoast";
+    d.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="m5 12.5 4.5 4.5L19 7"/></svg><span>' + t("toast_added") + "</span>" +
+      '<a href="#/cart" data-go="cart">' + t("view_cart") + "</a>";
+    document.body.appendChild(d);
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { if (d.parentNode) d.remove(); }, 3000);
+  }
+
+  /* ---------------- quick add from a card ---------------- */
+  function quickAdd(kind, id) {
+    if (kind === "stay") {
+      add({ kind: "stay", ref: id, qty: S.roomCount || 1,
+        meta: { checkin: S.checkin, checkout: S.checkout, nights: nights(),
+                adults: S.adults, children: S.children, rooms: S.roomCount || 1 } });
+    } else {
+      add({ kind: "tour", ref: id, qty: guestCount(), opts: [],
+        meta: { date: S.checkin } });
+    }
+    syncBadges(); toast();
+  }
+
+  /* ---------------- icons ---------------- */
+  var I = {
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.4" r="3.3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+    bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6.2 8h11.6l-1 11.4a1.4 1.4 0 0 1-1.4 1.3H8.6a1.4 1.4 0 0 1-1.4-1.3L6.2 8Z"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8"/></svg>',
+    bagPlus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.2 8h11.6l-1 11.4a1.4 1.4 0 0 1-1.4 1.3H8.6a1.4 1.4 0 0 1-1.4-1.3L6.2 8Z"/><path d="M9.2 8V6.6a2.8 2.8 0 0 1 5.6 0V8"/><path d="M12 11.6v4.2M9.9 13.7h4.2" stroke-linecap="round"/></svg>'
+  };
+
+  /* ---------------- floating pill header ---------------- */
+  header = function () {
+    var on = function (k, more) { return ((more || [k]).indexOf(S.route) > -1 ? " on" : ""); };
+    var nav = [["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]],
+               ["packages", ["packages", "package"]], ["cruise", ["cruise"]],
+               ["transfers", ["transfers", "cars"]], ["offers", ["offers"]]].map(function (l) {
+      return '<a href="#/' + l[0] + '" data-go="' + l[0] + '" class="' + on(l[0], l[1]).trim() + '">' + t("nav_" + l[0]) + "</a>";
+    }).join("") + '<a href="#/more" data-go="more" class="' + on("more", ["more", "shore", "train", "faq", "contact", "plan", "dest", "gallery", "blog"]).trim() + '">' + t("nav_more") + "</a>";
+    var cc = countryOf(S.country);
+    return '<header class="hdr"><div class="hdrpill">' +
+      '<div class="hp-l">' +
+        '<button class="hp-ic hp-burger" data-act="menuOpen" aria-label="' + t("menu") + '">' + I.menu + "</button>" +
+        '<button class="hp-ic" data-act="openSearch" aria-label="' + t("search_lbl") + '">' + I.search + "</button>" +
+      "</div>" +
+      '<a class="hp-brand" href="#/home" data-go="home"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn"><b>Withaq</b></a>' +
+      '<nav class="hp-nav">' + nav + "</nav>" +
+      '<div class="hp-r">' +
+        '<button class="hp-lang" data-act="openPicker" aria-label="' + t("pick_country") + '">' + S.lang.toUpperCase() + " · " + cc.cur + "</button>" +
+        '<a class="hp-ic" href="#/bookings" data-go="bookings" aria-label="' + t("account") + '">' + I.user + "</a>" +
+        '<a class="hp-ic hp-cart" href="#/cart" data-go="cart" aria-label="' + t("cart") + '">' + I.bag +
+          '<i class="cartbadge' + (count() ? "" : " hide") + '">' + count() + "</i></a>" +
+        '<a class="btn gold sm hp-book" href="#/rooms" data-go="rooms">' + t("book_now") + "</a>" +
+      "</div></div></header>";
+  };
+
+  function menuHTML() {
+    var links = [["rooms", "nav_rooms"], ["tours", "nav_tours"], ["packages", "nav_packages"], ["cruise", "nav_cruise"],
+                 ["transfers", "nav_transfers"], ["offers", "nav_offers"], ["gallery", "nav_gallery"],
+                 ["bookings", "nav_bookings"], ["faq", "nav_faq"], ["contact", "nav_contact"]].map(function (l) {
+      return '<a href="#/' + l[0] + '" data-go="' + l[0] + '">' + t(l[1]) + "</a>";
+    }).join("");
+    return '<div class="menu-sheet" data-act="menuClose"><div class="menu-card" data-act="noop">' +
+      '<div class="mc-top"><b>' + t("menu") + '</b><button class="hp-ic" data-act="menuClose" aria-label="' + t("close") + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<nav class="mc-links">' + links + "</nav>" +
+      '<div class="mc-foot"><button class="picker" data-act="openPicker">' + S.lang.toUpperCase() + " · " + countryOf(S.country).cur + "</button>" +
+      '<a class="btn gold sm" href="#/cart" data-go="cart">' + t("cart") + " (" + count() + ")</a></div></div></div>";
+  }
+
+  /* ---------------- card add buttons ---------------- */
+  function decorateCards() {
+    var cards = document.querySelectorAll('a.card, a.tcard, article.rowcard');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.querySelector(".addc")) continue;
+      var link = c.tagName === "A" ? c : c.querySelector('a[href^="#/room/"]');
+      if (!link) continue;
+      var m = (link.getAttribute("href") || "").match(/#\/(room|tour)\/(.+)$/);
+      if (!m) continue;
+      var b = document.createElement("button");
+      b.className = "addc";
+      b.setAttribute("data-act", "quickAdd");
+      b.setAttribute("data-kind", m[1] === "room" ? "stay" : "tour");
+      b.setAttribute("data-id", m[2]);
+      b.setAttribute("aria-label", t("add_cart"));
+      b.innerHTML = I.bagPlus;
+      var ph = c.querySelector(".ph");
+      if (!ph) continue;
+      ph.appendChild(b);
+    }
+  }
+
+  /* ---------------- pickers on detail pages ---------------- */
+  function paxPick(actName, value, label) {
+    return '<div class="cpick-row"><span>' + label + "</span><div class=\"cstep\">" +
+      '<button data-act="' + actName + 'Dec" aria-label="−">−</button><b>' + value + "</b>" +
+      '<button data-act="' + actName + 'Inc" aria-label="+">+</button></div></div>';
+  }
+  function datePick(field, value, label) {
+    return '<div class="cpick-row"><span>' + label + '</span><input type="date" data-cart-field="' + field + '" value="' + value + '"></div>';
+  }
+  function pickerBox(inner) { return '<div class="cpick">' + inner + "</div>"; }
+
+  var _tour = VIEWS.tour;
+  VIEWS.tour = function (id) {
+    var x = tour(id);
+    var html = _tour(id);
+    var btn = '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("book_now") + "</button>";
+    if (html.indexOf(btn) > -1) {
+      var box = pickerBox(datePick("tourDate", S.tourDate || S.checkin, t("checkin")) +
+                          paxPick("tourPax", S.tourPax || guestCount(), t("guests")));
+      html = html.replace(btn, box + '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("add_cart") + "</button>");
+    }
+    return html;
+  };
+
+  var _pkg = VIEWS.package;
+  VIEWS.package = function (id) {
+    var html = _pkg(id);
+    var btn = '<button class="btn full mt16" data-act="addPkg" data-id="' + id + '">' + t("book_now") + "</button>";
+    if (html.indexOf(btn) > -1) {
+      var box = pickerBox(datePick("pkgDate", S.pkgDate || S.checkin, t("checkin")) +
+                          paxPick("pkgPax", S.pkgPax || guestCount(), t("guests")));
+      html = html.replace(btn, box + '<button class="btn full mt16" data-act="addPkg" data-id="' + id + '">' + t("add_cart") + "</button>");
+    }
+    return html;
+  };
+
+  /* transfers: one add button per car type */
+  var _transfers = VIEWS.transfers;
+  VIEWS.transfers = function () {
+    var rows = DATA.airports.map(function (a) {
+      function cell(k, label) {
+        return '<button class="tcar" data-act="addAirport" data-id="' + a.id + '" data-car="' + k + '">' +
+          "<b>" + money(a[k]) + "</b><span>" + label + "</span></button>";
+      }
+      return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(a.city)) + "</b><span>" + t("tr_airport") + "</span></div>" +
+        '<div class="tp">' + cell("sedan", "Sedan") + cell("van", "Van") + cell("minibus", "Mini bus") + "</div>" +
+        '<button class="btn sm" data-act="addAirport" data-id="' + a.id + '" data-car="sedan">' + t("add_cart") + "</button></div>";
+    }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_transfers") + "</b></div>" +
+      "<h1>" + t("tr_h1") + "</h1><p class=\"body\">" + t("tr_body") + "</p></div>" +
+      '<div class="wrap mt24"><div class="transfers">' + rows + "</div>" +
+      '<div class="vipcard"><div><h3 style="font-size:18px">' + t("tr_vip") + '</h3><p class="small muted">' + t("tr_vip_sub") + "</p></div>" +
+      '<button class="btn sm" data-act="addVip">' + t("add_cart") + "</button></div>" +
+      '<div class="note">' + t("rate_note") + "</div></div>";
+  };
+
+  /* booking page: the CTA becomes "add to cart" */
+  var _booking = VIEWS.booking;
+  VIEWS.booking = function () {
+    return _booking().split(">" + t("continue_pay") + "<").join(">" + t("add_cart") + "<");
+  };
+
+  /* ---------------- /cart ---------------- */
+  function row(l) {
+    var step = l.step ? '<div class="cstep"><button data-act="cartDec" data-uid="' + l.uid + '" aria-label="−">−</button>' +
+      "<b>" + l.qty + "</b><button data-act=\"cartInc\" data-uid=\"" + l.uid + '" aria-label="+">+</button></div>' : "";
+    return '<div class="cartrow">' +
+      '<img src="img/' + l.img + '.webp" alt="">' +
+      '<div class="ci"><span class="ckind">' + esc(l.kindLabel) + "</span>" +
+        "<b>" + esc(l.title) + "</b><span class=\"ill\">" + esc(l.sub) + "</span>" +
+        '<div class="cctl">' + step + '<button class="clink" data-act="cartRemove" data-uid="' + l.uid + '">' + t("remove") + "</button></div>" +
+      "</div>" +
+      '<div class="cprice"><b>' + money(l.amount) + "</b>" +
+        (l.qty > 1 && l.unit ? '<span class="ill">' + money(l.unit) + " × " + l.qty + "</span>" : "") + "</div>" +
+      "</div>";
+  }
+
+  VIEWS.cart = function () {
+    var ls = lines(), tot = cartTotal();
+    var head = demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("cart") + "</b></div>" +
+      "<h1>" + t("cart_h1") + "</h1><p class=\"body\">" + t("cart_body") + "</p></div>";
+    if (!ls.length) {
+      return head + '<div class="wrap mt24"><div class="cartempty">' +
+        '<div class="ce-ic">' + I.bag + "</div>" +
+        "<h3>" + t("cart_empty_t") + "</h3><p>" + t("cart_empty_b") + "</p>" +
+        '<div class="ce-btns"><a class="btn" href="#/rooms" data-go="rooms">' + t("cart_empty_cta") + "</a>" +
+        '<a class="btn ghost" href="#/tours" data-go="tours">' + t("nav_tours") + "</a></div></div></div>";
+    }
+    return head + '<div class="wrap mt24"><div class="split"><div>' +
+      '<div class="cartbar"><span>' + ls.length + " " + (ls.length === 1 ? t("item_word") : t("items_word")) + "</span>" +
+      '<button class="clink" data-act="cartClear">' + t("clear_cart") + "</button></div>" +
+      ls.map(row).join("") +
+      '<div class="mt16"><a class="link" href="#/rooms" data-go="rooms">' + t("keep_shopping") + ' <span class="arrow">→</span></a></div>' +
+      "</div><aside class=\"sticky-side\"><div class=\"sidecard\">" +
+      '<h3 style="font-size:19px">' + t("cart_summary") + "</h3>" +
+      '<div class="summary">' +
+      ls.map(function (l) {
+        return '<div class="line"><span>' + esc(l.title) + "</span><b>" + money(l.amount) + "</b></div>";
+      }).join("") +
+      '<div class="tot"><span>' + t("total") + " · " + t("illustrative") + "</span><b>" + money(tot) + "</b></div></div>" +
+      '<a class="btn full mt16" href="#/checkout" data-go="checkout">' + t("go_checkout") + "</a>" +
+      '<p class="small muted center mt8">' + t("cart_one_payment") + "</p>" +
+      '<p class="small muted center mt8">' + t("cart_note") + "</p>" +
+      "</div></aside></div></div>";
+  };
+
+  /* ---------------- one checkout for the whole cart ---------------- */
+  VIEWS.checkout = function () {
+    var ls = lines(), tot = cartTotal();
+    if (!ls.length) return VIEWS.cart();
+    var pays = [["card", "pay_card", "pay_card_sub", "VISA"], ["wallet", "pay_wallet", "pay_wallet_sub", "WALLET"],
+                ["apple", "pay_apple", "pay_apple_sub", "APPLE"], ["cash", "pay_cash", "pay_cash_sub", "CASH"]];
+    var payHTML = pays.map(function (p) {
+      var on = S.pay === p[0];
+      return '<button class="opt' + (on ? " on" : "") + '" data-act="pay" data-id="' + p[0] + '">' +
+        '<span class="rad"></span><span class="l">' + t(p[1]) + "<span>" + t(p[2]) + "</span></span></button>";
+    }).join("");
+    function field(key, label, type) {
+      return '<div class="field"><label>' + label + "</label><input data-model=\"" + key + "\" type=\"" + (type || "text") +
+        '" value="' + esc(S.guest[key]) + '"></div>';
+    }
+    return demoBanner() + '<div class="wrap phead"><div class="crumb"><a href="#/cart" data-go="cart">' + t("cart") + "</a> / <b>" + t("checkout_step") + "</b></div>" +
+      "<h1>" + t("checkout_h1") + "</h1><p class=\"body\">" + t("demo_pay_note") + "</p></div>" +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      '<h3 style="font-size:20px">' + t("traveller") + "</h3>" +
+      '<div class="form two">' + field("first", t("first_name")) + field("last", t("last_name")) +
+      field("email", t("email"), "email") + field("phone", t("phone")) + "</div>" +
+      '<h3 class="mt32" style="font-size:20px">' + t("cart_in") + '</h3>' +
+      '<div class="co-list">' + ls.map(function (l) {
+        return '<div class="co-row"><img src="img/' + l.img + '.webp" alt="">' +
+          '<div><span class="ckind">' + esc(l.kindLabel) + "</span><b>" + esc(l.title) + '</b><span class="ill">' + esc(l.sub) + "</span></div>" +
+          "<b>" + money(l.amount) + "</b></div>";
+      }).join("") + "</div>" +
+      '<h3 class="mt32" style="font-size:20px">' + t("payment_method") + '</h3><div class="opts mt12">' + payHTML + "</div>" +
+      '<div class="note">' + t("demo_pay_note") + "</div>" +
+      "</div><aside class=\"sticky-side\"><div class=\"sidecard\">" +
+      '<div class="summary" style="margin-top:0">' +
+      ls.map(function (l) { return '<div class="line"><span>' + esc(l.title) + "</span><b>" + money(l.amount) + "</b></div>"; }).join("") +
+      '<div class="tot"><span>' + t("total") + " · " + t("illustrative") + "</span><b>" + money(tot) + "</b></div></div>" +
+      '<button class="btn full mt12" data-act="payConfirm">' + t("pay_now", { t: money(tot) }) + "</button>" +
+      '<p class="small muted center mt8">' + t("demo_pay_note") + "</p>" +
+      "</div></aside></div></div>";
+  };
+
+  /* ---------------- actions ---------------- */
+  var _onClick = window.onClick;
+  window.onClick = function (e) {
+    var el = e.target.closest("[data-act],[data-go]");
+    if (!el) return;
+    var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
+    var uidA = el.getAttribute("data-uid");
+
+    if (act === "menuOpen") { e.preventDefault(); S.menuOpen = true; render(); return; }
+    if (act === "menuClose") {
+      if (e.target !== el && el.tagName !== "BUTTON" && !el.classList.contains("menu-sheet")) return;
+      e.preventDefault(); S.menuOpen = false; var s = document.querySelector(".menu-sheet"); if (s) s.remove(); return;
+    }
+    if (act === "quickAdd") { e.preventDefault(); quickAdd(el.getAttribute("data-kind"), id); return; }
+
+    if (act === "cartInc" || act === "cartDec") {
+      e.preventDefault();
+      var it = items.filter(function (x) { return x.uid === uidA; })[0];
+      if (!it) return;
+      setQty(uidA, (it.qty || 1) + (act === "cartInc" ? 1 : -1));
+      syncBadges(); S.keepScroll = window.pageYOffset; render(); return;
+    }
+    if (act === "cartRemove") { e.preventDefault(); remove(uidA); syncBadges(); S.keepScroll = window.pageYOffset; render(); return; }
+    if (act === "cartClear") { e.preventDefault(); if (!confirm(t("cart_clear_q"))) return; clear(); syncBadges(); S.keepScroll = window.pageYOffset; render(); return; }
+
+    if (act === "tourPaxInc" || act === "tourPaxDec") {
+      e.preventDefault(); S.tourPax = Math.max(1, Math.min(10, (S.tourPax || guestCount()) + (act === "tourPaxInc" ? 1 : -1)));
+      S.keepScroll = window.pageYOffset; render(); return;
+    }
+    if (act === "pkgPaxInc" || act === "pkgPaxDec") {
+      e.preventDefault(); S.pkgPax = Math.max(1, Math.min(10, (S.pkgPax || guestCount()) + (act === "pkgPaxInc" ? 1 : -1)));
+      S.keepScroll = window.pageYOffset; render(); return;
+    }
+
+    /* --- add to cart, one place for every product --- */
+    if (act === "addStay") {
+      e.preventDefault();
+      add({ kind: "stay", ref: S.bookRoom || "deluxe", qty: S.roomCount || 1,
+        meta: { checkin: S.checkin, checkout: S.checkout, nights: nights(), adults: S.adults, children: S.children, rooms: S.roomCount || 1 } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addTour") {
+      e.preventDefault();
+      var x = tour(id), opts = [];
+      if (S.tourSel && S.tourSel.id === id) {
+        DATA.tourOptions.forEach(function (g) { if (S.tourSel[g.key]) opts.push(S.tourSel[g.key]); });
+      }
+      add({ kind: "tour", ref: id, qty: S.tourPax || guestCount(), opts: opts, meta: { date: S.tourDate || S.checkin } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addPkg") {
+      e.preventDefault();
+      add({ kind: "package", ref: id, qty: S.pkgPax || guestCount(), meta: { date: S.pkgDate || S.checkin } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addCruise") {
+      e.preventDefault();
+      add({ kind: "cruise", ref: id, qty: guestCount(), meta: { date: S.checkin } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addAirport") {
+      e.preventDefault();
+      add({ kind: "transfer", ref: id, qty: 1, meta: { car: el.getAttribute("data-car") || "sedan" } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addVip") { e.preventDefault(); add({ kind: "vip", ref: "vip", qty: 1, meta: {} }); syncBadges(); toast(); return; }
+    if (act === "addShore") {
+      e.preventDefault();
+      add({ kind: "shore", ref: id, qty: guestCount(), meta: { time: "day" } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addTrain") {
+      e.preventDefault();
+      add({ kind: "train", ref: id, qty: guestCount(), meta: {} });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addOffer") {
+      e.preventDefault();
+      var o = pick(DATA.offers, id);
+      add({ kind: "promo", ref: o ? o.ref : "", qty: 1, meta: {} });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addCar") {
+      e.preventDefault();
+      add({ kind: "car", ref: el.getAttribute("data-id"), qty: 1, meta: { city: el.getAttribute("data-city") } });
+      syncBadges(); toast(); return;
+    }
+    if (act === "addRoute") {
+      e.preventDefault();
+      var ri = parseInt(el.getAttribute("data-i"), 10);
+      var rt = DATA.routes[ri];
+      add({ kind: "route", ref: ri, qty: rt && rt.per === "car" ? 1 : guestCount(), meta: {} });
+      syncBadges(); toast(); return;
+    }
+    if (act === "planToBasket") {
+      e.preventDefault();
+      (S.plan.out || []).forEach(function (d) {
+        if (d.tour) add({ kind: "tour", ref: d.tour.id, qty: guestCount(), opts: [], meta: { date: S.checkin } });
+      });
+      syncBadges(); go("cart"); return;
+    }
+
+    /* --- one checkout --- */
+    if (act === "payConfirm") {
+      e.preventDefault();
+      var ls = lines();
+      if (!ls.length) return;
+      var ref = "WTH-" + (3000 + Math.floor(Math.random() * 6900));
+      var tot = cartTotal();
+      var its = ls.map(function (l) { return { label: l.title, sub: l.sub, amount: l.amount }; });
+      S.lastBooking = { ref: ref, items: its, total: tot, pay: S.pay };
+      S.bookings.unshift({ ref: ref,
+        title: its[0].label + (its.length > 1 ? " +" + (its.length - 1) : ""),
+        when: its[0].sub, meta: t("status_confirmed"), total: tot,
+        pay: S.pay === "cash" ? "cash" : "paid", past: false });
+      clear();
+      go("confirm");
+      return;
+    }
+
+    _onClick(e);
+  };
+
+  var _onChange = window.onChange;
+  window.onChange = function (e) {
+    var el = e.target, f = el.getAttribute("data-cart-field");
+    if (f === "tourDate") { S.tourDate = el.value; S.keepScroll = window.pageYOffset; render(); return; }
+    if (f === "pkgDate") { S.pkgDate = el.value; S.keepScroll = window.pageYOffset; render(); return; }
+    _onChange(e);
+  };
+
+  /* ---------------- after every render ---------------- */
+  var _render = render;
+  render = function () {
+    var y = S.keepScroll;
+    S.keepScroll = null;
+    _render();
+    document.body.classList.toggle("route-home", S.route === "home");
+    /* fixed chrome must live outside the animated #app */
+    var oldH = document.querySelector("body > .hdr"); if (oldH) oldH.remove();
+    var hd = document.querySelector("#app .hdr");
+    if (hd) document.body.insertBefore(hd, document.body.firstChild);
+    var sheet = document.querySelector(".menu-sheet"); if (sheet) sheet.remove();
+    if (S.menuOpen) document.body.insertAdjacentHTML("beforeend", menuHTML());
+    decorateCards();
+    syncBadges();
+    if (y != null) window.scrollTo(0, y);
+  };
+
+  /* scroll: compress the pill */
+  function hdrState() {
+    var h = document.querySelector(".hdr");
+    if (!h) return;
+    var y = window.pageYOffset || 0;
+    if (h.classList.contains("mini") !== (y > 36)) h.classList.toggle("mini", y > 36);
+  }
+  window.addEventListener("scroll", hdrState, { passive: true });
+  window.addEventListener("resize", hdrState, { passive: true });
+  hdrState();
+
+  window.CART = { add: add, remove: remove, setQty: setQty, clear: clear, count: count, lines: lines, total: cartTotal };
 })();
 
 </script>
