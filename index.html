@@ -1014,6 +1014,10 @@ body.route-home .hdr{padding-top:10px}
 .spage .sres{padding:14px 10px;border-bottom:1px solid var(--line);border-radius:0;font-size:14px}
 .spage .sres:hover{background:rgba(16,28,25,.04)}
 @media(min-width:820px){.spage-h{font-size:44px}.spage .slist{max-width:720px}}
+.schips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.schip{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:12.5px;
+  color:var(--ink);letter-spacing:.02em}
+.schip:hover{border-color:var(--gold);color:var(--ink)}
 
 </style>
 </head>
@@ -4664,7 +4668,11 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="sbar spage-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>' +
       '<input id="q" data-model3="q" placeholder="' + esc(t("search_ph")) + '" value="' + esc(S.q || "") + '" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="' + esc(t("search_lbl")) + '">' +
       '<button class="clr" data-act="clearQ" aria-label="' + tt("clear", "Clear") + '" style="display:' + (q ? "grid" : "none") + '">×</button></div>' +
-      '<div id="sres">' + resultsHTML() + "</div></section>";
+      '<div id="sres">' + resultsHTML() + "</div>" +
+      (q ? "" : '<div class="schips">' + ["pyramids", "room", "transfer", "cruise", "offer", "luxor"].map(function (k) {
+        return '<button class="schip" data-act="searchChip" data-q="' + k + '">' + esc(tt("search_ph", "") ? k : k) + "</button>";
+      }).join("") + "</div>") +
+      "</section>";
   };
 
   /* ---------- basket helpers ---------- */
@@ -4678,6 +4686,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
     if (act === "openSearch") { e.preventDefault(); S.searchOpen = true; render(); syncVvh(); var q = document.getElementById("q"); if (q) q.focus(); return; }
     if (act === "clearQ") { e.preventDefault(); e.stopPropagation(); S.q = ""; var qi = document.getElementById("q"); if (qi) { qi.value = ""; qi.focus(); } paintResults(); return; }
+    if (act === "searchChip") { e.preventDefault(); S.q = el.getAttribute("data-q") || ""; var qi2 = document.getElementById("q");
+      if (qi2) { qi2.value = S.q; qi2.focus(); } paintResults(); return; }
     if (act === "closeSearch") {
       if (e.target !== el && el.tagName !== "BUTTON") return;
       e.preventDefault(); S.searchOpen = false; var s = document.querySelector(".search-sheet"); if (s) s.remove(); return;
