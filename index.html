@@ -490,6 +490,81 @@ body:has(.holdbar) .fab{bottom:132px}
 }
 @media (max-width:1120px){.nav a{font-size:11.5px}}
 
+/* ============ v4: section pages ============ */
+.icobtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.6);
+  display:grid;place-items:center;color:var(--ink)}
+.icobtn svg{width:16px;height:16px}
+.sidecard{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px}
+.incs{display:grid;gap:8px}
+.inc{display:flex;gap:9px;align-items:center;font-size:13px}
+.inc span{color:var(--gold)}
+.cruiselist{display:grid;gap:16px}
+.cruisecard{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.cruisecard .ph{aspect-ratio:16/9;overflow:hidden}
+.cruisecard .ph img{width:100%;height:100%;object-fit:cover}
+.cruisecard .b{padding:16px}
+.cruisecard h3{font-size:20px}
+.cruisecard .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.transfers{display:grid;gap:10px}
+.transferrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px 15px}
+.tl b{display:block;font-size:13.5px}
+.tl span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+.tp{display:flex;gap:18px;margin-inline-start:auto}
+.tp b{display:block;font-size:13px}
+.tp span{font-size:10px;color:var(--muted2)}
+.vipcard{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:1px solid var(--line);background:var(--paper2);border-radius:16px;padding:16px;margin-top:14px}
+.offers{display:grid;gap:14px}
+@media (min-width:820px){.offers{grid-template-columns:repeat(3,1fr)}}
+.offer{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.offer .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.offer .ph img{width:100%;height:100%;object-fit:cover}
+.offbadge{position:absolute;top:10px;inset-inline-start:10px;background:var(--clay);color:#fff;font-size:10px;
+  letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
+.offer .b{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.offer h3{font-size:17px}
+.offer p{font-size:12.5px;color:var(--muted2)}
+.offer .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.code{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px dashed var(--line);padding:5px 8px;border-radius:8px}
+.posts{display:grid;gap:14px}
+@media (min-width:820px){.posts{grid-template-columns:repeat(3,1fr)}}
+.postcard{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;display:block}
+.postcard .ph{aspect-ratio:16/10;overflow:hidden}
+.postcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.postcard:hover .ph img{transform:scale(1.04)}
+.postcard .b{padding:14px 15px 16px}
+.postcard h3{font-size:17px;line-height:1.3}
+.postcard p{font-size:12.5px;color:var(--muted2);margin-top:6px}
+.postcard .link{margin-top:10px;display:inline-block}
+.min{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:6px}
+.post{max-width:62ch;margin-top:22px}
+.faqlist{display:grid;gap:8px;max-width:70ch}
+.faqitem{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px}
+.faqitem summary{font-size:13.5px;font-weight:600;cursor:pointer;list-style:none}
+.faqitem summary::-webkit-details-marker{display:none}
+.faqitem summary::after{content:"+";float:inline-end;color:var(--gold);font-weight:400}
+.faqitem[open] summary::after{content:"–"}
+.faqitem p{font-size:13px;color:var(--muted2);margin-top:9px;line-height:1.55}
+.moregrid{display:grid;gap:8px}
+@media (min-width:720px){.moregrid{grid-template-columns:repeat(2,1fr)}}
+.morelink{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);
+  background:#fff;border-radius:12px;padding:13px 15px;font-size:13.5px}
+.morelink b{color:var(--gold);font-weight:400}
+.search-sheet{position:fixed;inset:0;z-index:210;background:rgba(9,18,15,.55);padding:14px;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;align-content:start;justify-items:center}
+.search-card{background:var(--paper);border-radius:18px;width:100%;max-width:620px;padding:12px;margin-top:6vh;max-height:80vh;overflow:auto}
+.sbar{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.sbar svg{width:18px;height:18px;color:var(--muted2);flex:0 0 auto}
+.sbar input{flex:1;border:0;background:transparent;font:inherit;font-size:14px;padding:6px 0;outline:none;color:var(--ink)}
+.slist{display:grid;gap:4px;margin-top:8px}
+.sres{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 8px;border-radius:10px;font-size:13px}
+.sres:hover{background:rgba(16,28,25,.05)}
+.sres b{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:500}
+.st{display:flex;flex-direction:column;gap:2px}
+.st b{font-size:13px}
+.st span{font-size:10px;color:var(--muted2)}
+@media (max-width:1120px){.nav a{font-size:11px;margin-inline-start:11px}}
+
 </style>
 </head>
 <body>
@@ -1199,6 +1274,221 @@ I18N.pt = {
   for (var l in X) { if (!I18N[l]) I18N[l] = { dir: "ltr" }; for (var k in X[l]) I18N[l][k] = X[l][k]; }
 })();
 
+/* WITHAQ demo — section navigation + new section strings, eight languages */
+(function () {
+  var X = {
+    en: { nav_packages: "Packages", nav_cruise: "Nile cruises", nav_transfers: "Transfers", nav_shore: "Shore excursions",
+      nav_hotels: "Hotels in Egypt", nav_train: "Train", nav_offers: "Hot offers", nav_blog: "Blog", nav_faq: "FAQ",
+      nav_contact: "Contact", nav_more: "More", sec_more_h: "Every section",
+      pkg_h1: "Egypt, <em>by the days</em> you have.", pkg_body: "Four packages, from two days to eight. Guides, cars and hotels are ours; you just pick the length.",
+      pkg_from: "From {p}", pkg_days: "{n} days · {m} nights",
+      cruise_h1: "The Nile, <em>slowly</em>.", cruise_body: "Full board on board, temples before the coaches, and both banks of Luxor.",
+      cruise_sail: "Sails {d}",
+      tr_h1: "Land, and we are <em>there</em>.", tr_body: "Airport transfers with a driver holding your name, and a VIP service inside arrivals.",
+      tr_airport: "Airport", tr_vip: "VIP meet and greet", tr_vip_sub: "Inside the arrivals hall, fast-track help", tr_add: "Add transfer",
+      shore_h1: "From the <em>ship</em> and back.", shore_body: "Day and overnight excursions timed to your port call, back before the gangway closes.",
+      shore_day: "One day tour", shore_overnight: "Overnight tour", shore_port: "Port",
+      hotels_h1: "Beds we <em>book</em> for you.", hotels_body: "When the inn is full, or you are moving south, we book the hotels we know in five cities.",
+      hotels_stars: "{n} stars", hotels_night: "per room, per night",
+      train_h1: "Sleep on the <em>rails</em>.", train_body: "The overnight sleeper between Cairo, Luxor and Aswan, booked with the cabin.",
+      train_sleeper: "Sleeper cabin", train_day: "Day train", train_book: "Add train",
+      offers_h1: "A few things, <em>cheaper</em>.", offers_body: "Three live offers this month. The code is for the live site; here it only changes the label.",
+      offers_off: "{n}% off", offers_code: "Code {c}",
+      blog_h1: "Notes from the <em>rooftop</em>.", blog_body: "Short pieces we write between breakfast and the first tour.",
+      blog_min: "{n} min read",
+      faq_h1: "Before you <em>ask</em>.", faq_body: "The five questions reception answers most.",
+      contact_h1: "Talk to <em>reception</em>.", contact_body: "Send the dates and what you want to do. In the live site the answer comes back the same day.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Message", contact_send: "Send the request",
+      contact_ok: "Saved on this device. In the live site reception answers within a day.",
+      contact_hotel: "The hotel",
+      search_ph: "Search tours, packages, places", search_empty: "Nothing matches that yet.", search_h: "Search",
+      search_all: "Everything" },
+    ar: { nav_packages: "الباكدجات", nav_cruise: "كروز النيل", nav_transfers: "التوصيل", nav_shore: "رحلات المراكب",
+      nav_hotels: "فنادق مصر", nav_train: "القطر", nav_offers: "عروض", nav_blog: "المدونة", nav_faq: "أسئلة",
+      nav_contact: "اتصل بنا", nav_more: "المزيد", sec_more_h: "كل الأقسام",
+      pkg_h1: "مصر، <em>على قد أيامك</em>.", pkg_body: "أربع باكدجات، من يومين لتمانية. المرشد والعربية والفندق علينا؛ إنت تختار المدة.",
+      pkg_from: "من {p}", pkg_days: "{n} أيام · {m} ليالي",
+      cruise_h1: "النيل، <em>بالراحة</em>.", cruise_body: "إقامة كاملة على المركب، المعابد قبل الأتوبيسات، والبرين في الأقصر.",
+      cruise_sail: "بتبحر {d}",
+      tr_h1: "تنزل، وتلاقينا <em>مستنيينك</em>.", tr_body: "توصيل من المطار بسواق شايل اسمك، وخدمة VIP جوّه صالة الوصول.",
+      tr_airport: "المطار", tr_vip: "استقبال VIP", tr_vip_sub: "جوّه صالة الوصول، ومساعدة في الإجراءات", tr_add: "أضف التوصيل",
+      shore_h1: "من <em>المركب</em> وترجع.", shore_body: "رحلات يوم وليلة متظبطة على توقيت مركبك، وترجع قبل ما السلم يتقفل.",
+      shore_day: "رحلة يوم", shore_overnight: "رحلة بليلة", shore_port: "الميناء",
+      hotels_h1: "أسرّة <em>بنحجزها</em> لك.", hotels_body: "لما الفندق يبقى كامل، أو إنت نازل الجنوب، بنحجز الفنادق اللي نعرفها في خمس مدن.",
+      hotels_stars: "{n} نجوم", hotels_night: "للغرفة، لليلة",
+      train_h1: "نم على <em>القضبان</em>.", train_body: "قطر النوم بين القاهرة والأقصر وأسوان، محجوز بالكابينة.",
+      train_sleeper: "كابينة نوم", train_day: "قطر نهاري", train_book: "أضف القطر",
+      offers_h1: "حاجات <em>أرخص</em>.", offers_body: "تلات عروض الشهر ده. الكود للموقع الحقيقي؛ هنا بيغيّر اللافتة بس.",
+      offers_off: "خصم {n}٪", offers_code: "كود {c}",
+      blog_h1: "ملاحظات من <em>السطح</em>.", blog_body: "حاجات قصيرة بنكتبها بين الفطار وأول جولة.",
+      blog_min: "قراية {n} دقايق",
+      faq_h1: "قبل ما <em>تسأل</em>.", faq_body: "أكتر خمس أسئلة الاستقبال بيجاوب عليها.",
+      contact_h1: "كلّم <em>الاستقبال</em>.", contact_body: "ابعت التواريخ وإنت عايز تعمل إيه. في الموقع الحقيقي الرد بييجي نفس اليوم.",
+      contact_whatsapp: "واتساب", contact_msg: "رسالتك", contact_send: "ابعت الطلب",
+      contact_ok: "اتحفظ على الجهاز ده. في الموقع الحقيقي الاستقبال بيرد في نفس اليوم.",
+      contact_hotel: "الفندق",
+      search_ph: "دوّر على جولة أو باكدج أو مكان", search_empty: "مفيش حاجة بالاسم ده لسه.", search_h: "بحث",
+      search_all: "كل حاجة" },
+    fr: { nav_packages: "Circuits", nav_cruise: "Croisières sur le Nil", nav_transfers: "Transferts", nav_shore: "Excursions portuaires",
+      nav_hotels: "Hôtels en Égypte", nav_train: "Train", nav_offers: "Offres", nav_blog: "Blog", nav_faq: "FAQ",
+      nav_contact: "Contact", nav_more: "Plus", sec_more_h: "Toutes les sections",
+      pkg_h1: "L'Égypte, <em>selon vos jours</em>.", pkg_body: "Quatre circuits, de deux à huit jours. Guides, voitures et hôtels sont à nous ; vous choisissez la durée.",
+      pkg_from: "Dès {p}", pkg_days: "{n} jours · {m} nuits",
+      cruise_h1: "Le Nil, <em>lentement</em>.", cruise_body: "Pension complète à bord, les temples avant les cars, et les deux rives de Louxor.",
+      cruise_sail: "Départs {d}",
+      tr_h1: "Vous atterrissez, nous <em>sommes là</em>.", tr_body: "Transferts aéroport avec un chauffeur qui porte votre nom, et un service VIP dans la zone d'arrivée.",
+      tr_airport: "Aéroport", tr_vip: "Accueil VIP", tr_vip_sub: "Dans le hall d'arrivée, aide aux formalités", tr_add: "Ajouter le transfert",
+      shore_h1: "Du <em>bateau</em> et retour.", shore_body: "Excursions d'un jour ou avec nuit, calées sur votre escale, retour avant la fermeture de la passerelle.",
+      shore_day: "Excursion d'un jour", shore_overnight: "Excursion avec nuit", shore_port: "Port",
+      hotels_h1: "Des lits que nous <em>réservons</em>.", hotels_body: "Quand l'auberge est pleine, ou quand vous descendez vers le sud, nous réservons les hôtels que nous connaissons dans cinq villes.",
+      hotels_stars: "{n} étoiles", hotels_night: "par chambre, par nuit",
+      train_h1: "Dormez sur les <em>rails</em>.", train_body: "Le train de nuit entre Le Caire, Louxor et Assouan, réservé avec la cabine.",
+      train_sleeper: "Cabine couchette", train_day: "Train de jour", train_book: "Ajouter le train",
+      offers_h1: "Quelques choses, <em>moins cher</em>.", offers_body: "Trois offres ce mois. Le code sert au site réel ; ici il ne change que l'étiquette.",
+      offers_off: "-{n}%", offers_code: "Code {c}",
+      blog_h1: "Notes depuis la <em>terrasse</em>.", blog_body: "De courts textes écrits entre le petit-déjeuner et la première visite.",
+      blog_min: "{n} min de lecture",
+      faq_h1: "Avant de <em>demander</em>.", faq_body: "Les cinq questions que la réception entend le plus.",
+      contact_h1: "Parlez à la <em>réception</em>.", contact_body: "Envoyez les dates et ce que vous voulez faire. Sur le site réel, la réponse arrive le jour même.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Message", contact_send: "Envoyer la demande",
+      contact_ok: "Enregistré sur cet appareil. Sur le site réel, la réception répond dans la journée.",
+      contact_hotel: "L'hôtel",
+      search_ph: "Chercher un tour, un circuit, un lieu", search_empty: "Rien ne correspond encore.", search_h: "Rechercher",
+      search_all: "Tout" },
+    de: { nav_packages: "Pakete", nav_cruise: "Nilkreuzfahrten", nav_transfers: "Transfers", nav_shore: "Landausflüge",
+      nav_hotels: "Hotels in Ägypten", nav_train: "Zug", nav_offers: "Angebote", nav_blog: "Blog", nav_faq: "FAQ",
+      nav_contact: "Kontakt", nav_more: "Mehr", sec_more_h: "Alle Bereiche",
+      pkg_h1: "Ägypten, <em>in Ihren Tagen</em>.", pkg_body: "Vier Pakete, von zwei bis acht Tagen. Guides, Autos und Hotels sind unsere; Sie wählen die Länge.",
+      pkg_from: "Ab {p}", pkg_days: "{n} Tage · {m} Nächte",
+      cruise_h1: "Der Nil, <em>langsam</em>.", cruise_body: "Vollpension an Bord, die Tempel vor den Bussen und beide Ufer von Luxor.",
+      cruise_sail: "Abfahrt {d}",
+      tr_h1: "Sie landen, wir sind <em>da</em>.", tr_body: "Flughafentransfers mit einem Fahrer, der Ihren Namen trägt, und ein VIP-Service in der Ankunftshalle.",
+      tr_airport: "Flughafen", tr_vip: "VIP-Empfang", tr_vip_sub: "In der Ankunftshalle, Hilfe bei den Formalitäten", tr_add: "Transfer hinzufügen",
+      shore_h1: "Vom <em>Schiff</em> und zurück.", shore_body: "Tages- und Übernachtungstouren, getimt auf Ihren Landgang, zurück bevor die Gangway schließt.",
+      shore_day: "Tagestour", shore_overnight: "Tour mit Übernachtung", shore_port: "Hafen",
+      hotels_h1: "Betten, die wir <em>buchen</em>.", hotels_body: "Wenn das Haus voll ist oder Sie nach Süden fahren, buchen wir die Hotels, die wir in fünf Städten kennen.",
+      hotels_stars: "{n} Sterne", hotels_night: "pro Zimmer, pro Nacht",
+      train_h1: "Schlafen auf den <em>Schienen</em>.", train_body: "Der Nachtzug zwischen Kairo, Luxor und Assuan, mit Kabine gebucht.",
+      train_sleeper: "Schlafkabine", train_day: "Tagzug", train_book: "Zug hinzufügen",
+      offers_h1: "Einiges <em>günstiger</em>.", offers_body: "Drei Angebote diesen Monat. Der Code gilt auf der echten Seite; hier ändert er nur das Etikett.",
+      offers_off: "{n}% Rabatt", offers_code: "Code {c}",
+      blog_h1: "Notizen von der <em>Terrasse</em>.", blog_body: "Kurze Texte, geschrieben zwischen Frühstück und erster Tour.",
+      blog_min: "{n} Min. Lesezeit",
+      faq_h1: "Bevor Sie <em>fragen</em>.", faq_body: "Die fünf Fragen, die die Rezeption am häufigsten hört.",
+      contact_h1: "Sprechen Sie mit der <em>Rezeption</em>.", contact_body: "Senden Sie die Daten und was Sie vorhaben. Auf der echten Seite kommt die Antwort am selben Tag.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Nachricht", contact_send: "Anfrage senden",
+      contact_ok: "Auf diesem Gerät gespeichert. Auf der echten Seite antwortet die Rezeption innerhalb eines Tages.",
+      contact_hotel: "Das Hotel",
+      search_ph: "Touren, Pakete, Orte suchen", search_empty: "Dazu gibt es noch nichts.", search_h: "Suchen",
+      search_all: "Alles" },
+    es: { nav_packages: "Paquetes", nav_cruise: "Cruceros por el Nilo", nav_transfers: "Traslados", nav_shore: "Excursiones de puerto",
+      nav_hotels: "Hoteles en Egipto", nav_train: "Tren", nav_offers: "Ofertas", nav_blog: "Blog", nav_faq: "Preguntas",
+      nav_contact: "Contacto", nav_more: "Más", sec_more_h: "Todas las secciones",
+      pkg_h1: "Egipto, <em>en tus días</em>.", pkg_body: "Cuatro paquetes, de dos a ocho días. Guías, coches y hoteles son nuestros; tú eliges la duración.",
+      pkg_from: "Desde {p}", pkg_days: "{n} días · {m} noches",
+      cruise_h1: "El Nilo, <em>despacio</em>.", cruise_body: "Pensión completa a bordo, los templos antes que los autocares y las dos orillas de Luxor.",
+      cruise_sail: "Sale {d}",
+      tr_h1: "Aterrizas y <em>estamos</em>.", tr_body: "Traslados de aeropuerto con un conductor con tu nombre y servicio VIP dentro de llegadas.",
+      tr_airport: "Aeropuerto", tr_vip: "Recibida VIP", tr_vip_sub: "Dentro de la sala de llegadas, ayuda con los trámites", tr_add: "Añadir traslado",
+      shore_h1: "Del <em>barco</em> y vuelta.", shore_body: "Excursiones de un día o con noche, ajustadas a tu escala, de vuelta antes de que cierren la pasarela.",
+      shore_day: "Excursión de un día", shore_overnight: "Excursión con noche", shore_port: "Puerto",
+      hotels_h1: "Camas que <em>reservamos</em>.", hotels_body: "Cuando la posada está llena, o si bajas al sur, reservamos los hoteles que conocemos en cinco ciudades.",
+      hotels_stars: "{n} estrellas", hotels_night: "por habitación y noche",
+      train_h1: "Duerme sobre los <em>raíles</em>.", train_body: "El tren nocturno entre El Cairo, Luxor y Asuán, reservado con cabina.",
+      train_sleeper: "Cabina cama", train_day: "Tren de día", train_book: "Añadir tren",
+      offers_h1: "Algunas cosas, <em>más baratas</em>.", offers_body: "Tres ofertas este mes. El código es para el sitio real; aquí solo cambia la etiqueta.",
+      offers_off: "-{n}%", offers_code: "Código {c}",
+      blog_h1: "Notas desde la <em>azotea</em>.", blog_body: "Textos cortos que escribimos entre el desayuno y el primer tour.",
+      blog_min: "{n} min de lectura",
+      faq_h1: "Antes de <em>preguntar</em>.", faq_body: "Las cinco preguntas que más oye recepción.",
+      contact_h1: "Habla con <em>recepción</em>.", contact_body: "Manda las fechas y lo que quieres hacer. En el sitio real la respuesta llega el mismo día.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Mensaje", contact_send: "Enviar la solicitud",
+      contact_ok: "Guardado en este dispositivo. En el sitio real recepción responde en un día.",
+      contact_hotel: "El hotel",
+      search_ph: "Buscar tours, paquetes, lugares", search_empty: "Todavía no hay nada con eso.", search_h: "Buscar",
+      search_all: "Todo" },
+    it: { nav_packages: "Pacchetti", nav_cruise: "Crociere sul Nilo", nav_transfers: "Transfer", nav_shore: "Escursioni dal porto",
+      nav_hotels: "Hotel in Egitto", nav_train: "Treno", nav_offers: "Offerte", nav_blog: "Blog", nav_faq: "Domande",
+      nav_contact: "Contatti", nav_more: "Altro", sec_more_h: "Tutte le sezioni",
+      pkg_h1: "L'Egitto, <em>nei tuoi giorni</em>.", pkg_body: "Quattro pacchetti, da due a otto giorni. Guide, auto e hotel sono nostri; scegli tu la durata.",
+      pkg_from: "Da {p}", pkg_days: "{n} giorni · {m} notti",
+      cruise_h1: "Il Nilo, <em>lentamente</em>.", cruise_body: "Pensione completa a bordo, i templi prima dei pullman e le due rive di Luxor.",
+      cruise_sail: "Parte {d}",
+      tr_h1: "Atterri e <em>siamo lì</em>.", tr_body: "Transfer dall'aeroporto con un autista che porta il tuo nome e servizio VIP dentro gli arrivi.",
+      tr_airport: "Aeroporto", tr_vip: "Accoglienza VIP", tr_vip_sub: "Dentro la sala arrivi, aiuto con le pratiche", tr_add: "Aggiungi transfer",
+      shore_h1: "Dalla <em>nave</em> e ritorno.", shore_body: "Escursioni di un giorno o con notte, calibrate sulla tua sosta, rientro prima della chiusura della passerella.",
+      shore_day: "Escursione di un giorno", shore_overnight: "Escursione con notte", shore_port: "Porto",
+      hotels_h1: "Letti che <em>prenotiamo</em>.", hotels_body: "Quando la locanda è piena, o se scendi a sud, prenotiamo gli hotel che conosciamo in cinque città.",
+      hotels_stars: "{n} stelle", hotels_night: "per camera, a notte",
+      train_h1: "Dormi sui <em>binari</em>.", train_body: "Il treno notturno tra Il Cairo, Luxor e Assuan, prenotato con cabina.",
+      train_sleeper: "Cabina letto", train_day: "Treno diurno", train_book: "Aggiungi treno",
+      offers_h1: "Qualcosa, <em>a meno</em>.", offers_body: "Tre offerte questo mese. Il codice vale sul sito reale; qui cambia solo l'etichetta.",
+      offers_off: "-{n}%", offers_code: "Codice {c}",
+      blog_h1: "Note dalla <em>terrazza</em>.", blog_body: "Testi brevi scritti tra la colazione e il primo tour.",
+      blog_min: "{n} min di lettura",
+      faq_h1: "Prima di <em>chiedere</em>.", faq_body: "Le cinque domande che la reception sente di più.",
+      contact_h1: "Parla con la <em>reception</em>.", contact_body: "Manda le date e cosa vuoi fare. Sul sito reale la risposta arriva lo stesso giorno.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Messaggio", contact_send: "Invia la richiesta",
+      contact_ok: "Salvato su questo dispositivo. Sul sito reale la reception risponde entro un giorno.",
+      contact_hotel: "L'hotel",
+      search_ph: "Cerca tour, pacchetti, luoghi", search_empty: "Non c'è ancora nulla.", search_h: "Cerca",
+      search_all: "Tutto" },
+    ru: { nav_packages: "Пакеты", nav_cruise: "Круизы по Нилу", nav_transfers: "Трансферы", nav_shore: "Экскурсии с борта",
+      nav_hotels: "Отели Египта", nav_train: "Поезд", nav_offers: "Предложения", nav_blog: "Блог", nav_faq: "Вопросы",
+      nav_contact: "Контакты", nav_more: "Ещё", sec_more_h: "Все разделы",
+      pkg_h1: "Египет, <em>в ваши дни</em>.", pkg_body: "Четыре пакета, от двух до восьми дней. Гиды, машины и отели наши; вы выбираете длину.",
+      pkg_from: "От {p}", pkg_days: "{n} дней · {m} ночей",
+      cruise_h1: "Нил, <em>не спеша</em>.", cruise_body: "Полный пансион на борту, храмы до автобусов и оба берега Луксора.",
+      cruise_sail: "Отправление {d}",
+      tr_h1: "Вы прилетаете, мы <em>там</em>.", tr_body: "Трансферы из аэропорта с водителем, который держит ваше имя, и VIP-сервис в зале прилёта.",
+      tr_airport: "Аэропорт", tr_vip: "VIP-встреча", tr_vip_sub: "В зале прилёта, помощь с формальностями", tr_add: "Добавить трансфер",
+      shore_h1: "С <em>борта</em> и обратно.", shore_body: "Однодневные и с ночёвкой, под вашу стоянку, назад до закрытия трапа.",
+      shore_day: "Однодневная", shore_overnight: "С ночёвкой", shore_port: "Порт",
+      hotels_h1: "Места, которые мы <em>бронируем</em>.", hotels_body: "Когда гостиница полна или вы едете на юг, мы бронируем отели, которые знаем, в пяти городах.",
+      hotels_stars: "{n} звёзд", hotels_night: "за номер в сутки",
+      train_h1: "Спать на <em>рельсах</em>.", train_body: "Ночной поезд между Каиром, Луксором и Асуаном, с кабиной.",
+      train_sleeper: "Спальная кабина", train_day: "Дневной поезд", train_book: "Добавить поезд",
+      offers_h1: "Кое-что <em>дешевле</em>.", offers_body: "Три предложения в этом месяце. Код для настоящего сайта; здесь он меняет только надпись.",
+      offers_off: "−{n}%", offers_code: "Код {c}",
+      blog_h1: "Заметки с <em>террасы</em>.", blog_body: "Короткие тексты между завтраком и первой экскурсией.",
+      blog_min: "{n} мин чтения",
+      faq_h1: "Прежде чем <em>спросить</em>.", faq_body: "Пять вопросов, которые чаще всего слышит ресепшен.",
+      contact_h1: "Напишите на <em>ресепшен</em>.", contact_body: "Пришлите даты и что хотите делать. На настоящем сайте ответ приходит в тот же день.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Сообщение", contact_send: "Отправить запрос",
+      contact_ok: "Сохранено на этом устройстве. На настоящем сайте ресепшен отвечает в течение дня.",
+      contact_hotel: "Гостиница",
+      search_ph: "Искать экскурсии, пакеты, места", search_empty: "Пока ничего не найдено.", search_h: "Поиск",
+      search_all: "Всё" },
+    pt: { nav_packages: "Pacotes", nav_cruise: "Cruzeiros no Nilo", nav_transfers: "Transfers", nav_shore: "Excursões de porto",
+      nav_hotels: "Hotéis no Egito", nav_train: "Trem", nav_offers: "Ofertas", nav_blog: "Blog", nav_faq: "Perguntas",
+      nav_contact: "Contato", nav_more: "Mais", sec_more_h: "Todas as seções",
+      pkg_h1: "O Egito, <em>nos seus dias</em>.", pkg_body: "Quatro pacotes, de dois a oito dias. Guias, carros e hotéis são nossos; você escolhe a duração.",
+      pkg_from: "A partir de {p}", pkg_days: "{n} dias · {m} noites",
+      cruise_h1: "O Nilo, <em>devagar</em>.", cruise_body: "Pensão completa a bordo, os templos antes dos ônibus e as duas margens de Luxor.",
+      cruise_sail: "Sai {d}",
+      tr_h1: "Você pousa e a gente <em>está lá</em>.", tr_body: "Transfers do aeroporto com motorista segurando seu nome e serviço VIP dentro da chegada.",
+      tr_airport: "Aeroporto", tr_vip: "Recepção VIP", tr_vip_sub: "Dentro da sala de desembarque, ajuda com a papelada", tr_add: "Adicionar transfer",
+      shore_h1: "Do <em>navio</em> e de volta.", shore_body: "Excursões de um dia ou com noite, no horário da sua escala, de volta antes de fecharem a passarela.",
+      shore_day: "Excursão de um dia", shore_overnight: "Excursão com noite", shore_port: "Porto",
+      hotels_h1: "Camas que a gente <em>reserva</em>.", hotels_body: "Quando a pousada está cheia, ou se você desce para o sul, reservamos os hotéis que conhecemos em cinco cidades.",
+      hotels_stars: "{n} estrelas", hotels_night: "por quarto e por noite",
+      train_h1: "Durma sobre os <em>trilhos</em>.", train_body: "O trem noturno entre Cairo, Luxor e Assuã, reservado com cabine.",
+      train_sleeper: "Cabine leito", train_day: "Trem diurno", train_book: "Adicionar trem",
+      offers_h1: "Algumas coisas, <em>mais baratas</em>.", offers_body: "Três ofertas neste mês. O código é para o site real; aqui ele só muda a etiqueta.",
+      offers_off: "−{n}%", offers_code: "Código {c}",
+      blog_h1: "Notas do <em>terraço</em>.", blog_body: "Textos curtos escritos entre o café da manhã e o primeiro passeio.",
+      blog_min: "{n} min de leitura",
+      faq_h1: "Antes de <em>perguntar</em>.", faq_body: "As cinco perguntas que a recepção mais ouve.",
+      contact_h1: "Fale com a <em>recepção</em>.", contact_body: "Mande as datas e o que quer fazer. No site real a resposta chega no mesmo dia.",
+      contact_whatsapp: "WhatsApp", contact_msg: "Mensagem", contact_send: "Enviar o pedido",
+      contact_ok: "Salvo neste aparelho. No site real a recepção responde em um dia.",
+      contact_hotel: "O hotel",
+      search_ph: "Buscar passeios, pacotes, lugares", search_empty: "Ainda não há nada com isso.", search_h: "Buscar",
+      search_all: "Tudo" }
+  };
+  for (var l in X) { if (!I18N[l]) I18N[l] = { dir: "ltr" }; for (var k in X[l]) I18N[l][k] = X[l][k]; }
+})();
+
 /* WITHAQ demo — content. All prices are illustrative placeholders. */
 var DATA = {
   hotel: { name: "Withaq Pyramids Inn", addr: "8 Amira Fadia St, Giza", phone: "+20 102 992 4043",
@@ -1504,6 +1794,138 @@ DATA.routes = [
   { from: "luxor", to: "aswan", mode: "train", price: 12, per: "person", dur: "3h" }
 ];
 
+/* WITHAQ demo — packages, cruises, airport transfers, shore excursions, partner hotels, train, offers, blog, faq */
+DATA.packages = [
+  { id: "p2", days: 2, nights: 1, price: 370, img: "hp01", city: "cairo",
+    name: { en: "Cairo highlights, 2 days", ar: "أهم معالم القاهرة، يومين", fr: "Le Caire essentiel, 2 jours", de: "Kairo kompakt, 2 Tage" },
+    desc: { en: "Pyramids, the museum and the bazaar with a private guide, one night in the hotel.",
+            ar: "الأهرامات والمتحف والبازار مع مرشد خاص، وليلة في الفندق.",
+            fr: "Pyramides, musée et bazar avec un guide privé, une nuit à l'hôtel.",
+            de: "Pyramiden, Museum und Basar mit privatem Guide, eine Nacht im Hotel." },
+    incl: ["inc_guide", "inc_car", "inc_pickup", "breakfast_incl"] },
+  { id: "p3", days: 3, nights: 2, price: 520, img: "tour-pyramids", city: "cairo",
+    name: { en: "Cairo & Saqqara, 3 days", ar: "القاهرة وسقارة، ٣ أيام", fr: "Le Caire et Saqqara, 3 jours", de: "Kairo & Sakkara, 3 Tage" },
+    desc: { en: "Two full days: the plateau and the step pyramid, then the old city and Khan el-Khalili.",
+            ar: "يومين كاملين: الهضبة والهرم المدرج، وبعدها البلد القديمة وخان الخليلي.",
+            fr: "Deux journées pleines : le plateau et la pyramide à degrés, puis la vieille ville et Khan el-Khalili.",
+            de: "Zwei volle Tage: das Plateau und die Stufenpyramide, dann Altstadt und Khan el-Khalili." },
+    incl: ["inc_guide", "inc_car", "inc_pickup", "breakfast_incl"] },
+  { id: "p5", days: 5, nights: 4, price: 980, img: "tour-karnak", city: "luxor",
+    name: { en: "Cairo, Luxor & the Nile, 5 days", ar: "القاهرة والأقصر والنيل، ٥ أيام", fr: "Le Caire, Louxor et le Nil, 5 jours", de: "Kairo, Luxor & der Nil, 5 Tage" },
+    desc: { en: "Two nights in Cairo, a morning flight south, Karnak and the Valley of the Kings, and a felucca sunset.",
+            ar: "ليلتين في القاهرة، طيران الصبح للأقصر، الكرنك ووادي الملوك، ومغرب في فلوكة.",
+            fr: "Deux nuits au Caire, vol matinal vers le sud, Karnak et la Vallée des Rois, un coucher de soleil en felouque.",
+            de: "Zwei Nächte in Kairo, Morgenflug nach Süden, Karnak und das Tal der Könige, Sonnenuntergang auf einer Feluke." },
+    incl: ["inc_guide", "inc_car", "breakfast_incl", "inc_water"] },
+  { id: "p8", days: 8, nights: 7, price: 1650, img: "d-aswan-philae", city: "aswan",
+    name: { en: "Egypt in 8 days, Cairo to Aswan", ar: "مصر في ٨ أيام، من القاهرة لأسوان", fr: "L'Égypte en 8 jours, du Caire à Assouan", de: "Ägypten in 8 Tagen, Kairo bis Assuan" },
+    desc: { en: "Cairo, a Nile cruise from Aswan to Luxor, Abu Simbel at sunrise, and the Mediterranean on the way back.",
+            ar: "القاهرة، وكروز النيل من أسوان للأقصر، وأبو سمبل عند الشروق، والبحر المتوسط في الرجوع.",
+            fr: "Le Caire, une croisière sur le Nil d'Assouan à Louxor, Abou Simbel au lever du soleil, et la Méditerranée au retour.",
+            de: "Kairo, eine Nilkreuzfahrt von Assuan nach Luxor, Abu Simbel bei Sonnenaufgang und das Mittelmeer auf dem Rückweg." },
+    incl: ["inc_guide", "inc_car", "inc_pickup", "breakfast_incl"] }
+];
+
+DATA.cruises = [
+  { id: "nile4", days: 4, nights: 3, from: "aswan", to: "luxor", price: 1140, img: "d-aswan-philae", sail: "Wed & Fri",
+    name: { en: "Nile cruise, Aswan to Luxor", ar: "كروز النيل، من أسوان للأقصر", fr: "Croisière sur le Nil, Assouan à Louxor", de: "Nilkreuzfahrt, Assuan nach Luxor" },
+    desc: { en: "Three nights on board: Kom Ombo, Edfu, the Esna lock and both banks of Luxor, full board.",
+            ar: "تلات ليالي على المركب: كوم أمبو وإدفو وقفل إسنا والبرين في الأقصر، إقامة كاملة.",
+            fr: "Trois nuits à bord : Kom Ombo, Edfou, l'écluse d'Esna et les deux rives de Louxor, pension complète.",
+            de: "Drei Nächte an Bord: Kom Ombo, Edfu, die Esna-Schleuse und beide Ufer von Luxor, Vollpension." },
+    incl: ["inc_guide", "breakfast_incl", "inc_water"] },
+  { id: "nile5", days: 5, nights: 4, from: "luxor", to: "aswan", price: 1290, img: "tour-karnak", sail: "Mon & Sat",
+    name: { en: "Nile cruise, Luxor to Aswan", ar: "كروز النيل، من الأقصر لأسوان", fr: "Croisière sur le Nil, Louxor à Assouan", de: "Nilkreuzfahrt, Luxor nach Assuan" },
+    desc: { en: "Four nights: Karnak first, then the river south to Kom Ombo, Edfu and a Nubian evening in Aswan.",
+            ar: "أربع ليالي: الكرنك الأول، وبعدها النيل جنوبًا لكوم أمبو وإدفو وسهرة نوبية في أسوان.",
+            fr: "Quatre nuits : Karnak d'abord, puis le fleuve vers le sud, Kom Ombo, Edfou et une soirée nubienne à Assouan.",
+            de: "Vier Nächte: zuerst Karnak, dann den Fluss nach Süden, Kom Ombo, Edfu und ein nubischer Abend in Assuan." },
+    incl: ["inc_guide", "breakfast_incl", "inc_water"] }
+];
+
+DATA.airports = [
+  { id: "cairo", city: "cairo", sedan: 25, van: 40, minibus: 65 },
+  { id: "luxor", city: "luxor", sedan: 20, van: 32, minibus: 50 },
+  { id: "aswan", city: "aswan", sedan: 20, van: 30, minibus: 48 },
+  { id: "alex", city: "alex", sedan: 22, van: 35, minibus: 55 }
+];
+
+DATA.ports = [
+  { id: "alexandria", city: "alex", day: 180, night: 460, img: "d-alex-qaitbay" },
+  { id: "portsaid", city: "cairo", day: 150, night: 0, img: "tour-sphinx" },
+  { id: "safaga", city: "luxor", day: 195, night: 0, img: "d-luxor-valley" },
+  { id: "sokhna", city: "cairo", day: 120, night: 0, img: "d-cairo-oldcairo" }
+];
+
+DATA.partnerHotels = [
+  { city: "cairo", stars: 5, from: 95, img: "hp08" },
+  { city: "luxor", stars: 5, from: 85, img: "tour-karnak" },
+  { city: "aswan", stars: 4, from: 70, img: "d-aswan-nubian" },
+  { city: "alex", stars: 4, from: 80, img: "d-alex-library" },
+  { city: "siwa", stars: 4, from: 60, img: "d-siwa" }
+];
+
+DATA.train = [
+  { id: "slp-luxor", from: "cairo", to: "luxor", price: 80, dur: "9h 30m", sleeper: true },
+  { id: "slp-aswan", from: "cairo", to: "aswan", price: 95, dur: "12h", sleeper: true },
+  { id: "day-aswan", from: "luxor", to: "aswan", price: 25, dur: "3h", sleeper: false }
+];
+
+DATA.offers = [
+  { id: "o1", kind: "stay", pct: 20, img: "hp12", ref: "WTH20",
+    title: { en: "Three nights, 20% off", ar: "تلات ليالي بخصم ٢٠٪", fr: "Trois nuits, 20% de moins", de: "Drei Nächte, 20% günstiger" },
+    desc: { en: "Book three nights or more in January and February and the third night is on the house.",
+            ar: "احجز تلات ليالي أو أكتر في يناير وفبراير والتالتة علينا.",
+            fr: "Réservez trois nuits ou plus en janvier et février : la troisième est offerte.",
+            de: "Buchen Sie drei Nächte oder mehr im Januar und Februar, die dritte geht aufs Haus." } },
+  { id: "o2", kind: "tour", pct: 15, img: "tour-sphinx", ref: "GIZA15",
+    title: { en: "Pyramids morning, 15% off", ar: "صباح الأهرامات بخصم ١٥٪", fr: "Matinée pyramides, 15% de moins", de: "Pyramiden am Morgen, 15% günstiger" },
+    desc: { en: "The 08:00 Giza tour, booked two days ahead, at 15% less.",
+            ar: "جولة الجيزة ٨ الصبح، محجوزة قبلها يومين، بخصم ١٥٪.",
+            fr: "La visite de Gizeh de 8h, réservée deux jours avant, à moins 15%.",
+            de: "Die Gizeh-Tour um 8 Uhr, zwei Tage vorher gebucht, 15% günstiger." } },
+  { id: "o3", kind: "package", pct: 10, img: "d-aswan-abusimbel", ref: "EGYPT10",
+    title: { en: "8-day package, 10% off", ar: "باكدج ٨ أيام بخصم ١٠٪", fr: "Circuit 8 jours, 10% de moins", de: "8-Tage-Paket, 10% günstiger" },
+    desc: { en: "The full Cairo to Aswan route, booked as one, with the cruise included.",
+            ar: "الخط الكامل من القاهرة لأسوان، محجوز مرة واحدة، والكروز مشمول.",
+            fr: "Le parcours complet du Caire à Assouan, réservé d'un coup, croisière incluse.",
+            de: "Die ganze Route Kairo bis Assuan, als eines gebucht, Kreuzfahrt inklusive." } }
+];
+
+DATA.posts = [
+  { id: "b1", img: "hp01", min: 4,
+    title: { en: "What to see in Giza in one morning", ar: "تشوف إيه في الجيزة في صباح واحد", fr: "Que voir à Gizeh en une matinée", de: "Was Sie in Gizeh an einem Morgen sehen" },
+    excerpt: { en: "The plateau opens at eight. Here is the order that beats the coaches, and where to stand for the photo.",
+               ar: "الهضبة بتفتح ٨. ده الترتيب اللي بيسبق الأتوبيسات، وفين تقف للصورة.",
+               fr: "Le plateau ouvre à huit heures. Voici l'ordre qui devance les cars, et où se placer pour la photo.",
+               de: "Das Plateau öffnet um acht. Diese Reihenfolge schlägt die Reisebusse, und hier stehen Sie für das Foto." } },
+  { id: "b2", img: "hp04", min: 3,
+    title: { en: "Breakfast on a rooftop facing the pyramids", ar: "فطار على سطح قصاد الهرم", fr: "Petit-déjeuner sur une terrasse face aux pyramides", de: "Frühstück auf einer Terrasse vor den Pyramiden" },
+    excerpt: { en: "What we serve from seven, and why the light at that hour is worth waking up for.",
+               ar: "بنقدّم إيه من ٧ الصبح، وليه النور في الساعة دي يستاهل تصحى عشانه.",
+               fr: "Ce que nous servons dès sept heures, et pourquoi la lumière de cette heure vaut le réveil.",
+               de: "Was wir ab sieben servieren, und warum sich das Licht zu dieser Stunde lohnt." } },
+  { id: "b3", img: "d-luxor-valley", min: 6,
+    title: { en: "Luxor in a day from Cairo, honestly", ar: "الأقصر في يوم من القاهرة، بصراحة", fr: "Louxor en un jour depuis Le Caire, honnêtement", de: "Luxor an einem Tag ab Kairo, ehrlich" },
+    excerpt: { en: "The flight, the timing, what you will not have time for, and when to stay the night instead.",
+               ar: "الطيران والتوقيت، وإيه اللي مش هتلحق تشوفه، وإمتى تبات بدل كده.",
+               fr: "Le vol, le timing, ce que vous ne verrez pas, et quand il vaut mieux dormir sur place.",
+               de: "Der Flug, das Timing, was Sie nicht schaffen, und wann Sie besser dort übernachten." } }
+];
+
+DATA.faq = [
+  { id: "f1", q: { en: "How far is the hotel from the pyramids?", ar: "الفندق بعيد عن الهرم قد إيه؟", fr: "L'hôtel est à quelle distance des pyramides ?", de: "Wie weit ist das Hotel von den Pyramiden entfernt?" },
+    a: { en: "Five minutes by car to the plateau gate, on a quiet street off the main road.", ar: "خمس دقايق بالعربية لباب الهضبة، في شارع هادي بعيد عن الطريق الرئيسي.", fr: "Cinq minutes en voiture jusqu'à l'entrée du plateau, dans une rue calme à l'écart de la route principale.", de: "Fünf Minuten mit dem Auto bis zum Eingang des Plateaus, in einer ruhigen Straße abseits der Hauptstraße." } },
+  { id: "f2", q: { en: "Is airport pickup included?", ar: "التوصيل من المطار مشمول؟", fr: "Le transfert depuis l'aéroport est inclus ?", de: "Ist der Flughafentransfer inklusive?" },
+    a: { en: "Not in the room rate. A private car from Cairo airport starts at 25 USD and can be added at booking.", ar: "مش في سعر الغرفة. عربية خاصة من مطار القاهرة بتبدأ من ٢٥ دولار وتقدر تضيفها وقت الحجز.", fr: "Pas dans le tarif de la chambre. Une voiture privée depuis l'aéroport du Caire commence à 25 USD, à ajouter à la réservation.", de: "Nicht im Zimmerpreis. Ein Privatwagen ab Flughafen Kairo beginnt bei 25 USD und lässt sich bei der Buchung ergänzen." } },
+  { id: "f3", q: { en: "When can I check in?", ar: "أقدر أدخل الغرفة إمتى؟", fr: "À quelle heure puis-je arriver ?", de: "Ab wann kann ich einchecken?" },
+    a: { en: "From 13:00, and up to 14:00 on busy days. Early arrival can be arranged if the room is free.", ar: "من ١ الظهر، ولحد ٢ في الأيام المزدحمة. الوصول المبكر ممكن لو الغرفة فاضية.", fr: "À partir de 13h, et jusqu'à 14h les jours chargés. Une arrivée plus tôt est possible si la chambre est libre.", de: "Ab 13 Uhr, an vollen Tagen bis 14 Uhr. Früher geht, wenn das Zimmer frei ist." } },
+  { id: "f4", q: { en: "Do you arrange guides in other languages?", ar: "بتوفروا مرشدين بلغات تانية؟", fr: "Proposez-vous des guides dans d'autres langues ?", de: "Gibt es Guides in anderen Sprachen?" },
+    a: { en: "English and Arabic daily. French, German, Spanish, Italian and Russian with 24 hours notice.", ar: "إنجليزي وعربي يوميًا. فرنساوي وألماني وإسباني وإيطالي وروسي بإشعار ٢٤ ساعة.", fr: "Anglais et arabe tous les jours. Français, allemand, espagnol, italien et russe avec 24 h de préavis.", de: "Täglich Englisch und Arabisch. Französisch, Deutsch, Spanisch, Italienisch und Russisch mit 24 Stunden Vorlauf." } },
+  { id: "f5", q: { en: "Can I cancel a booking?", ar: "أقدر ألغي الحجز؟", fr: "Puis-je annuler une réservation ?", de: "Kann ich eine Buchung stornieren?" },
+    a: { en: "Free up to 24 hours before arrival for rooms, and 48 hours for packages and cruises.", ar: "مجانًا لحد ٢٤ ساعة قبل الوصول للغرف، و٤٨ ساعة للباكدجات والكروز.", fr: "Gratuit jusqu'à 24 h avant l'arrivée pour les chambres, 48 h pour les circuits et croisières.", de: "Kostenlos bis 24 Stunden vor Ankunft bei Zimmern, 48 Stunden bei Paketen und Kreuzfahrten." } }
+];
+
 /* WITHAQ demo — content in Spanish, Italian, Russian, Portuguese */
 (function () {
   var C = {
@@ -1663,6 +2085,100 @@ DATA.routes = [
     DATA.cars.forEach(function (c) { var v = CAR[lg][c.id]; if (v) { c.name[lg] = v[0]; c.meta[lg] = v[1]; } });
     DATA.tourOptions.forEach(function (g) {
       g.items.forEach(function (it) { var v = OPT[lg][it.id]; if (v) { it.label[lg] = v[0]; it.sub[lg] = v[1]; } });
+    });
+  });
+})();
+
+/* WITHAQ demo — packages, cruises, offers, posts, faq in Spanish, Italian, Russian, Portuguese */
+(function () {
+  var P = {
+    es: { p2: ["Lo mejor de El Cairo, 2 días", "Pirámides, museo y bazar con guía privado, una noche en el hotel."],
+      p3: ["El Cairo y Saqqara, 3 días", "Dos días completos: la meseta y la pirámide escalonada, luego la ciudad vieja y Jan el-Jalili."],
+      p5: ["El Cairo, Luxor y el Nilo, 5 días", "Dos noches en El Cairo, vuelo por la mañana al sur, Karnak y el Valle de los Reyes, y un atardecer en faluca."],
+      p8: ["Egipto en 8 días, de El Cairo a Asuán", "El Cairo, un crucero por el Nilo de Asuán a Luxor, Abu Simbel al amanecer y el Mediterráneo a la vuelta."] },
+    it: { p2: ["Il meglio del Cairo, 2 giorni", "Piramidi, museo e bazar con guida privata, una notte in hotel."],
+      p3: ["Il Cairo e Saqqara, 3 giorni", "Due giornate piene: l'altopiano e la piramide a gradoni, poi la città vecchia e Khan el-Khalili."],
+      p5: ["Il Cairo, Luxor e il Nilo, 5 giorni", "Due notti al Cairo, volo mattutino a sud, Karnak e la Valle dei Re, tramonto in feluca."],
+      p8: ["Egitto in 8 giorni, dal Cairo ad Assuan", "Il Cairo, crociera sul Nilo da Assuan a Luxor, Abu Simbel all'alba e il Mediterraneo al ritorno."] },
+    ru: { p2: ["Каир главное, 2 дня", "Пирамиды, музей и базар с частным гидом, ночь в гостинице."],
+      p3: ["Каир и Саккара, 3 дня", "Два полных дня: плато и ступенчатая пирамида, затем старый город и Хан эль-Халили."],
+      p5: ["Каир, Луксор и Нил, 5 дней", "Две ночи в Каире, утренний перелёт на юг, Карнак и Долина царей, закат на фелюке."],
+      p8: ["Египет за 8 дней, от Каира до Асуана", "Каир, круиз по Нилу от Асуана до Луксора, Абу-Симбел на рассвете и Средиземное море на обратном пути."] },
+    pt: { p2: ["O melhor do Cairo, 2 dias", "Pirâmides, museu e bazar com guia privativo, uma noite no hotel."],
+      p3: ["Cairo e Saqqara, 3 dias", "Dois dias inteiros: o planalto e a pirâmide em degraus, depois a cidade velha e Khan el-Khalili."],
+      p5: ["Cairo, Luxor e o Nilo, 5 dias", "Duas noites no Cairo, voo pela manhã para o sul, Karnak e o Vale dos Reis, e um pôr do sol de feluca."],
+      p8: ["Egito em 8 dias, do Cairo a Assuã", "O Cairo, um cruzeiro no Nilo de Assuã a Luxor, Abu Simbel ao amanhecer e o Mediterrâneo na volta."] }
+  };
+  var N = {
+    es: { nile4: ["Crucero por el Nilo, Asuán a Luxor", "Tres noches a bordo: Kom Ombo, Edfu, la esclusa de Esna y las dos orillas de Luxor, pensión completa."],
+      nile5: ["Crucero por el Nilo, Luxor a Asuán", "Cuatro noches: Karnak primero, luego el río al sur hasta Kom Ombo, Edfu y una noche nubia en Asuán."] },
+    it: { nile4: ["Crociera sul Nilo, Assuan a Luxor", "Tre notti a bordo: Kom Ombo, Edfu, la chiusa di Esna e le due rive di Luxor, pensione completa."],
+      nile5: ["Crociera sul Nilo, Luxor ad Assuan", "Quattro notti: prima Karnak, poi il fiume a sud fino a Kom Ombo, Edfu e una serata nubiana ad Assuan."] },
+    ru: { nile4: ["Круиз по Нилу, Асуан — Луксор", "Три ночи на борту: Ком-Омбо, Эдфу, шлюз Эсны и оба берега Луксора, полный пансион."],
+      nile5: ["Круиз по Нилу, Луксор — Асуан", "Четыре ночи: сначала Карнак, потом река на юг до Ком-Омбо, Эдфу и нубийский вечер в Асуане."] },
+    pt: { nile4: ["Cruzeiro no Nilo, Assuã a Luxor", "Três noites a bordo: Kom Ombo, Edfu, a eclusa de Esna e as duas margens de Luxor, pensão completa."],
+      nile5: ["Cruzeiro no Nilo, Luxor a Assuã", "Quatro noites: Karnak primeiro, depois o rio ao sul até Kom Ombo, Edfu e uma noite núbia em Assuã."] }
+  };
+  var O = {
+    es: { o1: ["Tres noches, 20% menos", "Reserva tres noches o más en enero y febrero y la tercera va por nuestra cuenta."],
+      o2: ["Mañana de pirámides, 15% menos", "El tour de Giza de las 08:00, reservado dos días antes, con 15% menos."],
+      o3: ["Paquete de 8 días, 10% menos", "La ruta completa de El Cairo a Asuán, reservada de una vez, con el crucero incluido."] },
+    it: { o1: ["Tre notti, 20% in meno", "Prenota tre notti o più a gennaio e febbraio: la terza è offerta."],
+      o2: ["Mattina alle piramidi, 15% in meno", "Il tour di Giza delle 08:00, prenotato due giorni prima, a meno 15%."],
+      o3: ["Pacchetto di 8 giorni, 10% in meno", "Il percorso completo dal Cairo ad Assuan, prenotato in una volta, crociera inclusa."] },
+    ru: { o1: ["Три ночи, скидка 20%", "Бронируйте три ночи и больше в январе и феврале — третья за наш счёт."],
+      o2: ["Утро на пирамидах, скидка 15%", "Экскурсия в Гизу в 08:00, забронированная за два дня, на 15% дешевле."],
+      o3: ["Пакет на 8 дней, скидка 10%", "Весь маршрут от Каира до Асуана, забронированный целиком, с круизом."] },
+    pt: { o1: ["Três noites, 20% a menos", "Reserve três noites ou mais em janeiro e fevereiro e a terceira é por nossa conta."],
+      o2: ["Manhã nas pirâmides, 15% a menos", "O passeio de Gizé das 08:00, reservado dois dias antes, com 15% a menos."],
+      o3: ["Pacote de 8 dias, 10% a menos", "A rota completa do Cairo a Assuã, reservada de uma vez, com o cruzeiro incluso."] }
+  };
+  var B = {
+    es: { b1: ["Qué ver en Giza en una mañana", "La meseta abre a las ocho. Este es el orden que gana a los autocares, y dónde pararte para la foto."],
+      b2: ["Desayuno en una azotea frente a las pirámides", "Lo que servimos desde las siete, y por qué la luz de esa hora merece madrugar."],
+      b3: ["Luxor en un día desde El Cairo, con honestidad", "El vuelo, los tiempos, lo que no te dará tiempo y cuándo quedarte a dormir."] },
+    it: { b1: ["Cosa vedere a Giza in una mattina", "L'altopiano apre alle otto. Questo è l'ordine che batte i pullman, e dove metterti per la foto."],
+      b2: ["Colazione su una terrazza davanti alle piramidi", "Cosa serviamo dalle sette, e perché la luce di quell'ora vale la sveglia."],
+      b3: ["Luxor in un giorno dal Cairo, onestamente", "Il volo, i tempi, cosa non farai in tempo a vedere e quando conviene dormire lì."] },
+    ru: { b1: ["Что смотреть в Гизе за одно утро", "Плато открывается в восемь. Вот порядок, который обгоняет автобусы, и где встать для фото."],
+      b2: ["Завтрак на террасе напротив пирамид", "Что мы подаём с семи и почему свет в этот час стоит раннего подъёма."],
+      b3: ["Луксор за день из Каира, честно", "Перелёт, тайминг, что вы не успеете и когда лучше заночевать на месте."] },
+    pt: { b1: ["O que ver em Gizé numa manhã", "O planalto abre às oito. Esta é a ordem que vence os ônibus, e onde ficar para a foto."],
+      b2: ["Café da manhã num terraço de frente para as pirâmides", "O que servimos a partir das sete, e por que a luz dessa hora vale acordar cedo."],
+      b3: ["Luxor num dia saindo do Cairo, com honestidade", "O voo, os horários, o que você não vai conseguir ver e quando vale dormir lá."] }
+  };
+  var F = {
+    es: { f1: ["¿A qué distancia está el hotel de las pirámides?", "Cinco minutos en coche hasta la entrada de la meseta, en una calle tranquila apartada de la principal."],
+      f2: ["¿Está incluido el traslado del aeropuerto?", "No en la tarifa de la habitación. Un coche privado desde el aeropuerto de El Cairo desde 25 USD, se añade al reservar."],
+      f3: ["¿A qué hora puedo entrar?", "Desde las 13:00, y hasta las 14:00 en días cargados. Se puede llegar antes si la habitación está libre."],
+      f4: ["¿Hay guías en otros idiomas?", "Inglés y árabe a diario. Francés, alemán, español, italiano y ruso con 24 horas de aviso."],
+      f5: ["¿Puedo cancelar?", "Gratis hasta 24 horas antes de la llegada en habitaciones, y 48 horas en paquetes y cruceros."] },
+    it: { f1: ["Quanto dista l'hotel dalle piramidi?", "Cinque minuti in auto dall'ingresso dell'altopiano, in una strada tranquilla fuori dalla principale."],
+      f2: ["Il transfer dall'aeroporto è incluso?", "Non nella tariffa della camera. Un'auto privata dall'aeroporto del Cairo da 25 USD, da aggiungere alla prenotazione."],
+      f3: ["A che ora posso entrare?", "Dalle 13:00, fino alle 14:00 nei giorni pieni. Si può arrivare prima se la camera è libera."],
+      f4: ["Ci sono guide in altre lingue?", "Inglese e arabo ogni giorno. Francese, tedesco, spagnolo, italiano e russo con 24 ore di preavviso."],
+      f5: ["Posso cancellare?", "Gratis fino a 24 ore prima dell'arrivo per le camere, 48 ore per pacchetti e crociere."] },
+    ru: { f1: ["Как далеко гостиница от пирамид?", "Пять минут на машине до входа на плато, по тихой улице в стороне от главной дороги."],
+      f2: ["Трансфер из аэропорта включён?", "Нет, не в цене номера. Частная машина из аэропорта Каира от 25 USD, добавляется при бронировании."],
+      f3: ["Во сколько можно заехать?", "С 13:00, в загруженные дни до 14:00. Раньше можно, если номер свободен."],
+      f4: ["Есть гиды на других языках?", "Английский и арабский каждый день. Французский, немецкий, испанский, итальянский и русский за 24 часа."],
+      f5: ["Можно отменить бронь?", "Бесплатно за 24 часа до заезда для номеров и за 48 часов для пакетов и круизов."] },
+    pt: { f1: ["Qual a distância do hotel até as pirâmides?", "Cinco minutos de carro até o portão do planalto, numa rua tranquila fora da via principal."],
+      f2: ["O transfer do aeroporto está incluso?", "Não na diária. Um carro privativo do aeroporto do Cairo a partir de 25 USD, adicionado na reserva."],
+      f3: ["A que horas posso entrar?", "A partir das 13h, até as 14h em dias cheios. Dá para chegar antes se o quarto estiver livre."],
+      f4: ["Há guias em outros idiomas?", "Inglês e árabe todos os dias. Francês, alemão, espanhol, italiano e russo com 24 horas de aviso."],
+      f5: ["Posso cancelar?", "Grátis até 24 horas antes da chegada nos quartos, e 48 horas em pacotes e cruzeiros."] }
+  };
+  [["packages", P], ["cruises", N], ["offers", O], ["posts", B], ["faq", F]].forEach(function (pair) {
+    var list = DATA[pair[0]], table = pair[1];
+    Object.keys(table).forEach(function (lg) {
+      list.forEach(function (o) {
+        var v = table[lg][o.id]; if (!v) return;
+        if (pair[0] === "packages" || pair[0] === "cruises") { o.name[lg] = v[0]; o.desc[lg] = v[1]; }
+        else if (pair[0] === "offers") { o.title[lg] = v[0]; o.desc[lg] = v[1]; }
+        else if (pair[0] === "posts") { o.title[lg] = v[0]; o.excerpt[lg] = v[1]; }
+        else { o.q[lg] = v[0]; o.a[lg] = v[1]; }
+      });
     });
   });
 })();
@@ -2355,6 +2871,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* WITHAQ demo — hero slideshow, currencies, sunrise/sunset, planner, basket, hold, WhatsApp, motion */
 (function () {
+  function guestCount() { return S.adults + S.children; }
+
   /* ---------- locales, countries, currency ---------- */
   LOCALES.es = "es-ES"; LOCALES.it = "it-IT"; LOCALES.ru = "ru-RU"; LOCALES.pt = "pt-BR";
   LOCALES.ar = "ar-EG-u-nu-latn";
@@ -2942,7 +3460,317 @@ document.addEventListener("DOMContentLoaded", function () {
   /* saved guest details */
   try { var g = localStorage.getItem("wth_guest"); if (g) { var gg = JSON.parse(g); for (var kk in gg) if (gg[kk]) S.guest[kk] = gg[kk]; } } catch (e) {}
 
+  window.guestCount = guestCount; window.cityName = cityName; window.countryOf = countryOf;
+  window.waLink = waLink; window.ctryName = ctryName;
+
   /* on load: set language direction + first render happens in app.js */
+})();
+
+/* WITHAQ demo — section nav, packages, cruises, transfers, shore, hotels, train, offers, blog, faq, contact, search */
+(function () {
+  if (!S.contact) S.contact = {};
+  var SECTIONS = ["tours", "packages", "cruise", "transfers", "shore", "hotels", "train", "offers", "blog", "faq", "contact"];
+
+  /* ---------- header + tabbar ---------- */
+  header = function () {
+    var on = function (k, more) { return ((more || [k]).indexOf(S.route) > -1 ? " on" : ""); };
+    var main = [["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]], ["packages", ["packages", "package"]],
+                ["cruise", ["cruise"]], ["transfers", ["transfers"]], ["hotels", ["hotels"]], ["offers", ["offers"]],
+                ["blog", ["blog", "post"]]];
+    var nav = main.map(function (l) {
+      return '<a href="#/' + l[0] + '" data-go="' + l[0] + '" class="' + on(l[0], l[1]).trim() + '">' + t("nav_" + l[0]) + "</a>";
+    }).join("");
+    nav += '<a href="#/more" data-go="more" class="' + on("more", ["more", "shore", "train", "faq", "contact", "plan", "dest", "gallery", "bookings"]).trim() + '">' + t("nav_more") + "</a>";
+    return '<header class="hdr"><div class="wrap hdr-in">' +
+      '<a class="brand" href="#/home" data-go="home"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn">' +
+      "<b>Withaq<span>Pyramids Inn</span></b></a>" +
+      '<nav class="nav">' + nav + "</nav>" +
+      '<div class="hdr-r">' +
+      '<button class="icobtn" data-act="openSearch" aria-label="' + t("search_h") + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button>' +
+      '<button class="picker" data-act="openPicker" aria-label="' + t("pick_country") + '">' + S.lang.toUpperCase() + " · " + countryOf(S.country).cur + "</button>" +
+      '<a class="btn gold sm" href="#/rooms" data-go="rooms">' + t("book_now") + "</a></div>" +
+      "</div></header>";
+  };
+  tabbar = function () {
+    var items = [["home", ["home"]], ["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]],
+                 ["packages", ["packages", "package"]], ["more", ["more", "shore", "train", "faq", "contact", "hotels", "offers", "blog", "cruise", "transfers", "plan", "dest", "gallery", "bookings"]]];
+    var icons = { home: '<path d="M3 10.5 12 3l9 7.5V21H3z"/>', rooms: '<path d="M3 18V7h8v5h10v6M3 15h18"/>',
+      tours: '<circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/>',
+      packages: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M3 12h18"/>',
+      more: '<path d="M4 7h16M4 12h16M4 17h16"/>' };
+    var h = '<nav class="tabbar">';
+    items.forEach(function (it) {
+      var on = it[1].indexOf(S.route) > -1 ? " on" : "";
+      h += '<a href="#/' + it[0] + '" data-go="' + it[0] + '" class="' + on.trim() + '">' +
+        '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">' + icons[it[0]] + "</svg>" +
+        "<span>" + t("nav_" + it[0]) + "</span></a>";
+    });
+    return h + "</nav>";
+  };
+
+  /* ---------- shared bits ---------- */
+  function phead(crumb, h1, body) {
+    return '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + crumb + "</b></div>" +
+      "<h1>" + h1 + "</h1>" + (body ? '<p class="body">' + body + "</p>" : "") + "</div>";
+  }
+  function addBtn(act, extra, label) {
+    return '<button class="btn sm" data-act="' + act + '"' + (extra || "") + ">" + label + "</button>";
+  }
+  function stat(n, l) { return '<div class="st"><b>' + n + "</b><span>" + l + "</span></div>"; }
+
+  /* ---------- packages ---------- */
+  VIEWS.packages = function () {
+    var cards = DATA.packages.map(function (p) {
+      return '<a class="card" href="#/package/' + p.id + '" data-go="package/' + p.id + '">' +
+        '<div class="ph"><img src="img/' + p.img + '.webp" alt=""><div class="tag">' + t("pkg_days", { n: p.days, m: p.nights }) + "</div></div>" +
+        '<div class="b"><h3>' + esc(L(p.name)) + "</h3><div class=\"meta\">" + esc(cityName(p.city)) + "</div>" +
+        '<div class="foot"><div class="p"><b>' + t("pkg_from", { p: money(p.price) }) + "</b><small>" + t("per_person") + " · " + t("illustrative") + "</small></div>" +
+        '<span class="link">' + t("details") + ' <span class="arrow">→</span></span></div></div></a>';
+    }).join("");
+    return demoBanner() + phead(t("nav_packages"), t("pkg_h1"), t("pkg_body")) +
+      '<div class="wrap mt24"><div class="grid g3">' + cards + "</div><div class=\"note\">" + t("rate_note") + "</div></div>";
+  };
+  VIEWS.package = function (id) {
+    var p = DATA.packages.filter(function (x) { return x.id === id; })[0] || DATA.packages[0];
+    var incl = (p.incl || []).map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb"><a href="#/packages" data-go="packages">' + t("nav_packages") + "</a> / <b>" + esc(L(p.name)) + "</b></div></div>" +
+      '<div class="wrap mt16"><div class="tour-hero"><img src="img/' + p.img + '.webp" alt=""></div></div>' +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      "<h1 style=\"font-size:clamp(27px,6.6vw,44px)\">" + esc(L(p.name)) + "</h1>" +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">' +
+      '<span class="badge ok">' + t("pkg_days", { n: p.days, m: p.nights }) + '</span><span class="badge ok">' + esc(cityName(p.city)) + "</span></div>" +
+      '<p class="body mt16">' + esc(L(p.desc)) + "</p>" +
+      '<h3 class="mt32" style="font-size:20px">' + t("included") + '</h3><div class="incs mt12">' + incl + "</div>" +
+      '<div class="note">' + t("rate_note") + "</div></div>" +
+      '<aside class="sticky-side"><div class="sidecard">' +
+      '<div class="price-lg">' + t("pkg_from", { p: money(p.price) }) + "</div>" +
+      '<span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
+      addBtn("addPkg", ' data-id="' + p.id + '"', t("basket_add")).replace('class="btn sm"', 'class="btn full mt16"') +
+      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<p class="small muted center mt8">' + t("guest_note") + "</p></div></aside></div></div>";
+  };
+
+  /* ---------- nile cruises ---------- */
+  VIEWS.cruise = function () {
+    var cards = DATA.cruises.map(function (c) {
+      return '<div class="cruisecard"><div class="ph"><img src="img/' + c.img + '.webp" alt=""></div>' +
+        '<div class="b"><h3>' + esc(L(c.name)) + "</h3>" +
+        '<div class="meta">' + t("pkg_days", { n: c.days, m: c.nights }) + " · " + esc(cityName(c.from)) + " → " + esc(cityName(c.to)) + " · " + t("cruise_sail", { d: c.sail }) + "</div>" +
+        '<p class="body mt8" style="font-size:13.5px">' + esc(L(c.desc)) + "</p>" +
+        '<div class="foot"><div class="p"><b>' + t("pkg_from", { p: money(c.price) }) + "</b><small>" + t("per_person") + " · " + t("illustrative") + "</small></div>" +
+        addBtn("addCruise", ' data-id="' + c.id + '"', t("basket_add")) + "</div></div></div>";
+    }).join("");
+    return demoBanner() + phead(t("nav_cruise"), t("cruise_h1"), t("cruise_body")) +
+      '<div class="wrap mt24"><div class="cruiselist">' + cards + "</div><div class=\"note\">" + t("rate_note") + "</div></div>";
+  };
+
+  /* ---------- airport transfers ---------- */
+  VIEWS.transfers = function () {
+    var rows = DATA.airports.map(function (a) {
+      return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(a.city)) + "</b><span>" + t("tr_airport") + "</span></div>" +
+        '<div class="tp"><div><b>' + money(a.sedan) + '</b><span>Sedan</span></div><div><b>' + money(a.van) + '</b><span>Van</span></div>' +
+        '<div><b>' + money(a.minibus) + '</b><span>Mini bus</span></div></div>' +
+        addBtn("addAirport", ' data-id="' + a.id + '"', t("tr_add")) + "</div>";
+    }).join("");
+    return demoBanner() + phead(t("nav_transfers"), t("tr_h1"), t("tr_body")) +
+      '<div class="wrap mt24"><div class="transfers">' + rows + "</div>" +
+      '<div class="vipcard"><div><h3 style="font-size:18px">' + t("tr_vip") + '</h3><p class="small muted">' + t("tr_vip_sub") + "</p></div>" +
+      addBtn("addVip", "", t("tr_add")) + "</div>" +
+      '<div class="note">' + t("rate_note") + "</div></div>";
+  };
+
+  /* ---------- shore excursions ---------- */
+  VIEWS.shore = function () {
+    var cards = DATA.ports.map(function (p) {
+      return '<div class="card"><div class="ph"><img src="img/' + p.img + '.webp" alt=""><div class="tag">' + t("shore_port") + "</div></div>" +
+        '<div class="b"><h3>' + esc(L((DATA.cities.filter(function (c) { return c.id === p.city; })[0] || {}).name)) + "</h3>" +
+        '<div class="meta">' + t("shore_day") + (p.night ? " · " + t("shore_overnight") : "") + "</div>" +
+        '<div class="foot"><div class="p"><b>' + money(p.day) + "</b><small>" + t("per_person") + " · " + t("illustrative") + "</small></div>" +
+        addBtn("addShore", ' data-id="' + p.id + '"', t("basket_add")) + "</div></div></div>";
+    }).join("");
+    return demoBanner() + phead(t("nav_shore"), t("shore_h1"), t("shore_body")) +
+      '<div class="wrap mt24"><div class="grid g3">' + cards + "</div><div class=\"note\">" + t("rate_note") + "</div></div>";
+  };
+
+  /* ---------- hotels in egypt ---------- */
+  VIEWS.hotels = function () {
+    var cards = DATA.partnerHotels.map(function (h) {
+      return '<div class="card"><div class="ph"><img src="img/' + h.img + '.webp" alt=""></div>' +
+        '<div class="b"><h3>' + esc(cityName(h.city)) + "</h3>" +
+        '<div class="meta">' + t("hotels_stars", { n: h.stars }) + "</div>" +
+        '<div class="foot"><div class="p"><b>' + money(h.from) + "</b><small>" + t("hotels_night") + " · " + t("illustrative") + "</small></div></div></div></div>";
+    }).join("");
+    return demoBanner() + phead(t("nav_hotels"), t("hotels_h1"), t("hotels_body")) +
+      '<div class="wrap mt24"><div class="grid g3">' + cards + "</div><div class=\"note\">" + t("rate_note") + "</div></div>";
+  };
+
+  /* ---------- train ---------- */
+  VIEWS.train = function () {
+    var rows = DATA.train.map(function (r) {
+      return '<div class="routerow"><span class="rl"><b>' + esc(cityName(r.from)) + " → " + esc(cityName(r.to)) + "</b><i>" +
+        (r.sleeper ? t("train_sleeper") : t("train_day")) + " · " + r.dur + '</i></span><span class="rr">' + money(r.price) +
+        "<small>" + t("per_person") + '</small></span>' +
+        '<button class="radd" data-act="addTrain" data-id="' + r.id + '">+</button></div>';
+    }).join("");
+    return demoBanner() + phead(t("nav_train"), t("train_h1"), t("train_body")) +
+      '<div class="wrap mt24"><div class="routes">' + rows + "</div><div class=\"note\">" + t("rate_note") + "</div></div>";
+  };
+
+  /* ---------- offers ---------- */
+  VIEWS.offers = function () {
+    var cards = DATA.offers.map(function (o) {
+      return '<div class="offer"><div class="ph"><img src="img/' + o.img + '.webp" alt=""><span class="offbadge">' + t("offers_off", { n: o.pct }) + "</span></div>" +
+        '<div class="b"><h3>' + esc(L(o.title)) + "</h3><p>" + esc(L(o.desc)) + "</p>" +
+        '<div class="foot"><span class="code">' + t("offers_code", { c: o.ref }) + "</span>" +
+        addBtn("addOffer", ' data-id="' + o.id + '"', t("basket_add")) + "</div></div></div>";
+    }).join("");
+    return demoBanner() + phead(t("nav_offers"), t("offers_h1"), t("offers_body")) +
+      '<div class="wrap mt24"><div class="offers">' + cards + "</div></div>";
+  };
+
+  /* ---------- blog ---------- */
+  VIEWS.blog = function () {
+    var cards = DATA.posts.map(function (p) {
+      return '<a class="postcard" href="#/post/' + p.id + '" data-go="post/' + p.id + '">' +
+        '<div class="ph"><img src="img/' + p.img + '.webp" alt=""></div>' +
+        '<div class="b"><div class="min">' + t("blog_min", { n: p.min }) + "</div><h3>" + esc(L(p.title)) + "</h3>" +
+        "<p>" + esc(L(p.excerpt)) + '</p><span class="link">' + t("blog") + ' <span class="arrow">→</span></span></div></a>';
+    }).join("");
+    return demoBanner() + phead(t("nav_blog"), t("blog_h1"), t("blog_body")) +
+      '<div class="wrap mt24"><div class="posts">' + cards + "</div></div>";
+  };
+  VIEWS.post = function (id) {
+    var p = DATA.posts.filter(function (x) { return x.id === id; })[0] || DATA.posts[0];
+    return demoBanner() + '<div class="wrap phead"><div class="crumb"><a href="#/blog" data-go="blog">' + t("nav_blog") + "</a> / <b>" + esc(L(p.title)) + "</b></div></div>" +
+      '<div class="wrap mt16"><div class="tour-hero"><img src="img/' + p.img + '.webp" alt=""></div>' +
+      '<article class="post"><div class="min">' + t("blog_min", { n: p.min }) + "</div>" +
+      "<h1 style=\"font-size:clamp(26px,6.4vw,40px)\">" + esc(L(p.title)) + "</h1>" +
+      '<p class="body mt16">' + esc(L(p.excerpt)) + "</p>" +
+      '<p class="body mt16">' + esc(L(p.excerpt)) + "</p>" +
+      '<a class="link mt24" href="#/blog" data-go="blog">' + t("nav_blog") + "</a></article></div>";
+  };
+
+  /* ---------- faq ---------- */
+  VIEWS.faq = function () {
+    var items = DATA.faq.map(function (f, i) {
+      return '<details class="faqitem"' + (i === 0 ? " open" : "") + "><summary>" + esc(L(f.q)) + "</summary><p>" + esc(L(f.a)) + "</p></details>";
+    }).join("");
+    return demoBanner() + phead(t("nav_faq"), t("faq_h1"), t("faq_body")) +
+      '<div class="wrap mt24"><div class="faqlist">' + items + "</div>" +
+      '<a class="btn ghost mt24" href="#/contact" data-go="contact">' + t("nav_contact") + "</a></div>";
+  };
+
+  /* ---------- contact ---------- */
+  VIEWS.contact = function () {
+    function f(k, label, type) {
+      return '<div class="field"><label>' + label + "</label><input data-model2=\"" + k + "\" type=\"" + (type || "text") +
+        '" value="' + esc(S.contact[k] || "") + '"></div>';
+    }
+    return demoBanner() + phead(t("nav_contact"), t("contact_h1"), t("contact_body")) +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      '<div class="form two">' + f("name", t("first_name")) + f("email", t("email"), "email") +
+      f("phone", t("phone")) + f("dates", t("check_in")) + "</div>" +
+      '<div class="field mt12"><label>' + t("contact_msg") + '</label><textarea data-model2="msg" rows="4">' + esc(S.contact.msg || "") + "</textarea></div>" +
+      '<button class="btn mt16" data-act="sendContact">' + t("contact_send") + "</button>" +
+      (S.contactSent ? '<p class="small" style="color:var(--gold);margin-top:10px">' + t("contact_ok") + "</p>" : "") +
+      "</div><aside class=\"sticky-side\"><div class=\"sidecard\"><h3 style=\"font-size:18px\">" + t("contact_hotel") + "</h3>" +
+      '<p class="small muted mt8">' + DATA.hotel.name + "<br>" + DATA.hotel.addr + "<br>" + DATA.hotel.phone + "</p>" +
+      '<a class="btn ghost full mt12 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("contact_whatsapp") + "</a>" +
+      "</div></aside></div></div>";
+  };
+
+  /* ---------- more ---------- */
+  VIEWS.more = function () {
+    var items = SECTIONS.map(function (k) {
+      return '<a class="morelink" href="#/' + k + '" data-go="' + k + '"><span>' + t("nav_" + k) + "</span><b>→</b></a>";
+    }).join("");
+    var extra = [["dest", "nav_dest"], ["plan", "nav_plan"], ["gallery", "nav_gallery"], ["bookings", "nav_bookings"]].map(function (k) {
+      return '<a class="morelink" href="#/' + k[0] + '" data-go="' + k[0] + '"><span>' + t(k[1]) + "</span><b>→</b></a>";
+    }).join("");
+    return demoBanner() + '<div class="wrap phead"><h1>' + t("sec_more_h") + "</h1></div>" +
+      '<div class="wrap mt24"><div class="moregrid">' + items + extra + "</div>" +
+      '<div class="note">' + t("f_disclaimer") + "</div></div>";
+  };
+
+  /* ---------- search ---------- */
+  function searchIndex() {
+    var idx = [];
+    DATA.tours.forEach(function (x) { idx.push({ t: L(x.name), s: cityName(x.city), go: "tour/" + x.id, k: "tours" }); });
+    DATA.packages.forEach(function (x) { idx.push({ t: L(x.name), s: t("nav_packages"), go: "package/" + x.id, k: "packages" }); });
+    DATA.cruises.forEach(function (x) { idx.push({ t: L(x.name), s: t("nav_cruise"), go: "cruise", k: "cruise" }); });
+    DATA.rooms.forEach(function (x) { idx.push({ t: L(x.name), s: t("nav_rooms"), go: "room/" + x.id, k: "rooms" }); });
+    DATA.posts.forEach(function (x) { idx.push({ t: L(x.title), s: t("nav_blog"), go: "post/" + x.id, k: "blog" }); });
+    DATA.cities.forEach(function (x) { idx.push({ t: L(x.name), s: t("nav_dest"), go: "tours", k: "dest" }); });
+    SECTIONS.forEach(function (k) { idx.push({ t: t("nav_" + k), s: t("sec_more_h"), go: k, k: k }); });
+    return idx;
+  }
+  function searchSheet() {
+    var q = (S.q || "").toLowerCase().trim();
+    var res = q ? searchIndex().filter(function (r) { return (r.t + " " + r.s).toLowerCase().indexOf(q) > -1; }).slice(0, 12) : [];
+    var list = res.map(function (r) {
+      return '<a class="sres" href="#/' + r.go + '" data-go="' + r.go + '"><span>' + esc(r.t) + "</span><b>" + esc(r.s) + "</b></a>";
+    }).join("");
+    return '<div class="search-sheet" data-act="closeSearch"><div class="search-card" data-act="noop">' +
+      '<div class="sbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>' +
+      '<input id="q" data-model3="q" placeholder="' + t("search_ph") + '" value="' + esc(S.q || "") + '" autocomplete="off">' +
+      '<button class="btn ghost sm" data-act="closeSearch">' + t("close") + "</button></div>" +
+      (q ? (res.length ? '<div class="slist">' + list + "</div>" : '<p class="small muted" style="padding:16px 4px">' + t("search_empty") + "</p>")
+         : '<p class="small muted" style="padding:16px 4px">' + t("search_all") + "</p>") +
+      "</div></div>";
+  }
+  window.searchSheet = searchSheet;
+
+  /* ---------- basket helpers ---------- */
+  function push(item) { S.basket.push(item); render(); }
+
+  /* ---------- actions ---------- */
+  var _onClick = window.onClick;
+  window.onClick = function (e) {
+    var el = e.target.closest("[data-act],[data-go]");
+    if (!el) return;
+    var act = el.getAttribute("data-act"), id = el.getAttribute("data-id");
+    if (act === "openSearch") { e.preventDefault(); S.searchOpen = true; render(); var q = document.getElementById("q"); if (q) q.focus(); return; }
+    if (act === "closeSearch") {
+      if (e.target !== el && el.tagName !== "BUTTON") return;
+      e.preventDefault(); S.searchOpen = false; var s = document.querySelector(".search-sheet"); if (s) s.remove(); return;
+    }
+    if (act === "addPkg") { e.preventDefault(); var p = DATA.packages.filter(function (x) { return x.id === id; })[0];
+      push({ title: L(p.name), sub: t("pkg_days", { n: p.days, m: p.nights }) + " · " + cityName(p.city), amount: p.price * guestCount() }); return; }
+    if (act === "addCruise") { e.preventDefault(); var c = DATA.cruises.filter(function (x) { return x.id === id; })[0];
+      push({ title: L(c.name), sub: t("pkg_days", { n: c.days, m: c.nights }), amount: c.price * guestCount() }); return; }
+    if (act === "addAirport") { e.preventDefault(); var a = DATA.airports.filter(function (x) { return x.id === id; })[0];
+      push({ title: t("tr_airport") + " · " + cityName(a.city), sub: "Sedan", amount: a.sedan }); return; }
+    if (act === "addVip") { e.preventDefault(); push({ title: t("tr_vip"), sub: t("nav_transfers"), amount: 35 }); return; }
+    if (act === "addShore") { e.preventDefault(); var po = DATA.ports.filter(function (x) { return x.id === id; })[0];
+      push({ title: t("nav_shore") + " · " + cityName(po.city), sub: t("shore_day"), amount: po.day * guestCount() }); return; }
+    if (act === "addTrain") { e.preventDefault(); var tr = DATA.train.filter(function (x) { return x.id === id; })[0];
+      push({ title: cityName(tr.from) + " → " + cityName(tr.to), sub: (tr.sleeper ? t("train_sleeper") : t("train_day")) + " · " + tr.dur, amount: tr.price * guestCount() }); return; }
+    if (act === "addOffer") { e.preventDefault(); var o = DATA.offers.filter(function (x) { return x.id === id; })[0];
+      push({ title: L(o.title), sub: t("offers_code", { c: o.ref }), amount: 0 }); return; }
+    if (act === "sendContact") { e.preventDefault(); S.contactSent = true; render(); return; }
+    _onClick(e);
+  };
+  var _onChange = window.onChange;
+  window.onChange = function (e) {
+    var el = e.target, m3 = el.getAttribute("data-model3"), m2 = el.getAttribute("data-model2");
+    if (m3 === "q") {
+      S.q = el.value;
+      var box = document.querySelector(".search-card");
+      if (box) { box.outerHTML = searchSheet().match(/<div class="search-card"[\s\S]*<\/div><\/div>$/)[0]; }
+      var q2 = document.getElementById("q"); if (q2) { q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }
+      return;
+    }
+    if (m2 && (S.route === "contact")) { S.contact[m2] = el.value; return; }
+    _onChange(e);
+  };
+
+  /* search sheet render hook */
+  var _render = render;
+  render = function () {
+    _render();
+    if (S.searchOpen && !document.querySelector(".search-sheet")) document.body.insertAdjacentHTML("beforeend", searchSheet());
+  };
 })();
 
 </script>
