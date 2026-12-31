@@ -3030,16 +3030,16 @@ var DATA = {
   ],
 
   seeded: [
-    { ref: "WTH-TR-4821", type: "tour", title: "Giza Pyramids & Sphinx", when: "Sat, 16 Jan 2027 · 08:00",
+    { ref: "WTH-TR-4821", sid: "giza", type: "tour", title: "Giza Pyramids & Sphinx", when: "Sat, 16 Jan 2027 · 08:00",
       meta: "2 adults · English guide", total: 229, status: "confirmed", pay: "paid", past: false,
       i18n: { ar: { title: "أهرامات الجيزة وأبو الهول", when: "السبت ١٦ يناير ٢٠٢٧ · ٠٨:٠٠", meta: "فردين · مرشد إنجليزي" } } },
-    { ref: "WTH-ST-3117", type: "stay", title: "Deluxe Double with Balcony", when: "16 to 19 Jan 2027 · 3 nights",
+    { ref: "WTH-ST-3117", sid: "deluxe", type: "stay", title: "Deluxe Double with Balcony", when: "16 to 19 Jan 2027 · 3 nights",
       meta: "2 adults · 1 room", total: 540, status: "confirmed", pay: "cash", past: false,
       i18n: { ar: { title: "ديلوكس دوبل بشرفة", when: "١٦ إلى ١٩ يناير ٢٠٢٧ · ٣ ليالي", meta: "فردين · غرفة واحدة" } } },
-    { ref: "WTH-TR-2280", type: "tour", title: "Khan el-Khalili at night", when: "Mar 2026 · 2 guests",
+    { ref: "WTH-TR-2280", sid: "khan", type: "tour", title: "Khan el-Khalili at night", when: "Mar 2026 · 2 guests",
       meta: "2 adults · English guide", total: 70, status: "confirmed", pay: "paid", past: true,
       i18n: { ar: { title: "خان الخليلي بالليل", when: "مارس ٢٠٢٦ · ضيفين", meta: "فردين · مرشد إنجليزي" } } },
-    { ref: "WTH-TR-2145", type: "tour", title: "Luxor in a day", when: "Mar 2026 · 2 guests",
+    { ref: "WTH-TR-2145", sid: "luxor", type: "tour", title: "Luxor in a day", when: "Mar 2026 · 2 guests",
       meta: "2 adults · English guide", total: 310, status: "confirmed", pay: "paid", past: true,
       i18n: { ar: { title: "الأقصر في يوم", when: "مارس ٢٠٢٦ · ضيفين", meta: "فردين · مرشد إنجليزي" } } }
   ]
@@ -4235,9 +4235,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var up = all.filter(function (b) { return !b.past; }), past = all.filter(function (b) { return b.past; });
     function cardOf(b) {
       var lb = (b.i18n && b.i18n[S.lang]) || b;
+      var btitle = lb.title;
+      if (b.sid) {
+        var src = b.type === "stay"
+          ? DATA.rooms.filter(function (x) { return x.id === b.sid; })[0]
+          : DATA.tours.filter(function (x) { return x.id === b.sid; })[0];
+        if (src) btitle = L(src.name);
+      }
       return '<div style="border:1px solid var(--line);border-radius:16px;background:#fff;padding:15px;margin-top:12px">' +
         '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
-        "<div><b style=\"font-size:15px\">" + esc(lb.title) + '</b><span class="ill">' + esc(lb.when) + " · " + esc(lb.meta || "") + "</span></div>" +
+        "<div><b style=\"font-size:15px\">" + esc(btitle) + '</b><span class="ill">' + esc(lb.when) + " · " + esc(lb.meta || "") + "</span></div>" +
         '<span class="badge ' + (b.pay === "paid" ? "gold" : "ok") + '">' + (b.pay === "paid" ? t("status_paid") : t("pay_cash")) + "</span></div>" +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)">' +
         '<span class="small muted">' + t("reference") + ": <b style=\"color:var(--ink)\">" + esc(b.ref) + "</b></span>" +
