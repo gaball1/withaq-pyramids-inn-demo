@@ -738,6 +738,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .tpgallery .gcell:nth-child(3){grid-column:2;grid-row:2}
 .tpgallery:has(.gcell.solo){grid-template-columns:1fr;grid-template-rows:auto}
 .tpgallery .gcell.solo{grid-column:1;grid-row:1;aspect-ratio:16/9}
+.tpgallery.n2{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.tpgallery.n2 .gcell{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
 
 </style>
 </head>
@@ -4179,7 +4181,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="tpmeta"><span class="badge">' + x.hours + "h</span><span class=\"badge\">★ " + x.score + '</span><span class="badge">' + esc(cityName(x.city)) + "</span></div>" +
       "</div></div></section>" +
       '<div class="wrap tpwrap"><div class="tpcontent">' +
-      '<div class="tpgallery">' + gallery + "</div>" +
+      '<div class="tpgallery n' + gset.length + '">' + gallery + "</div>" +
       '<p class="body">' + esc(L(x.desc)) + "</p>" +
       factRow(t("tp_guide_langs"), guides()) +
       factRow(t("duration"), x.hours + "h") +
