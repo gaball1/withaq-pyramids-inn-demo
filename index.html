@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="googlebot" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Withaq Pyramids Inn · interactive design demo</title>
 <meta name="description" content="Interactive design demo for Withaq Pyramids Inn, Giza. Not a live booking site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -753,6 +753,20 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .wa-note b{font-weight:500}
 .wa-note span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 @media(min-width:820px){.wa-note{inset-inline:auto;inset-inline-end:20px;max-width:360px;bottom:24px}}
+
+/* ================= mobile hero + tab bar clearance (v3) ================= */
+.page-in{animation:pin .4s cubic-bezier(.22,.61,.36,1)}   /* no fill: a lingering transform breaks position:fixed */
+
+@media(max-width:819px){
+  .hero-in{padding-block:58px 104px}          /* room for dots + arrows under the sun line */
+  .sunline{margin-top:16px;gap:10px 14px;font-size:9.5px;letter-spacing:.07em;max-width:78%}
+  .hdots{bottom:14px}
+  .harrow{bottom:12px;width:34px;height:34px}
+  .harrow.prev{left:10px}.harrow.next{right:10px}
+  .fab{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .wa-note{bottom:calc(164px + env(safe-area-inset-bottom))}
+  .tabbar a{font-size:9px}
+}
 
 </style>
 </head>
@@ -2813,6 +2827,9 @@ function render() {
   var html = header() + "<main>" + body + "</main>" + footer() + tabbar();
   if (S.waNote) html += '<div class="wa-note" data-act="closeWa"><b>' + t("wa_demo") + '</b><span>' + t("close") + "</span></div>";
   document.getElementById("app").innerHTML = html;
+  var _oldTab = document.querySelector("body > .tabbar"); if (_oldTab) _oldTab.remove();
+  var _tb = document.querySelector("#app .tabbar");
+  if (_tb) document.body.appendChild(_tb);
   document.documentElement.lang = S.lang;
   document.documentElement.dir = (I18N[S.lang].dir === "rtl") ? "rtl" : "ltr";
   var oldLb = document.querySelector(".lb"); if (oldLb) oldLb.remove();
@@ -3360,8 +3377,8 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ---------- hero ---------- */
-  var SLIDES = [["hero", "The rooftop terrace at sunset"], ["hp01", "The terrace at golden hour"],
-                ["hp02", "A table on the rooftop at night"], ["hp08", "The reception desk"], ["hp06", "Breakfast on the terrace"]];
+  var SLIDES = [["hero", "The rooftop terrace facing the pyramids at sunset"], ["hp01", "The terrace at golden hour"],
+                ["hp12", "A king room with balcony"], ["hp09", "The reception"], ["hp11", "The lobby lounge"]];
   function heroHTML() {
     var st = sunTimes(S.checkin) || { rise: null, set: null };
     var light = lightNow(S.checkin);
