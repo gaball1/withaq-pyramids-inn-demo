@@ -3910,12 +3910,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function guides() { return "English · العربية · Français · Deutsch · Español · Italiano · Русский · Português"; }
   function occTable(price) {
     var stars = [5, 4, 3];
-    return '<div class="occtable">' + stars.map(function (s) {
+    return '<div class="occtable"><div class="occhead"><span></span><i>' + t("tp_single") + "</i><i>" + t("tp_double") + "</i></div>" + stars.map(function (s) {
       var mult = s === 5 ? 1.15 : s === 4 ? 1 : 0.85;
       return '<div class="occrow"><span>' + t("tp_stars", { n: s }) + "</span>" +
         "<b>" + money(price * 1.6 * mult) + "</b><b>" + money(price * mult) + "</b></div>";
-    }).join("") +
-      '<div class="occhead"><span></span><i>' + t("tp_single") + "</i><i>" + t("tp_double") + "</i></div></div>";
+    }).join("") + "</div>";
   }
   function reviews() {
     var rows = [["A.", "France", t("tp_rev1")], ["M.", "Germany", t("tp_rev2")]];
