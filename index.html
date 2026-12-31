@@ -3941,15 +3941,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var itin = [[hh(0), t("inc_pickup")], [hh(mid), L(x.name) + " · " + x.hours + "h"]].map(function (r) {
       return '<div class="stop"><div class="tm">' + r[0] + "</div><div><b>" + esc(r[1]) + "</b></div></div>";
     }).join("");
-    var opts = '<div class="ogroup"><div class="gl"><span>' + t(g.label) + "</span><em>" + (g.key === "language" ? t("same_price") : t("price_changes")) + "</em></div>" +
-      '<div class="opts">' + DATA.tourOptions.map(function (g) {
-        return g.items.map(function (it) {
-          var on = S.tourSel && S.tourSel.id === x.id && S.tourSel[g.key] === it.id;
-          return '<button class="opt' + (on ? " on" : "") + '" data-act="tourOpt" data-key="' + g.key + '" data-id="' + it.id + '">' +
-            '<span class="rad"></span><span class="l">' + esc(L(it.label)) + "<span>" + esc(L(it.sub)) + "</span></span>" +
-            '<span class="r' + (it.price > 0 ? "" : " free") + '">' + (it.price > 0 ? "+ " + money(it.price) : t("free")) + "</span></button>";
-        }).join("");
-      }).join("") + "</div></div>";
+    var opts = DATA.tourOptions.map(function (g) {
+      var rows = g.items.map(function (it) {
+        var on = S.tourSel && S.tourSel.id === x.id && S.tourSel[g.key] === it.id;
+        return '<button class="opt' + (on ? " on" : "") + '" data-act="tourOpt" data-key="' + g.key + '" data-id="' + it.id + '">' +
+          '<span class="rad"></span><span class="l">' + esc(L(it.label)) + "<span>" + esc(L(it.sub)) + "</span></span>" +
+          '<span class="r' + (it.price > 0 ? "" : " free") + '">' + (it.price > 0 ? "+ " + money(it.price) : t("free")) + "</span></button>";
+      }).join("");
+      return '<div class="ogroup"><div class="gl"><span>' + t(g.label) + "</span><em>" +
+        (g.key === "language" ? t("same_price") : t("price_changes")) + '</em></div><div class="opts">' + rows + "</div></div>";
+    }).join("");
     var inc = ["inc_car", "inc_guide", "inc_pickup", "inc_water"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
     var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
     var related = DATA.tours.filter(function (y) { return y.id !== x.id && y.city === x.city; }).slice(0, 3).map(tourCard).join("");
