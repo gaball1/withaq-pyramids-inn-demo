@@ -1504,6 +1504,169 @@ DATA.routes = [
   { from: "luxor", to: "aswan", mode: "train", price: 12, per: "person", dur: "3h" }
 ];
 
+/* WITHAQ demo — content in Spanish, Italian, Russian, Portuguese */
+(function () {
+  var C = {
+    es: { cairo: ["El Cairo y Giza", "Pirámides, museos y ciudad vieja"], luxor: ["Luxor", "El mayor museo al aire libre"],
+      aswan: ["Asuán", "Nubia, el Nilo y Abu Simbel"], alex: ["Alejandría", "Egipto en el Mediterráneo"],
+      fayoum: ["Fayum", "Desierto, lagos y ballenas"], siwa: ["Siwa", "El oasis más al oeste"] },
+    it: { cairo: ["Il Cairo e Giza", "Piramidi, musei e città vecchia"], luxor: ["Luxor", "Il più grande museo all'aperto"],
+      aswan: ["Assuan", "Nubia, il Nilo e Abu Simbel"], alex: ["Alessandria", "L'Egitto sul Mediterraneo"],
+      fayoum: ["Fayoum", "Deserto, laghi e balene"], siwa: ["Siwa", "L'oasi più a ovest"] },
+    ru: { cairo: ["Каир и Гиза", "Пирамиды, музеи и старый город"], luxor: ["Луксор", "Крупнейший музей под открытым небом"],
+      aswan: ["Асуан", "Нубия, Нил и Абу-Симбел"], alex: ["Александрия", "Египет на Средиземном море"],
+      fayoum: ["Файюм", "Пустыня, озёра и киты"], siwa: ["Сива", "Самый западный оазис"] },
+    pt: { cairo: ["Cairo e Gizé", "Pirâmides, museus e cidade velha"], luxor: ["Luxor", "O maior museu a céu aberto"],
+      aswan: ["Assuã", "Núbia, o Nilo e Abu Simbel"], alex: ["Alexandria", "O Egito no Mediterrâneo"],
+      fayoum: ["Faium", "Deserto, lagos e baleias"], siwa: ["Siwa", "O oásis mais a oeste"] }
+  };
+  var R = {
+    es: { deluxe: ["Doble Deluxe con balcón", "1 cama king", "Cama king, balcón a la calle tranquila y la luz de la meseta al final de la tarde."],
+      suite: ["Suite King con balcón", "1 king + sofá cama", "Nuestra habitación más grande: cama king, rincón con sofá cama y balcón hacia las pirámides."],
+      "king-view": ["Habitación King, lado pirámides", "1 cama king", "En el lado de las pirámides, con escritorio y el rincón más tranquilo de la planta."],
+      twin: ["Doble o dos camas", "2 individuales o 1 king", "La mejor relación calidad-precio: dos camas o una king, mismo precio."] },
+    it: { deluxe: ["Matrimoniale Deluxe con balcone", "1 letto king", "Letto king, balcone sulla strada tranquilla e la luce dell'altopiano nel tardo pomeriggio."],
+      suite: ["Suite King con balcone", "1 king + divano letto", "La nostra camera più grande: letto king, angolo con divano letto e balcone verso le piramidi."],
+      "king-view": ["Camera King, lato piramidi", "1 letto king", "Sul lato delle piramidi, con scrivania e l'angolo più tranquillo del piano."],
+      twin: ["Matrimoniale o due letti", "2 singoli o 1 king", "Il miglior rapporto qualità-prezzo: due letti singoli o un king, stesso prezzo."] },
+    ru: { deluxe: ["Делюкс двухместный с балконом", "1 кровать king", "Кровать king, балкон на тихую улицу и свет плато в конце дня."],
+      suite: ["Люкс king с балконом", "1 king + диван-кровать", "Самый большой номер: кровать king, уголок с диваном и балкон в сторону пирамид."],
+      "king-view": ["Номер king, сторона пирамид", "1 кровать king", "Со стороны пирамид: рабочий стол и самый тихий угол этажа."],
+      twin: ["Двухместный или с двумя кроватями", "2 односпальные или 1 king", "Лучшая цена в доме: две односпальные кровати или king, цена та же."] },
+    pt: { deluxe: ["Casal Deluxe com varanda", "1 cama king", "Cama king, varanda para a rua tranquila e a luz do planalto no fim da tarde."],
+      suite: ["Suíte King com varanda", "1 king + sofá-cama", "Nosso maior quarto: cama king, cantinho com sofá-cama e varanda para as pirâmides."],
+      "king-view": ["Quarto King, lado das pirâmides", "1 cama king", "Do lado das pirâmides, com escrivaninha e o canto mais silencioso do andar."],
+      twin: ["Casal ou duas camas", "2 de solteiro ou 1 king", "O melhor custo-benefício: duas camas ou uma king, mesmo preço."] }
+  };
+  var T = {
+    es: { giza: ["Pirámides de Giza y la Esfinge", "Las tres pirámides, la Esfinge y el Templo del Valle en una mañana, antes de los autobuses."],
+      saqqara: ["Giza, Saqqara y Menfis", "La pirámide escalonada, la antigua capital y la meseta en un día, con almuerzo."],
+      khan: ["El Cairo islámico y Jan el-Jalili", "Mezquitas, la muralla vieja y el bazar al atardecer, con parada para koshari."],
+      luxor: ["Luxor en un día, Karnak y el Valle", "Vuelo por la mañana, Karnak, el Valle de los Reyes y vuelta para la cena."],
+      balloon: ["Globo aerostático sobre Luxor", "Antes del amanecer sobre la orilla oeste, con vuelo y traslado incluidos."],
+      aswan: ["Asuán y los pueblos nubios", "La presa, una hora de faluca y almuerzo en una casa nubia."],
+      museum: ["Museo Egipcio, Tahrir", "El oro de Tutankamón y tres mil años más, sala por sala, con guía."],
+      oldcairo: ["El Cairo copto e islámico", "La iglesia colgante, las murallas viejas y las calles del bazar, a pie."],
+      karnak: ["Karnak y el templo de Luxor", "La sala hipóstila con luz de la mañana y la avenida de esfinges."],
+      valley: ["Valle de los Reyes", "Tres tumbas a tu elección, los corredores pintados y la orilla oeste temprano."],
+      hatshepsut: ["Templo de Hatshepsut y Deir el-Medina", "Las terrazas en el acantilado y el pueblo de los pintores de tumbas."],
+      abusimbel: ["Abu Simbel al amanecer", "Salida a las 3:30 desde Asuán, los dos templos frente al lago, vuelta antes de comer."],
+      philae: ["Templo de Filae en barco", "Un paseo corto en barco a la isla, mejor con la última luz."],
+      nubian: ["Aldea nubia y comida en casa", "Casas de colores, cocina nubia y el cruce del Nilo en barco."],
+      felucca: ["Una hora de faluca al atardecer", "Vela, té y ningún motor, a la hora del sol sobre las dunas."],
+      alexday: ["Alejandría en un día", "La biblioteca, las catacumbas y la corniche, saliendo de Giza a las siete."],
+      library: ["Bibliotheca Alexandrina", "La sala de lectura, el museo de manuscritos y el planetario, con guía."],
+      qaitbay: ["Ciudadela de Qaitbay y la corniche", "El fuerte sobre el antiguo faro y almuerzo de pescado en el puerto."],
+      catacombs: ["Catacumbas de Kom el-Shoqafa", "Tres niveles bajo tierra, escultura romana y egipcia en la misma sala."],
+      hitan: ["Wadi el-Hitan, el valle de las ballenas", "Esqueletos de ballena de hace cuarenta millones de años, en 4x4 con pícnic."],
+      rayan: ["Wadi el-Rayan y las cascadas", "Sandboard en las dunas, luego los lagos y las cascadas pequeñas."],
+      qarun: ["Lago Qarun y el pueblo de Tunis", "Talleres de cerámica, almuerzo junto al lago y aves en la orilla."],
+      siwa: ["Oasis de Siwa, día largo", "Lagos de sal, el viejo shali y el sol sobre el mar de arena. Día muy largo, o noche allí."] },
+    it: { giza: ["Piramidi di Giza e Sfinge", "Le tre piramidi, la Sfinge e il Tempio della Valle in una mattina, prima dei pullman."],
+      saqqara: ["Giza, Saqqara e Menfi", "La piramide a gradoni, l'antica capitale e l'altopiano in un giorno, con pranzo."],
+      khan: ["Il Cairo islamico e Khan el-Khalili", "Moschee, le vecchie mura e il bazar al tramonto, con sosta koshari."],
+      luxor: ["Luxor in un giorno, Karnak e la Valle", "Volo mattutino, Karnak, la Valle dei Re e ritorno per cena."],
+      balloon: ["Mongolfiera su Luxor", "Prima dell'alba sulla riva ovest, volo e transfer inclusi."],
+      aswan: ["Assuan e i villaggi nubiani", "La diga, un'ora di feluca e pranzo in una casa nubiana."],
+      museum: ["Museo Egizio, Tahrir", "L'oro di Tutankhamon e tremila anni di storia, sala per sala, con guida."],
+      oldcairo: ["Il Cairo copto e islamico", "La chiesa sospesa, le vecchie mura e le strade del bazar, a piedi."],
+      karnak: ["Karnak e il tempio di Luxor", "La sala ipostila nella luce del mattino e il viale delle sfingi."],
+      valley: ["Valle dei Re", "Tre tombe a scelta, i corridoi dipinti e la riva ovest di prima mattina."],
+      hatshepsut: ["Tempio di Hatshepsut e Deir el-Medina", "Le terrazze nella parete rocciosa e il villaggio dei pittori delle tombe."],
+      abusimbel: ["Abu Simbel all'alba", "Partenza alle 3:30 da Assuan, i due templi sul lago, ritorno prima di pranzo."],
+      philae: ["Tempio di Philae in barca", "Una breve traversata verso il tempio sull'isola, meglio con l'ultima luce."],
+      nubian: ["Villaggio nubiano e pranzo in casa", "Case colorate, cucina nubiana e traversata del Nilo in barca."],
+      felucca: ["Un'ora di feluca al tramonto", "Vela, tè e nessun motore, all'ora del sole sulle dune."],
+      alexday: ["Alessandria in un giorno", "La biblioteca, le catacombe e la corniche, partendo da Giza alle sette."],
+      library: ["Bibliotheca Alexandrina", "La sala di lettura, il museo dei manoscritti e il planetario, con guida."],
+      qaitbay: ["Cittadella di Qaitbay e la corniche", "Il forte sul sito dell'antico faro e pranzo di pesce al porto."],
+      catacombs: ["Catacombe di Kom el-Shoqafa", "Tre livelli sottoterra, scultura romana ed egizia nella stessa sala."],
+      hitan: ["Wadi el-Hitan, la valle delle balene", "Scheletri di balena di quaranta milioni di anni, in 4x4 con picnic."],
+      rayan: ["Wadi el-Rayan e le cascate", "Sandboard sulle dune, poi i laghi e le piccole cascate."],
+      qarun: ["Lago Qarun e il villaggio di Tunis", "Laboratori di ceramica, pranzo sul lago e uccelli sulla riva."],
+      siwa: ["Oasi di Siwa, giornata lunga", "Laghi salati, il vecchio shali e il sole sul mare di sabbia. Giornata lunghissima, o notte in loco."] },
+    ru: { giza: ["Пирамиды Гизы и Сфинкс", "Три пирамиды, Сфинкс и Храм долины за одно утро, до автобусов."],
+      saqqara: ["Гиза, Саккара и Мемфис", "Ступенчатая пирамида, древняя столица и плато за один день, с обедом."],
+      khan: ["Исламский Каир и Хан эль-Халили", "Мечети, старая стена и базар в сумерках, с остановкой на кошари."],
+      luxor: ["Луксор за день, Карнак и Долина", "Утренний перелёт, Карнак, Долина царей и возвращение к ужину."],
+      balloon: ["Воздушный шар над Луксором", "До рассвета над западным берегом, полёт и трансфер включены."],
+      aswan: ["Асуан и нубийские деревни", "Плотина, час на фелюке и обед в нубийском доме."],
+      museum: ["Египетский музей, Тахрир", "Золото Тутанхамона и три тысячи лет, зал за залом, с гидом."],
+      oldcairo: ["Коптский и исламский Каир", "Висячая церковь, старые стены и улицы базара, пешком."],
+      karnak: ["Карнак и Луксорский храм", "Гипостильный зал в утреннем свете и аллея сфинксов."],
+      valley: ["Долина царей", "Три гробницы на выбор, расписанные коридоры и западный берег утром."],
+      hatshepsut: ["Храм Хатшепсут и Дейр эль-Медина", "Террасы в скале и деревня художников гробниц."],
+      abusimbel: ["Абу-Симбел на рассвете", "Выезд в 3:30 из Асуана, два храма у озера, назад до обеда."],
+      philae: ["Храм Филе на лодке", "Короткая переправа к храму на острове, лучше в последний час света."],
+      nubian: ["Нубийская деревня и обед в доме", "Цветные дома, нубийская кухня и переправа через Нил на лодке."],
+      felucca: ["Час на фелюке на закате", "Парус, чай и ни звука мотора, в час солнца над дюнами."],
+      alexday: ["Александрия за день", "Библиотека, катакомбы и Корниш, выезд из Гизы в семь."],
+      library: ["Библиотека Александрина", "Читальный зал, музей рукописей и планетарий, с гидом."],
+      qaitbay: ["Цитадель Кайт-Бей и Корниш", "Форт на месте старого маяка и рыбный обед в гавани."],
+      catacombs: ["Катакомбы Ком эль-Шукафа", "Три уровня под землёй, римская и египетская резьба в одном зале."],
+      hitan: ["Вади эль-Хитан, долина китов", "Скелеты китов возрастом сорок миллионов лет, на 4x4 с пикником."],
+      rayan: ["Вади эль-Раян и водопады", "Сэндбординг на дюнах, потом озёра и маленькие водопады."],
+      qarun: ["Озеро Карун и деревня Тунис", "Гончарные мастерские, обед у озера и птицы на берегу."],
+      siwa: ["Оазис Сива, долгий день", "Солёные озёра, старый шали и закат в песчаном море. Очень долгий день или ночь там."] },
+    pt: { giza: ["Pirâmides de Gizé e a Esfinge", "As três pirâmides, a Esfinge e o Templo do Vale numa manhã, antes dos ônibus."],
+      saqqara: ["Gizé, Saqqara e Mênfis", "A pirâmide em degraus, a antiga capital e o planalto num dia, com almoço."],
+      khan: ["Cairo islâmico e Khan el-Khalili", "Mesquitas, a muralha velha e o bazar ao anoitecer, com parada para koshari."],
+      luxor: ["Luxor num dia, Karnak e o Vale", "Voo pela manhã, Karnak, o Vale dos Reis e volta para o jantar."],
+      balloon: ["Balão sobre Luxor", "Antes do amanhecer sobre a margem oeste, com voo e transfer inclusos."],
+      aswan: ["Assuã e as aldeias núbias", "A barragem, uma hora de feluca e almoço numa casa núbia."],
+      museum: ["Museu Egípcio, Tahrir", "O ouro de Tutancâmon e três mil anos, sala por sala, com guia."],
+      oldcairo: ["Cairo copta e islâmico", "A igreja suspensa, as muralhas velhas e as ruas do bazar, a pé."],
+      karnak: ["Karnak e o templo de Luxor", "A sala hipostila na luz da manhã e a avenida das esfinges."],
+      valley: ["Vale dos Reis", "Três tumbas à sua escolha, os corredores pintados e a margem oeste cedo."],
+      hatshepsut: ["Templo de Hatshepsut e Deir el-Medina", "Os terraços na falésia e a aldeia dos pintores de tumbas."],
+      abusimbel: ["Abu Simbel ao amanhecer", "Saída às 3h30 de Assuã, os dois templos de frente para o lago, volta antes do almoço."],
+      philae: ["Templo de Filae de barco", "Uma travessia curta até o templo na ilha, melhor na última luz."],
+      nubian: ["Aldeia núbia e almoço em casa", "Casas coloridas, cozinha núbia e a travessia do Nilo de barco."],
+      felucca: ["Uma hora de feluca ao pôr do sol", "Vela, chá e nenhum motor, na hora do sol sobre as dunas."],
+      alexday: ["Alexandria num dia", "A biblioteca, as catacumbas e a corniche, saindo de Gizé às sete."],
+      library: ["Bibliotheca Alexandrina", "A sala de leitura, o museu de manuscritos e o planetário, com guia."],
+      qaitbay: ["Cidadela de Qaitbay e a corniche", "O forte no lugar do antigo farol e almoço de peixe no porto."],
+      catacombs: ["Catacumbas de Kom el-Shoqafa", "Três níveis abaixo do chão, escultura romana e egípcia na mesma sala."],
+      hitan: ["Wadi el-Hitan, o vale das baleias", "Esqueletos de baleia de quarenta milhões de anos, em 4x4 com piquenique."],
+      rayan: ["Wadi el-Rayan e as cachoeiras", "Sandboard nas dunas, depois os lagos e as pequenas cachoeiras."],
+      qarun: ["Lago Qarun e a vila de Tunis", "Oficinas de cerâmica, almoço no lago e aves na margem."],
+      siwa: ["Oásis de Siwa, dia longo", "Lagos de sal, o velho shali e o sol sobre o mar de areia. Dia muito longo, ou noite lá."] }
+  };
+  var CAR = {
+    es: { sedan: ["Sedán", "1 a 3 huéspedes · 2 maletas · aire · agua"], van: ["Van", "Hasta 6 huéspedes · 6 maletas · aire · agua"], minibus: ["Minibús", "Hasta 14 huéspedes · 10 maletas · aire"] },
+    it: { sedan: ["Berlina", "1-3 ospiti · 2 bagagli · clima · acqua"], van: ["Van", "Fino a 6 ospiti · 6 bagagli · clima · acqua"], minibus: ["Minibus", "Fino a 14 ospiti · 10 bagagli · clima"] },
+    ru: { sedan: ["Седан", "1–3 гостя · 2 сумки · кондиционер · вода"], van: ["Минивэн", "До 6 гостей · 6 сумок · кондиционер · вода"], minibus: ["Микроавтобус", "До 14 гостей · 10 сумок · кондиционер"] },
+    pt: { sedan: ["Sedã", "1 a 3 hóspedes · 2 malas · ar · água"], van: ["Van", "Até 6 hóspedes · 6 malas · ar · água"], minibus: ["Micro-ônibus", "Até 14 hóspedes · 10 malas · ar"] }
+  };
+  var OPT = {
+    es: { half: ["Medio día, 4 horas", "Pirámides, Esfinge, panorama"], full: ["Día completo, 8 horas", "Añade Saqqara y Menfis"],
+      no: ["Sin desayuno", "Encuentras al guía después"], roof: ["Desayuno en la azotea", "Desde las 7, antes de salir"],
+      en: ["Inglés", "El más pedido"], ar: ["Árabe", "Guía egipcio"], fr: ["Francés o alemán", "Con 24 horas de aviso"],
+      small: ["Grupo pequeño", "Máximo 8 personas"], private: ["Tour privado", "Solo tu grupo"] },
+    it: { half: ["Mezza giornata, 4 ore", "Piramidi, Sfinge, panorama"], full: ["Giornata intera, 8 ore", "Aggiunge Saqqara e Menfi"],
+      no: ["Senza colazione", "Incontri la guida dopo"], roof: ["Colazione in terrazza", "Dalle 7, prima della partenza"],
+      en: ["Inglese", "Il più richiesto"], ar: ["Arabo", "Guida egiziano"], fr: ["Francese o tedesco", "Con 24 ore di preavviso"],
+      small: ["Piccolo gruppo", "Massimo 8 ospiti"], private: ["Tour privato", "Solo il tuo gruppo"] },
+    ru: { half: ["Полдня, 4 часа", "Пирамиды, Сфинкс, панорама"], full: ["Полный день, 8 часов", "Плюс Саккара и Мемфис"],
+      no: ["Без завтрака", "Встреча с гидом после"], roof: ["Завтрак на террасе", "С 7 утра, до выезда"],
+      en: ["Английский", "Самый частый"], ar: ["Арабский", "Египетский гид"], fr: ["Французский или немецкий", "За 24 часа"],
+      small: ["Малая группа", "До 8 гостей"], private: ["Частная экскурсия", "Только ваша группа"] },
+    pt: { half: ["Meio dia, 4 horas", "Pirâmides, Esfinge, panorama"], full: ["Dia inteiro, 8 horas", "Adiciona Saqqara e Mênfis"],
+      no: ["Sem café da manhã", "Encontra o guia depois"], roof: ["Café da manhã no terraço", "A partir das 7, antes de sair"],
+      en: ["Inglês", "O mais pedido"], ar: ["Árabe", "Guia egípcio"], fr: ["Francês ou alemão", "Com 24 horas de aviso"],
+      small: ["Grupo pequeno", "Até 8 hóspedes"], private: ["Passeio privativo", "Só o seu grupo"] }
+  };
+  Object.keys(C).forEach(function (lg) {
+    DATA.cities.forEach(function (c) { var v = C[lg][c.id]; if (v) { c.name[lg] = v[0]; c.tag[lg] = v[1]; } });
+    DATA.rooms.forEach(function (r) { var v = R[lg][r.id]; if (v) { r.name[lg] = v[0]; r.beds[lg] = v[1]; r.desc[lg] = v[2]; } });
+    DATA.tours.forEach(function (t) { var v = T[lg][t.id]; if (v) { t.name[lg] = v[0]; t.desc[lg] = v[1]; } });
+    DATA.cars.forEach(function (c) { var v = CAR[lg][c.id]; if (v) { c.name[lg] = v[0]; c.meta[lg] = v[1]; } });
+    DATA.tourOptions.forEach(function (g) {
+      g.items.forEach(function (it) { var v = OPT[lg][it.id]; if (v) { it.label[lg] = v[0]; it.sub[lg] = v[1]; } });
+    });
+  });
+})();
+
 /* WITHAQ demo — core: state, i18n helpers, router, chrome, home, rooms, room */
 var S = {
   lang: "en", route: "home", params: {},
