@@ -4888,7 +4888,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var html = _room(id);
     var btn = '<button class="btn full mt8" data-act="holdStart" data-id="' + id + '">' + t("hold_cta") + "</button>" +
       '<p class="small muted center mt8">' + t("hold_note") + "</p>" +
-      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>";
+      '<a class="btn ghost full mt8 wa" href="#demo-whatsapp" data-act="waDemo">' + t("wa_cta") + "</a>";
     return html.replace('<p class="small muted center mt8">' + t("free_cancel_24") + "</p>", btn);
   };
 
@@ -4975,6 +4975,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var act = el.getAttribute("data-act");
     if (act === "openPicker") { e.preventDefault(); S.pickerOpen = true; enhance(); return; }
     if (act === "closePicker") { if (e.target !== el) return; e.preventDefault(); S.pickerOpen = false; var s = document.querySelector(".picker-sheet"); if (s) s.remove(); return; }
+    if (act === "closeWa") { e.preventDefault(); S.waNote = false; render(); return; }
+    if (act === "waDemo") { e.preventDefault(); S.waNote = true; render(); return; }
     if (act === "setcountry") { e.preventDefault(); S.country = el.getAttribute("data-c"); S.currency = countryOf(S.country).cur; S.pickerOpen = false; if (window.savePref) savePref(); render(); return; }
     if (act === "hPrev") { e.preventDefault(); heroGo(heroI - 1, true); return; }
     if (act === "hNext") { e.preventDefault(); heroGo(heroI + 1, true); return; }
@@ -5154,7 +5156,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="price-lg">' + t("pkg_from", { p: money(p.price) }) + "</div>" +
       '<span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
       addBtn("addPkg", ' data-id="' + p.id + '"', t("basket_add")).replace('class="btn sm"', 'class="btn full mt16"') +
-      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<a class="btn ghost full mt8 wa" href="#demo-whatsapp" data-act="waDemo">' + t("wa_cta") + "</a>" +
       '<p class="small muted center mt8">' + t("guest_note") + "</p></div></aside></div></div>";
   };
 
@@ -5273,7 +5275,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="demo-note mt12">' + t("contact_demo") + "</p>" +
       "</div><aside class=\"sticky-side\"><div class=\"sidecard\"><h3 style=\"font-size:18px\">" + t("contact_hotel") + "</h3>" +
       '<p class="small muted mt8">' + DATA.hotel.name + "<br>" + DATA.hotel.addr + "<br>" + DATA.hotel.phone + "</p>" +
-      '<a class="btn ghost full mt12 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("contact_whatsapp") + "</a>" +
+      '<a class="btn ghost full mt12 wa" href="#demo-whatsapp" data-act="waDemo">' + t("contact_whatsapp") + "</a>" +
       "</div></aside></div></div>";
   };
 
@@ -5578,7 +5580,7 @@ document.addEventListener("DOMContentLoaded", function () {
       (optExtra > 0 ? '<p class="small muted mt8">' + t("tp_options") + ": + " + money(optExtra) + "</p>" : "") +
       '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("book_now") + "</button>" +
       '<a class="btn ghost full mt8" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a>" +
-      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<a class="btn ghost full mt8 wa" href="#demo-whatsapp" data-act="waDemo">' + t("wa_cta") + "</a>" +
       '<div class="tpfacts">' + factRow(t("duration"), x.hours + "h") + factRow(t("tp_guide_langs"), "8") + "</div>" +
       '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>" +
       '<section class="sec"><div class="wrap"><div class="overline dark">' + t("tp_related") + '</div><div class="grid g3 mt12">' + related + "</div></div></section>";
@@ -5628,7 +5630,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="price-lg">' + t("pkg_from", { p: money(p.price) }) + '</div><span class="ill">' + t("per_person") + " · " + t("illustrative") + "</span>" +
       '<button class="btn full mt16" data-act="addPkg" data-id="' + p.id + '">' + t("book_now") + "</button>" +
       '<a class="btn ghost full mt8" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a>" +
-      '<a class="btn ghost full mt8 wa" href="' + waLink() + '" target="_blank" rel="noopener">' + t("wa_cta") + "</a>" +
+      '<a class="btn ghost full mt8 wa" href="#demo-whatsapp" data-act="waDemo">' + t("wa_cta") + "</a>" +
       '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>";
   };
 
