@@ -602,6 +602,9 @@ body:has(.holdbar) .fab{bottom:132px}
 .rv-top .stars{margin-inline-start:auto;font-style:normal;color:var(--gold);font-size:11px;letter-spacing:.1em}
 .rev p{font-size:12.5px;color:rgba(16,28,25,.78);margin-top:7px;line-height:1.55}
 .toolsrow{display:flex;gap:8px;flex-wrap:wrap}
+.tpp b{display:block}
+.tpp small{display:block;margin-top:2px}
+.tphead .tpp{margin-bottom:2px}
 
 </style>
 </head>
@@ -3935,10 +3938,10 @@ document.addEventListener("DOMContentLoaded", function () {
   VIEWS.tour = function (id) {
     var x = tour(id);
     var mid = Math.round(x.hours * 60 / 2), end = x.hours * 60;
-    var itin = [[hh(0), t("inc_pickup")], [hh(mid), L(x.name) + " · " + x.hours + "h"], [hh(end), t("inc_pickup")]].map(function (r) {
+    var itin = [[hh(0), t("inc_pickup")], [hh(mid), L(x.name) + " · " + x.hours + "h"]].map(function (r) {
       return '<div class="stop"><div class="tm">' + r[0] + "</div><div><b>" + esc(r[1]) + "</b></div></div>";
     }).join("");
-    var opts = '<div class="ogroup"><div class="gl"><span>' + t("tp_options") + "</span><em>" + t("price_changes") + "</em></div>" +
+    var opts = '<div class="ogroup"><div class="gl"><span>' + t(g.label) + "</span><em>" + (g.key === "language" ? t("same_price") : t("price_changes")) + "</em></div>" +
       '<div class="opts">' + DATA.tourOptions.map(function (g) {
         return g.items.map(function (it) {
           var on = S.tourSel && S.tourSel.id === x.id && S.tourSel[g.key] === it.id;
