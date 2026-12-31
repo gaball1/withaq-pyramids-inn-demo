@@ -4144,7 +4144,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var label = st[2].charAt(0) === "@" ? t(st[2].slice(1)) : st[2];
       var note = st[3] ? t(st[3].slice(1)) : "";
       return '<div class="stop"><div class="tm">' + st[0] + "</div><div><b>" + esc(label) + "</b>" +
-        '<div class="sd">' + st[1] + " min" + (note ? " · " + esc(note) : "") + "</div></div></div>";
+        '<div class="sd"><bdi>' + st[1] + " min</bdi>" + (note ? " · " + esc(note) : "") + "</div></div></div>";
     }).join("");
     var opts = DATA.tourOptions.map(function (g) {
       var rows = g.items.map(function (it) {
