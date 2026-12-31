@@ -729,6 +729,8 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   .fab{bottom:calc(86px + env(safe-area-inset-bottom))}
   .sitefoot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+.tpgallery:has(.gcell.solo){grid-template-columns:1fr}
+.tpgallery .gcell.solo{aspect-ratio:16/9;grid-row:auto}
 
 </style>
 </head>
@@ -4150,13 +4152,18 @@ document.addEventListener("DOMContentLoaded", function () {
     var inc = ["inc_car", "inc_guide", "inc_pickup", "inc_water"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
     var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
     var related = DATA.tours.filter(function (y) { return y.id !== x.id && y.city === x.city; }).slice(0, 3).map(tourCard).join("");
-    var cityObj = DATA.cities.filter(function (c) { return c.id === x.city; })[0] || {};
-    var gset = [];
-    [cityObj.img].concat(DATA.tours.filter(function (y) { return y.city === x.city; }).map(function (y) { return y.img; }))
-      .forEach(function (im) { if (im && im !== x.img && gset.indexOf(im) < 0) gset.push(im); });
-    if (gset.length < 3) gset = gset.concat(["tour-sphinx", "tour-karnak", "d-aswan-philae"]).filter(function (im, i, a) { return a.indexOf(im) === i && im !== x.img; });
-    var gallery = gset.slice(0, 3).map(function (im, i) {
-      return '<div class="gcell' + (i === 0 ? " big" : "") + '"><img src="img/' + im + '.webp" alt=""></div>';
+    var CITYG = {
+      cairo: ["tour-pyramids", "tour-sphinx", "d-cairo-museum", "d-cairo-oldcairo"],
+      luxor: ["tour-karnak", "d-luxor-valley", "d-luxor-hatshepsut"],
+      aswan: ["d-aswan-philae", "d-aswan-abusimbel", "d-aswan-felucca", "d-aswan-nubian"],
+      alex: ["d-alex-qaitbay", "d-alex-library", "d-alex-catacombs"],
+      fayoum: ["d-fayoum-rayan", "d-fayoum-hitan", "d-fayoum-qarun"],
+      siwa: ["d-siwa"]
+    };
+    var gset = (CITYG[x.city] || []).filter(function (im) { return im !== x.img; }).slice(0, 3);
+    if (!gset.length) gset = [x.img];
+    var gallery = gset.map(function (im, i) {
+      return '<div class="gcell' + (i === 0 ? " big" : "") + (gset.length === 1 ? " solo" : "") + '"><img src="img/' + im + '.webp" alt=""></div>';
     }).join("");
     return demoBanner() +
       '<section class="tphero"><img src="img/' + x.img + '.webp" alt="' + esc(L(x.name)) + '"><div class="tphero-in"><div class="wrap">' +
