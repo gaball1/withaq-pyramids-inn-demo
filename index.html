@@ -709,6 +709,27 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 .tpgallery .gcell.big{grid-row:span 2;aspect-ratio:auto;min-height:100%}
 @media(min-width:820px){.tpgallery{gap:12px}}
 
+/* ---- itinerary stops: station · time · duration · note ---- */
+.stop{display:flex;gap:16px;padding:15px 0}
+.stop .tm{flex:0 0 auto;min-width:58px;font-size:11.5px;letter-spacing:.06em;font-weight:700;color:var(--gold);padding-top:3px}
+.stop b{font-family:var(--serif);font-size:17px;font-weight:500;line-height:1.32;display:block}
+.stop .sd{font-size:10.5px;letter-spacing:.05em;color:var(--muted2);margin-top:4px;text-transform:none}
+
+/* ---- FAB keeps out of the way ---- */
+.fab{transition:opacity .22s ease,transform .22s ease}
+.fab.hide{opacity:0;transform:scale(.85) translateY(6px);pointer-events:none}
+
+/* ---- card titles: fixed two-line height so prices line up ---- */
+.tcard h3{min-height:2.36em;display:flex;align-items:flex-start}
+@media(min-width:1000px){.tcard h3{min-height:2.36em}}
+
+/* ---- mobile: clear space for bar + FAB ---- */
+@media(max-width:819px){
+  body{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+  .fab{bottom:calc(86px + env(safe-area-inset-bottom))}
+  .sitefoot{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+
 </style>
 </head>
 <body>
@@ -1720,6 +1741,16 @@ I18N.pt = {
   for (var l in X) { if (!I18N[l]) I18N[l] = { dir: "ltr" }; for (var k in X[l]) I18N[l][k] = X[l][k]; }
 })();
 
+
+/* itinerary note labels */
+(function () {
+  var K = {"en": {"n_photo": "Photo stop", "n_walk": "Walking tour", "n_inside": "Entry inside · ticket not included", "n_free": "Free time", "n_lunch": "Lunch break", "n_drive": "Drive", "n_boat": "Boat ride", "n_flight": "Flight", "n_drop": "Drop-off at the hotel"}, "ar": {"n_photo": "وقفة تصوير", "n_walk": "جولة سيرًا على القدم", "n_inside": "دخول من الداخل · التذكرة غير مشمولة", "n_free": "وقت حر", "n_lunch": "استراحة غداء", "n_drive": "مشوار بالعربية", "n_boat": "رحلة بالمركب", "n_flight": "رحلة طيران", "n_drop": "الرجوع للفندق"}, "fr": {"n_photo": "Arrêt photo", "n_walk": "Visite à pied", "n_inside": "Entrée à l'intérieur · billet non inclus", "n_free": "Temps libre", "n_lunch": "Pause déjeuner", "n_drive": "Trajet", "n_boat": "Balade en bateau", "n_flight": "Vol", "n_drop": "Retour à l'hôtel"}, "de": {"n_photo": "Fotostopp", "n_walk": "Rundgang zu Fuß", "n_inside": "Eintritt innen · Ticket nicht inklusive", "n_free": "Freie Zeit", "n_lunch": "Mittagspause", "n_drive": "Fahrt", "n_boat": "Bootsfahrt", "n_flight": "Flug", "n_drop": "Rückfahrt zum Hotel"}, "es": {"n_photo": "Parada para fotos", "n_walk": "Recorrido a pie", "n_inside": "Entrada al interior · ticket no incluido", "n_free": "Tiempo libre", "n_lunch": "Pausa para comer", "n_drive": "Traslado", "n_boat": "Paseo en barco", "n_flight": "Vuelo", "n_drop": "Regreso al hotel"}, "it": {"n_photo": "Sosta foto", "n_walk": "Visita a piedi", "n_inside": "Ingresso all'interno · biglietto escluso", "n_free": "Tempo libero", "n_lunch": "Pausa pranzo", "n_drive": "Trasferimento", "n_boat": "Giro in barca", "n_flight": "Volo", "n_drop": "Rientro in hotel"}, "ru": {"n_photo": "Фотостоп", "n_walk": "Пешая прогулка", "n_inside": "Вход внутрь · билет не включён", "n_free": "Свободное время", "n_lunch": "Обеденная пауза", "n_drive": "Переезд", "n_boat": "Прогулка на лодке", "n_flight": "Перелёт", "n_drop": "Возвращение в отель"}, "pt": {"n_photo": "Parada para fotos", "n_walk": "Caminhada", "n_inside": "Entrada no interior · bilhete não incluído", "n_free": "Tempo livre", "n_lunch": "Pausa para almoço", "n_drive": "Deslocamento", "n_boat": "Passeio de barco", "n_flight": "Voo", "n_drop": "Regresso ao hotel"}};
+  Object.keys(K).forEach(function (lg) {
+    if (!I18N[lg]) return;
+    Object.keys(K[lg]).forEach(function (k) { I18N[lg][k] = K[lg][k]; });
+  });
+})();
+
 /* WITHAQ demo — content. All prices are illustrative placeholders. */
 var DATA = {
   hotel: { name: "Withaq Pyramids Inn", addr: "8 Amira Fadia St, Giza", phone: "+20 102 992 4043",
@@ -2406,6 +2437,83 @@ DATA.faq = [
     });
   });
 })();
+
+/* WITHAQ demo — station-by-station itineraries (times are the tour's own schedule) */
+DATA.itin = {
+  giza: [["08:00",30,"@inc_pickup"],["08:30",45,"Great Pyramid of Khufu","@n_photo"],
+    ["09:20",20,"Panorama point, the nine pyramids","@n_photo"],["09:45",30,"Great Sphinx of Giza"],
+    ["10:20",25,"Valley Temple of Khafre"],["10:50",20,"Giza plateau, free time","@n_free"],["11:15",45,"@n_drop"]],
+  saqqara: [["08:00",30,"@inc_pickup"],["08:30",60,"Giza plateau — Khufu, Khafre, Menkaure","@n_photo"],
+    ["09:40",40,"Drive south to Saqqara","@n_drive"],["10:20",75,"Step Pyramid of Djoser"],
+    ["11:40",45,"Tomb of Mereruka, Saqqara","@n_inside"],["12:30",45,"Lunch on the Saqqara road","@n_lunch"],
+    ["13:20",30,"Drive to Memphis","@n_drive"],["13:50",50,"Memphis open-air museum"],["14:45",45,"@n_drop"]],
+  khan: [["08:30",30,"@inc_pickup"],["09:00",90,"Citadel of Saladin & Muhammad Ali Mosque","@n_inside"],
+    ["10:40",60,"Al-Muizz Street, Fatimid Cairo","@n_walk"],["11:45",45,"Lunch in the old city","@n_lunch"],
+    ["12:40",20,"Bab Zuweila & the tentmakers' street","@n_walk"],["13:15",90,"Khan el-Khalili bazaar","@n_free"],["14:50",30,"@n_drop"]],
+  balloon: [["04:30",30,"@inc_pickup"],["05:00",45,"Ground briefing & balloon inflation"],
+    ["05:45",60,"Flight over the West Bank"],["06:50",25,"Landing & flight certificate"],["07:20",30,"@n_drop"]],
+  luxor: [["04:30",60,"Transfer to Cairo airport","@n_drive"],["05:30",75,"Flight Cairo → Luxor","@n_flight"],
+    ["07:00",30,"Drive to the West Bank","@n_drive"],["07:30",120,"Valley of the Kings, three tombs","@n_inside"],
+    ["09:45",60,"Temple of Hatshepsut, Deir el-Bahari"],["10:50",20,"Colossi of Memnon","@n_photo"],
+    ["11:20",60,"Lunch on the Nile","@n_lunch"],["12:30",90,"Karnak temples"],["14:10",60,"Luxor Temple"],
+    ["15:20",45,"Free time on the corniche","@n_free"],["16:15",60,"Transfer to Luxor airport","@n_drive"],
+    ["17:30",75,"Flight Luxor → Cairo","@n_flight"],["19:00",45,"@n_drop"]],
+  aswan: [["05:30",60,"Transfer to Cairo airport","@n_drive"],["06:30",75,"Flight Cairo → Aswan","@n_flight"],
+    ["08:00",60,"Philae Temple by boat","@n_boat"],["09:15",45,"Aswan High Dam"],
+    ["10:15",60,"Nubian village on Elephantine Island","@n_boat"],["11:30",60,"Home lunch in a Nubian house","@n_lunch"],
+    ["12:45",45,"Felucca sail on the Nile","@n_boat"],["13:45",45,"Aswan market","@n_free"],
+    ["14:45",60,"Transfer to Aswan airport","@n_drive"],["15:45",75,"Flight Aswan → Cairo","@n_flight"],["17:15",45,"@n_drop"]],
+  museum: [["09:00",30,"@inc_pickup"],["09:30",120,"Egyptian Museum, ground floor galleries"],
+    ["11:35",45,"Tutankhamun galleries"],["12:25",30,"Museum garden & shop","@n_free"],["13:00",30,"@n_drop"]],
+  oldcairo: [["09:00",30,"@inc_pickup"],["09:30",40,"Hanging Church, Coptic Cairo","@n_inside"],
+    ["10:15",30,"Church of Saints Sergius & Bacchus"],["10:50",30,"Ben Ezra Synagogue"],
+    ["11:25",30,"Amr Ibn al-As Mosque"],["12:00",15,"Babylon Fort, photo stop","@n_photo"],["12:20",40,"@n_drop"]],
+  karnak: [["07:00",30,"@inc_pickup"],["07:30",90,"Karnak temples & the hypostyle hall"],
+    ["09:10",20,"Avenue of Sphinxes","@n_walk"],["09:35",60,"Luxor Temple"],
+    ["10:45",30,"Free time on the corniche","@n_free"],["11:20",40,"@n_drop"]],
+  valley: [["07:00",30,"@inc_pickup"],["07:30",120,"Valley of the Kings, three tombs","@n_inside"],
+    ["09:40",45,"Temple of Hatshepsut"],["10:30",20,"Colossi of Memnon","@n_photo"],
+    ["11:00",45,"Alabaster workshop, West Bank","@n_free"],["11:50",45,"Lunch on the West Bank","@n_lunch"],["12:40",20,"@n_drop"]],
+  hatshepsut: [["08:00",30,"@inc_pickup"],["08:30",75,"Temple of Hatshepsut, Deir el-Bahari","@n_inside"],
+    ["09:50",60,"Tombs of the Nobles & Deir el-Medina","@n_inside"],["11:00",30,"Colossi of Memnon","@n_photo"],
+    ["11:40",45,"Lunch on the West Bank","@n_lunch"],["12:30",30,"@n_drop"]],
+  abusimbel: [["04:00",45,"@inc_pickup"],["04:45",90,"Flight Cairo → Abu Simbel","@n_flight"],
+    ["06:30",75,"Great Temple of Ramses II","@n_inside"],["07:50",45,"Temple of Hathor, Nefertari"],
+    ["08:45",30,"Free time on the terrace","@n_free"],["09:20",90,"Flight Abu Simbel → Cairo","@n_flight"],["11:00",60,"@n_drop"]],
+  philae: [["08:00",30,"@inc_pickup"],["08:30",30,"Boat to Agilkia Island","@n_boat"],
+    ["09:00",75,"Philae Temple of Isis"],["10:20",20,"Kiosk of Trajan, photo stop","@n_photo"],
+    ["10:45",30,"Aswan High Dam"],["11:20",40,"@n_drop"]],
+  nubian: [["09:00",30,"@inc_pickup"],["09:30",30,"Boat across the Nile","@n_boat"],
+    ["10:00",60,"Nubian village walk, Soheil Island","@n_walk"],["11:00",45,"Home lunch in a Nubian house","@n_lunch"],
+    ["11:50",30,"Tea on the roof terrace","@n_free"],["12:20",40,"@n_drop"]],
+  felucca: [["16:30",30,"@inc_pickup"],["17:00",60,"Felucca sail between the islands","@n_boat"],["18:00",30,"@n_drop"]],
+  alexday: [["07:00",30,"@inc_pickup"],["07:30",180,"Drive to Alexandria","@n_drive"],
+    ["10:30",90,"Bibliotheca Alexandrina","@n_inside"],["12:10",60,"Lunch on the corniche","@n_lunch"],
+    ["13:15",60,"Citadel of Qaitbay","@n_inside"],["14:20",45,"Catacombs of Kom el-Shoqafa","@n_inside"],
+    ["15:15",30,"Stanley Bridge, photo stop","@n_photo"],["16:00",180,"Drive back to Giza","@n_drive"],["19:00",30,"@n_drop"]],
+  library: [["09:00",30,"@inc_pickup"],["09:30",90,"Bibliotheca Alexandrina","@n_inside"],
+    ["11:10",30,"Antiquities museum inside the library","@n_inside"],["11:50",40,"Corniche walk","@n_walk"],["12:30",30,"@n_drop"]],
+  qaitbay: [["09:00",30,"@inc_pickup"],["09:30",75,"Citadel of Qaitbay","@n_inside"],
+    ["10:50",40,"El-Mamoura beach & corniche","@n_free"],["11:40",30,"Anfushi fish market","@n_walk"],["12:20",40,"@n_drop"]],
+  catacombs: [["09:00",30,"@inc_pickup"],["09:30",60,"Catacombs of Kom el-Shoqafa","@n_inside"],
+    ["10:40",30,"Pompey's Pillar","@n_photo"],["11:20",40,"@n_drop"]],
+  hitan: [["07:00",30,"@inc_pickup"],["07:30",120,"Drive to Fayoum","@n_drive"],
+    ["09:30",45,"Wadi el-Rayan lakes","@n_photo"],["10:20",60,"Drive into the desert","@n_drive"],
+    ["11:20",90,"Wadi el-Hitan, the whale skeletons","@n_walk"],["13:00",45,"Desert lunch","@n_lunch"],
+    ["13:50",30,"Valley viewpoint","@n_photo"],["14:30",90,"Drive back to Giza","@n_drive"],["16:00",30,"@n_drop"]],
+  rayan: [["08:00",30,"@inc_pickup"],["08:30",105,"Drive to Wadi el-Rayan","@n_drive"],
+    ["10:15",60,"The waterfalls","@n_photo"],["11:20",60,"Sandboarding on the dunes"],
+    ["12:30",45,"Lunch in the oasis","@n_lunch"],["13:20",60,"Magic Lake","@n_photo"],
+    ["14:30",90,"Drive back to Giza","@n_drive"],["16:00",30,"@n_drop"]],
+  qarun: [["08:30",30,"@inc_pickup"],["09:00",90,"Drive to Fayoum","@n_drive"],
+    ["10:30",60,"Tunis village pottery workshops","@n_walk"],["11:40",60,"Lake Qarun shore & birdlife","@n_photo"],
+    ["12:50",60,"Lunch at Tunis","@n_lunch"],["14:00",60,"Oasis back roads","@n_drive"],["15:00",60,"Drive back to Giza","@n_drive"],["16:00",30,"@n_drop"]],
+  siwa: [["04:30",30,"@inc_pickup"],["05:00",210,"Drive to Siwa","@n_drive"],
+    ["08:30",45,"First view of the oasis","@n_photo"],["09:30",60,"Shali fortress, old town","@n_walk"],
+    ["10:45",60,"Oracle of Amun, Aghurmi","@n_inside"],["12:00",60,"Cleopatra's Spring","@n_free"],
+    ["13:15",45,"Lunch in Siwa","@n_lunch"],["14:15",45,"Salt lakes, photo stop","@n_photo"],
+    ["15:15",210,"Drive back to Giza","@n_drive"],["18:45",30,"@n_drop"]]
+};
 
 /* WITHAQ demo — core: state, i18n helpers, router, chrome, home, rooms, room */
 var S = {
@@ -4022,8 +4130,12 @@ document.addEventListener("DOMContentLoaded", function () {
   VIEWS.tour = function (id) {
     var x = tour(id);
     var mid = Math.round(x.hours * 60 / 2), end = x.hours * 60;
-    var itin = [[hh(0), t("inc_pickup")], [hh(mid), L(x.name) + " · " + x.hours + "h"]].map(function (r) {
-      return '<div class="stop"><div class="tm">' + r[0] + "</div><div><b>" + esc(r[1]) + "</b></div></div>";
+    var stops = (DATA.itin && DATA.itin[x.id]) || [];
+    var itin = stops.map(function (st) {
+      var label = st[2].charAt(0) === "@" ? t(st[2].slice(1)) : st[2];
+      var note = st[3] ? t(st[3].slice(1)) : "";
+      return '<div class="stop"><div class="tm">' + st[0] + "</div><div><b>" + esc(label) + "</b>" +
+        '<div class="sd">' + st[1] + " min" + (note ? " · " + esc(note) : "") + "</div></div></div>";
     }).join("");
     var opts = DATA.tourOptions.map(function (g) {
       var rows = g.items.map(function (it) {
@@ -4039,8 +4151,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
     var related = DATA.tours.filter(function (y) { return y.id !== x.id && y.city === x.city; }).slice(0, 3).map(tourCard).join("");
     var cityObj = DATA.cities.filter(function (c) { return c.id === x.city; })[0] || {};
-    var g0 = cityObj.img && cityObj.img !== x.img ? cityObj.img : "tour-pyramids";
-    var gallery = [g0, "hp01", "hp08"].map(function (im, i) {
+    var gset = [];
+    [cityObj.img].concat(DATA.tours.filter(function (y) { return y.city === x.city; }).map(function (y) { return y.img; }))
+      .forEach(function (im) { if (im && im !== x.img && gset.indexOf(im) < 0) gset.push(im); });
+    if (gset.length < 3) gset = gset.concat(["tour-sphinx", "tour-karnak", "d-aswan-philae"]).filter(function (im, i, a) { return a.indexOf(im) === i && im !== x.img; });
+    var gallery = gset.slice(0, 3).map(function (im, i) {
       return '<div class="gcell' + (i === 0 ? " big" : "") + '"><img src="img/' + im + '.webp" alt=""></div>';
     }).join("");
     return demoBanner() +
@@ -4154,6 +4269,20 @@ tourCard = function (x) {
     '<div class="foot"><div class="p"><b>' + t("from") + " " + money(x.price) + "</b><small>" + t("per_person") + " \u00b7 " + t("illustrative") + "</small></div>" +
     '<span class="go">\u2192</span></div></div></a>';
 };
+
+/* ---------- floating WhatsApp: out of the way while reading ---------- */
+(function () {
+  var last = 0;
+  window.addEventListener("scroll", function () {
+    var fab = document.querySelector(".fab"); if (!fab) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var nearBottom = (y + window.innerHeight) > (document.documentElement.scrollHeight - 220);
+    if (nearBottom || y < 80) fab.classList.remove("hide");
+    else if (y > last + 6) fab.classList.add("hide");
+    else if (y < last - 6) fab.classList.remove("hide");
+    last = y;
+  }, { passive: true });
+})();
 
 </script>
 </body>
