@@ -5278,7 +5278,7 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---------- tours by city ---------- */
   VIEWS.tours = function () {
     var city = S.fCity || "all";
-    var chips = [["all", t("f_all")]].concat(DATA.cities.map(function (c) { return [c.id, L(c.name)]; })).map(function (f) {
+    var chips = [["all", t("f_all_tours")]].concat(DATA.cities.map(function (c) { return [c.id, L(c.name)]; })).map(function (f) {
       return '<button class="chip' + (city === f[0] ? " on" : "") + '" data-act="fCity" data-v="' + f[0] + '">' + esc(f[1]) + "</button>";
     }).join("");
     var list = DATA.tours.filter(function (x) { return city === "all" || x.city === city; });
@@ -6138,8 +6138,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<button class="btn full mt16" data-act="addTour" data-id="' + x.id + '">' + t("book_now") + "</button>" +
       '<a class="btn ghost full mt8" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a>" +
       '<a class="btn ghost full mt8 wa" href="#demo-whatsapp" data-act="waDemo">' + t("wa_cta") + "</a>" +
-      '<div class="tpfacts">' + factRow(t("duration"), x.hours + "h") + factRow(t("tp_guide_langs"), "8") + "</div>" +
-      '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>" +
+            '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>" +
       '<section class="sec"><div class="wrap"><div class="overline dark">' + t("tp_related") + '</div><div class="grid g3 mt12">' + related + "</div></div></section>";
   };
 
