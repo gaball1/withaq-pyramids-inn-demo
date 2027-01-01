@@ -4234,9 +4234,9 @@ function inlineImages() {
     var el = imgs[i], src = el.getAttribute("src");
     if (el.getAttribute("data-opt")) continue;
     el.setAttribute("data-opt", "1");
-    var eager = /(^|\/)logo-/.test(src) || !!el.closest(".hero, .tphero");
+    var eager = /(^|\/)logo-/.test(src) || !!el.closest(".hero, .tphero, .pano, .galhero");
     el.setAttribute("decoding", "async");
-    if (eager) { if (el.closest(".hero, .tphero")) el.setAttribute("fetchpriority", "high"); continue; }
+    if (eager) { if (el.closest(".hero, .tphero, .pano, .galhero")) el.setAttribute("fetchpriority", "high"); continue; }
     var base = src.replace(/^img\//, "").replace(/\.webp$/, "");
     el.setAttribute("loading", "lazy");
     el.setAttribute("srcset", "img/t/" + base + "-400.webp 400w, img/" + base + ".webp 1200w");
