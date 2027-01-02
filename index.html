@@ -1032,6 +1032,146 @@ body.route-home .hdr{padding-top:10px}
 @keyframes sp{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 #splash.gone{opacity:0;pointer-events:none}
 
+/* ---------- two-level nav ---------- */
+.navit{position:relative}
+.navit > a{display:block}
+.navdrop{position:absolute;top:100%;left:50%;transform:translateX(-50%);display:none;background:#fff;
+  border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(28,24,18,.14);padding:12px;z-index:60}
+.navit:hover .navdrop,.navit:focus-within .navdrop{display:flex;gap:14px}
+.navdrop-tours{width:min(860px,86vw);max-height:70vh;overflow:auto}
+.navcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;flex:1}
+.navcity{position:relative;padding:6px 8px;border-radius:10px}
+.navcity:hover{background:var(--paper)}
+.navcity-a{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.navcity-a i{font-style:normal;font-size:10.5px;color:var(--muted2)}
+.navcity-a .car{margin-left:auto;color:var(--muted2)}
+.navtypes{display:none;position:absolute;left:100%;top:0;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:8px;min-width:210px;box-shadow:0 14px 40px rgba(28,24,18,.12);z-index:70}
+.navcity:hover .navtypes{display:block}
+.navtypes a{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-radius:8px;font-size:12.5px;color:var(--ink)}
+.navtypes a:hover{background:var(--paper)}
+.navtypes i{font-style:normal;color:var(--muted2);font-size:11px}
+.navsoon{display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--line);padding-left:14px;min-width:170px}
+.soonitem{font-size:12px;color:var(--muted2);display:flex;justify-content:space-between;gap:8px}
+.soonitem em{font-style:normal;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold)}
+.navdrop-pkg{flex-direction:column;min-width:230px}
+.navdrop-pkg a{padding:7px 10px;border-radius:9px;font-size:13px;color:var(--ink);white-space:nowrap}
+.navdrop-pkg a:hover{background:var(--paper)}
+/* ---------- packages ---------- */
+.pkgdays{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+.pkgday{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pkgday-n{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.pkgday b{font-size:15px}
+.pkgday p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.pkgtours{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.pkgtour{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.pkgtour img{width:54px;height:40px;object-fit:cover;border-radius:8px}
+.pkgtour span{font-size:12.5px;line-height:1.3}
+.pkgtour i{font-style:normal;font-size:11px;color:var(--muted2);margin-left:auto}
+
+.backhome{padding:14px 0 0}
+.backhome a{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.02em;color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.backhome a:hover{border-color:var(--ink)}
+.navdrop.open{display:flex}
+
+/* ================= header / nav redesign ================= */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(248,243,234,.92);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid rgba(28,24,18,.07);transition:box-shadow .25s ease,background .25s ease}
+.hdr.stuck{box-shadow:0 10px 30px rgba(28,24,18,.10);background:rgba(248,243,234,.98)}
+.hdr-in{display:flex;align-items:center;gap:14px;height:74px;transition:height .22s ease}
+.hdr.stuck .hdr-in{height:62px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;
+  background:#fff;border:1px solid rgba(28,24,18,.10);box-shadow:0 2px 8px rgba(28,24,18,.06)}
+.hdr.stuck .brand-mark{width:36px;height:36px;border-radius:10px}
+.brand img{height:26px;width:auto;display:block}
+.hdr.stuck .brand img{height:22px}
+.brand b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1;display:block}
+.hdr.stuck .brand b{font-size:16.5px}
+.brand b span{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted2);margin-top:4px;font-weight:600}
+.nav{display:none;gap:2px;font-size:13.5px;letter-spacing:.005em;margin-inline-start:18px;align-items:center}
+.nav > a,.nav .navit > a{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:10px;
+  color:rgba(16,28,25,.78);white-space:nowrap;font-weight:500;border:0;transition:background .18s ease,color .18s ease}
+.nav > a:hover,.nav .navit > a:hover{background:rgba(28,24,18,.05);color:var(--ink)}
+.nav > a.on,.nav .navit > a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(28,24,18,.08)}
+.navit > a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);opacity:.5;margin-inline-start:2px}
+.navit:hover > a::after{opacity:.9}
+.hdr-r{gap:10px}
+.hdr-r .langsel select{height:38px;border-radius:10px;padding:0 10px;font-size:12.5px;border:1px solid rgba(28,24,18,.14);background:#fff}
+.hdr .btn{display:none}
+@media(min-width:1200px){.nav{display:flex}.hdr .btn{display:inline-flex}}
+@media(max-width:1199px){
+  .hdr-in{height:64px}
+  .brand b{font-size:16px}
+  .brand b span{font-size:8px}
+}
+/* keyboard focus */
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}
+/* dropdown polish */
+.navdrop{border-radius:18px;border:1px solid rgba(28,24,18,.10);box-shadow:0 24px 60px rgba(28,24,18,.18);padding:14px}
+.navdrop-tours{top:calc(100% + 6px)}
+.navdrop-pkg{top:calc(100% + 6px)}
+
+/* ================= header v2: brand left, nav centre, actions right ================= */
+.hdrpill{display:flex;align-items:center;gap:10px;height:72px;padding:0 8px 0 10px;border-radius:999px;max-width:1280px}
+.hdr.mini .hdrpill{height:56px}
+.hp-brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;order:1}
+.hp-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;
+  border:1px solid rgba(28,24,18,.10);box-shadow:0 2px 8px rgba(28,24,18,.07)}
+.hp-brand img{height:24px;width:auto;display:block}
+.hp-brand b{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1;color:var(--ink);display:block}
+.hp-brand b i{display:block;font-style:normal;font-family:var(--sans);font-size:8.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted2);margin-top:4px;font-weight:600}
+.hdr.mini .hp-mark{width:34px;height:34px}
+.hdr.mini .hp-brand img{height:20px}
+.hdr.mini .hp-brand b{font-size:16px}
+.hp-nav{display:none;align-items:center;gap:2px;order:2;margin-inline-start:14px;font-size:13.5px}
+.hp-nav > a,.hp-nav .navit > a{display:flex;align-items:center;gap:6px;padding:9px 11px;border-radius:10px;
+  color:rgba(16,28,25,.78);font-weight:500;white-space:nowrap;transition:background .18s,color .18s}
+.hp-nav > a:hover,.hp-nav .navit > a:hover{background:rgba(28,24,18,.06);color:var(--ink)}
+.hp-nav > a.on,.hp-nav .navit > a.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(28,24,18,.10)}
+.hp-nav .navit{position:relative}
+.hp-nav .navit > a::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);opacity:.55;margin-inline-start:3px}
+.hp-l{display:flex;align-items:center;gap:2px;order:3;margin-inline-start:auto}
+.hp-r{display:flex;align-items:center;gap:6px;order:4}
+@media(min-width:1200px){.hp-nav{display:flex}.hp-burger{display:none}}
+@media(max-width:1199px){
+  .hdrpill{height:64px;padding:0 8px}
+  .hp-brand b{font-size:16.5px}
+  .hp-brand b i{display:none}
+  .hp-mark{width:36px;height:36px}
+  .hp-brand img{height:21px}
+}
+@media(max-width:420px){.hp-brand b{display:none}}
+
+/* header v2 spacing: kill the empty band under the pill */
+main{padding-top:78px}
+body.route-home main{padding-top:78px}
+@media(min-width:820px){ main{padding-top:84px} body.route-home main{padding-top:84px} body.route-home .hdr{padding-top:10px} }
+@media(max-width:819px){ main{padding-top:70px} body.route-home main{padding-top:70px} body.route-home .hdr{padding-top:6px} }
+
+/* header v3 fixes */
+.navdrop-tours{left:0;transform:none;width:min(880px,calc(100vw - 40px))}
+@media(max-width:1199px){
+  .hdrpill{width:calc(100% - 18px);margin-inline:auto;justify-content:space-between;gap:6px;padding:0 8px}
+  .hp-l{margin-inline-start:0;gap:4px}
+  .hp-r{gap:2px}
+  .hp-book{display:none}
+  .hp-r .hp-lang{display:none}
+  .hp-brand b{display:block;font-size:15.5px}
+  .hp-brand b i{display:none}
+  .hp-mark{width:34px;height:34px}
+  .hp-brand img{height:20px}
+  body.route-home main{padding-top:0}
+  body.route-home .hdr{padding-top:8px}
+}
+@media(max-width:380px){.hp-brand b{display:none}}
+
 </style>
 </head>
 <body>
@@ -2798,6 +2938,25 @@ var ITIN_T = {
 })();
 
 
+/* packages + tour types (8 languages) */
+(function () {
+  var K = {
+  "en": {"days_word":"days","nights_word":"nights","ty_full":"Full-day tours","ty_half":"Half-day tours","ty_night":"Night tours","ty_desert":"Desert & adventure","ty_shopping":"Shopping","ty_food":"Food & restaurants","ty_water":"Sailing & water","ty_unusual":"Unusual","ty_layover":"Layover tours","ty_top10":"Top 10","ty_dinner":"Dinner cruise","ty_group":"Group tours","soon":"Coming soon","pkg_all":"All durations","pkg_program":"Day by day","pkg_hotels":"Where you sleep","pkg_hotels_note":"Giza nights are at Withaq. The Luxor and Aswan nights are in a hand-picked hotel, confirmed with your booking.","pkg_tours":"Tours included","pkg_transfers":"Transfers","pkg_incl":"Included","pkg_excl":"Not included","pkg_day":"Day {n}","pkg_add":"Add package to trip","pkg_nights":"{n} nights","pkg_pp":"per person","tr_airport_pickup":"Airport pickup","tr_airport_drop":"Airport drop-off","tr_private_car":"Private car with driver","tr_flights":"Domestic flights","pkg_lead":"Every package starts and ends at the hotel. Pick a length; the days fill in around the plateau.","tours_lead":"Sixty-three tours, sorted by city and by type. Every one leaves from the lobby.","tours_none":"No tours in this section yet.","view_type":"View type"},
+  "ar": {"days_word":"أيام","nights_word":"ليالي","ty_full":"رحلات يوم كامل","ty_half":"رحلات نصف يوم","ty_night":"رحلات ليلية","ty_desert":"صحرا ومغامرة","ty_shopping":"تسوّق","ty_food":"أكل ومطاعم","ty_water":"نيل وبحر","ty_unusual":"رحلات غريبة","ty_layover":"ترانزيت","ty_top10":"أهم ١٠","ty_dinner":"عشاء على مركب","ty_group":"رحلات جماعية","soon":"قريبًا","pkg_all":"كل المدد","pkg_program":"يوم بيوم","pkg_hotels":"هتنام فين","pkg_hotels_note":"ليالي الجيزة في وثاق. ليالي الأقصر وأسوان في فندق مختار، بيتأكد مع الحجز.","pkg_tours":"الرحلات المشمولة","pkg_transfers":"الانتقالات","pkg_incl":"داخل","pkg_excl":"مش داخل","pkg_day":"اليوم {n}","pkg_add":"أضف الباكدج للرحلة","pkg_nights":"{n} ليالي","pkg_pp":"للفرد","tr_airport_pickup":"استقبال في المطار","tr_airport_drop":"توصيل المطار","tr_private_car":"عربية خاصة بسواق","tr_flights":"طيران داخلي","pkg_lead":"كل باكدج بيبدأ وينتهي عند الفندق. اختار المدة، والأيام بتترتب حوالين الهضبة.","tours_lead":"تلاتة وستين رحلة، مرتبة بالمدينة وبالنوع. كلها بتتحرك من اللوبي.","tours_none":"مفيش رحلات في القسم ده لسه.","view_type":"شوف النوع"},
+  "fr": {"days_word":"jours","nights_word":"nuits","ty_full":"Excursions journée","ty_half":"Excursions demi-journée","ty_night":"Excursions nocturnes","ty_desert":"Désert et aventure","ty_shopping":"Shopping","ty_food":"Cuisine et restaurants","ty_water":"Voile et eau","ty_unusual":"Insolites","ty_layover":"Escales","ty_top10":"Top 10","ty_dinner":"Dîner croisière","ty_group":"Groupes","soon":"Bientôt","pkg_all":"Toutes les durées","pkg_program":"Jour par jour","pkg_hotels":"Où vous dormez","pkg_hotels_note":"Les nuits à Gizeh sont à Withaq. Les nuits à Louxor et Assouan se font dans un hôtel sélectionné, confirmé avec votre réservation.","pkg_tours":"Excursions incluses","pkg_transfers":"Transferts","pkg_incl":"Inclus","pkg_excl":"Non inclus","pkg_day":"Jour {n}","pkg_add":"Ajouter le circuit","pkg_nights":"{n} nuits","pkg_pp":"par personne","tr_airport_pickup":"Accueil à l'aéroport","tr_airport_drop":"Transfert aéroport","tr_private_car":"Voiture privée avec chauffeur","tr_flights":"Vols intérieurs","pkg_lead":"Chaque circuit commence et finit à l'hôtel. Choisissez une durée, les journées s'organisent autour du plateau.","tours_lead":"Soixante-trois excursions, classées par ville et par type. Toutes partent du hall.","tours_none":"Pas encore d'excursion dans cette section.","view_type":"Voir le type"},
+  "de": {"days_word":"Tage","nights_word":"Nächte","ty_full":"Ganztagestouren","ty_half":"Halbtagestouren","ty_night":"Nachttouren","ty_desert":"Wüste & Abenteuer","ty_shopping":"Shopping","ty_food":"Essen & Restaurants","ty_water":"Segeln & Wasser","ty_unusual":"Ungewöhnlich","ty_layover":"Zwischenstopps","ty_top10":"Top 10","ty_dinner":"Dinnerfahrt","ty_group":"Gruppentouren","soon":"Demnächst","pkg_all":"Alle Längen","pkg_program":"Tag für Tag","pkg_hotels":"Wo Sie schlafen","pkg_hotels_note":"Die Nächte in Gizeh sind im Withaq. Die Nächte in Luxor und Assuan in einem ausgewählten Hotel, bestätigt mit Ihrer Buchung.","pkg_tours":"Enthaltene Touren","pkg_transfers":"Transfers","pkg_incl":"Inklusive","pkg_excl":"Nicht inklusive","pkg_day":"Tag {n}","pkg_add":"Paket hinzufügen","pkg_nights":"{n} Nächte","pkg_pp":"pro Person","tr_airport_pickup":"Flughafenabholung","tr_airport_drop":"Flughafentransfer","tr_private_car":"Privatwagen mit Fahrer","tr_flights":"Inlandsflüge","pkg_lead":"Jedes Paket beginnt und endet im Hotel. Länge wählen, die Tage ordnen sich um das Plateau.","tours_lead":"Dreiundsechzig Touren, nach Stadt und Typ sortiert. Alle starten in der Lobby.","tours_none":"Noch keine Tour in diesem Bereich.","view_type":"Typ ansehen"},
+  "es": {"days_word":"días","nights_word":"noches","ty_full":"Tours de día completo","ty_half":"Tours de medio día","ty_night":"Tours nocturnos","ty_desert":"Desierto y aventura","ty_shopping":"Compras","ty_food":"Comida y restaurantes","ty_water":"Vela y agua","ty_unusual":"Insólitos","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Cena en crucero","ty_group":"Grupos","soon":"Próximamente","pkg_all":"Todas las duraciones","pkg_program":"Día a día","pkg_hotels":"Dónde duermes","pkg_hotels_note":"Las noches en Giza son en Withaq. Las de Luxor y Asuán, en un hotel seleccionado, confirmado con tu reserva.","pkg_tours":"Tours incluidos","pkg_transfers":"Traslados","pkg_incl":"Incluido","pkg_excl":"No incluido","pkg_day":"Día {n}","pkg_add":"Añadir el paquete","pkg_nights":"{n} noches","pkg_pp":"por persona","tr_airport_pickup":"Recogida en el aeropuerto","tr_airport_drop":"Traslado al aeropuerto","tr_private_car":"Coche privado con conductor","tr_flights":"Vuelos internos","pkg_lead":"Cada paquete empieza y termina en el hotel. Elige una duración y los días se ordenan alrededor de la meseta.","tours_lead":"Sesenta y tres tours, ordenados por ciudad y por tipo. Todos salen del vestíbulo.","tours_none":"Aún no hay tours en esta sección.","view_type":"Ver tipo"},
+  "it": {"days_word":"giorni","nights_word":"notti","ty_full":"Tour giornata intera","ty_half":"Tour mezza giornata","ty_night":"Tour notturni","ty_desert":"Deserto e avventura","ty_shopping":"Shopping","ty_food":"Cibo e ristoranti","ty_water":"Vela e acqua","ty_unusual":"Insoliti","ty_layover":"Scali","ty_top10":"Top 10","ty_dinner":"Cena in crociera","ty_group":"Gruppi","soon":"In arrivo","pkg_all":"Tutte le durate","pkg_program":"Giorno per giorno","pkg_hotels":"Dove dormi","pkg_hotels_note":"Le notti a Giza sono al Withaq. Le notti a Luxor e Assuan in un hotel selezionato, confermato con la prenotazione.","pkg_tours":"Tour inclusi","pkg_transfers":"Transfer","pkg_incl":"Incluso","pkg_excl":"Non incluso","pkg_day":"Giorno {n}","pkg_add":"Aggiungi il pacchetto","pkg_nights":"{n} notti","pkg_pp":"a persona","tr_airport_pickup":"Presa in carico in aeroporto","tr_airport_drop":"Transfer aeroporto","tr_private_car":"Auto privata con autista","tr_flights":"Voli interni","pkg_lead":"Ogni pacchetto inizia e finisce in hotel. Scegli la durata, i giorni si ordinano intorno all'altopiano.","tours_lead":"Sessantatré tour, ordinati per città e per tipo. Partono tutti dalla lobby.","tours_none":"Ancora nessun tour in questa sezione.","view_type":"Vedi il tipo"},
+  "ru": {"days_word":"дней","nights_word":"ночей","ty_full":"Туры на целый день","ty_half":"Туры на полдня","ty_night":"Ночные туры","ty_desert":"Пустыня и приключения","ty_shopping":"Шопинг","ty_food":"Еда и рестораны","ty_water":"Парус и вода","ty_unusual":"Необычные","ty_layover":"Транзитные","ty_top10":"Топ-10","ty_dinner":"Ужин на теплоходе","ty_group":"Групповые","soon":"Скоро","pkg_all":"Все длительности","pkg_program":"День за днём","pkg_hotels":"Где вы спите","pkg_hotels_note":"Ночи в Гизе — в Withaq. Ночи в Луксоре и Асуане — в отобранном отеле, подтверждается с бронью.","pkg_tours":"Включённые туры","pkg_transfers":"Трансферы","pkg_incl":"Включено","pkg_excl":"Не включено","pkg_day":"День {n}","pkg_add":"Добавить пакет","pkg_nights":"{n} ночей","pkg_pp":"с человека","tr_airport_pickup":"Встреча в аэропорту","tr_airport_drop":"Трансфер в аэропорт","tr_private_car":"Автомобиль с водителем","tr_flights":"Внутренние перелёты","pkg_lead":"Каждый пакет начинается и заканчивается в отеле. Выберите длительность — дни выстроятся вокруг плато.","tours_lead":"Шестьдесят три тура, по городам и типам. Все выезжают из лобби.","tours_none":"В этом разделе пока нет туров.","view_type":"Смотреть тип"},
+  "pt": {"days_word":"dias","nights_word":"noites","ty_full":"Passeios de dia inteiro","ty_half":"Passeios de meio dia","ty_night":"Passeios noturnos","ty_desert":"Deserto e aventura","ty_shopping":"Compras","ty_food":"Comida e restaurantes","ty_water":"Vela e água","ty_unusual":"Incomuns","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Jantar em cruzeiro","ty_group":"Grupos","soon":"Em breve","pkg_all":"Todas as durações","pkg_program":"Dia a dia","pkg_hotels":"Onde dorme","pkg_hotels_note":"As noites no Gizé são no Withaq. As noites em Luxor e Assuão num hotel selecionado, confirmado com a reserva.","pkg_tours":"Passeios incluídos","pkg_transfers":"Transfers","pkg_incl":"Incluído","pkg_excl":"Não incluído","pkg_day":"Dia {n}","pkg_add":"Adicionar o pacote","pkg_nights":"{n} noites","pkg_pp":"por pessoa","tr_airport_pickup":"Receção no aeroporto","tr_airport_drop":"Transfer para o aeroporto","tr_private_car":"Carro privado com motorista","tr_flights":"Voos internos","pkg_lead":"Cada pacote começa e termina no hotel. Escolha a duração e os dias organizam-se à volta do planalto.","tours_lead":"Sessenta e três passeios, por cidade e por tipo. Todos saem do lobby.","tours_none":"Ainda não há passeios nesta secção.","view_type":"Ver o tipo"}
+  };
+  Object.keys(K).forEach(function (lg) {
+    if (!I18N[lg]) return;
+    Object.keys(K[lg]).forEach(function (k) { I18N[lg][k] = K[lg][k]; });
+  });
+})();
+
+
 /* safety labels for the demo build */
 (function () {
   var K = {"en": {"f_demo_line": "Demo built for review — not the hotel's official site", "wa_demo": "Design demo — WhatsApp is not connected.", "demo_no_book": "This is a design demo: nothing was booked, no payment was taken and no email was sent.", "contact_demo": "Demo form — your message is not sent anywhere.", "demo_tag": "demo"}, "ar": {"f_demo_line": "ديمو تصميم للمراجعة — مش الموقع الرسمي للفندق", "wa_demo": "ديمو تصميم — الواتساب مش متوصل.", "demo_no_book": "ده ديمو تصميم: مفيش حجز اتعمل، ومفيش دفع اتحصّل، ومفيش إيميل اتبعت.", "contact_demo": "فورم ديمو — الرسالة مش بتتبعت لأي حد.", "demo_tag": "ديمو"}, "fr": {"f_demo_line": "Démo de design pour relecture — pas le site officiel de l'hôtel", "wa_demo": "Démo de design — WhatsApp n'est pas connecté.", "demo_no_book": "Ceci est une démo : rien n'a été réservé, aucun paiement n'a été pris et aucun e-mail n'a été envoyé.", "contact_demo": "Formulaire de démo — votre message n'est envoyé nulle part.", "demo_tag": "démo"}, "de": {"f_demo_line": "Design-Demo zur Ansicht — nicht die offizielle Website des Hotels", "wa_demo": "Design-Demo — WhatsApp ist nicht verbunden.", "demo_no_book": "Dies ist eine Design-Demo: nichts wurde gebucht, keine Zahlung erfolgt und keine E-Mail versendet.", "contact_demo": "Demo-Formular — die Nachricht wird nirgendwohin gesendet.", "demo_tag": "Demo"}, "es": {"f_demo_line": "Demo de diseño para revisión — no es la web oficial del hotel", "wa_demo": "Demo de diseño — WhatsApp no está conectado.", "demo_no_book": "Esto es una demo: no se reservó nada, no se cobró ningún pago y no se envió ningún correo.", "contact_demo": "Formulario de demo — tu mensaje no se envía.", "demo_tag": "demo"}, "it": {"f_demo_line": "Demo di design per revisione — non è il sito ufficiale dell'hotel", "wa_demo": "Demo di design — WhatsApp non è collegato.", "demo_no_book": "Questa è una demo: nulla è stato prenotato, nessun pagamento è stato addebitato e nessuna email è partita.", "contact_demo": "Modulo demo — il messaggio non viene inviato.", "demo_tag": "demo"}, "ru": {"f_demo_line": "Дизайн-демо для просмотра — не официальный сайт отеля", "wa_demo": "Дизайн-демо — WhatsApp не подключён.", "demo_no_book": "Это демо: ничего не забронировано, оплата не списана, письмо не отправлено.", "contact_demo": "Демо-форма — сообщение никуда не отправляется.", "demo_tag": "демо"}, "pt": {"f_demo_line": "Demo de design para revisão — não é o site oficial do hotel", "wa_demo": "Demo de design — o WhatsApp não está ligado.", "demo_no_book": "Isto é uma demo: nada foi reservado, nenhum pagamento foi cobrado e nenhum email foi enviado.", "contact_demo": "Formulário de demo — a mensagem não é enviada.", "demo_tag": "demo"}};
@@ -4267,10 +4426,14 @@ function header() {
     langs += '<option value="' + c + '"' + (S.lang === c ? " selected" : "") + ">" + c.toUpperCase() + "</option>";
   });
   return '<header class="hdr"><div class="wrap hdr-in">' +
-    '<a class="brand" href="#/home" data-go="home"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn">' +
-    "<b>Withaq<span>Pyramids Inn</span></b></a>" +
-    '<nav class="nav">' + navLink("rooms", ["rooms", "room", "booking"]) + navLink("tours", ["tours", "tour"]) +
-      navLink("cars") + navLink("gallery") + navLink("bookings", ["bookings", "confirm", "checkout"]) + "</nav>" +
+    '<a class="brand" href="#/home" data-go="home"><span class="brand-mark"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn"></span>' +
+    "<b>Withaq<span>Pyramids Inn · Giza</span></b></a>" +
+    '<nav class="nav">' +
+      '<div class="navit"><a href="#/tours" data-go="tours" class="' + (["tours","tour"].indexOf(S.route)>-1?"on":"") + '">' + t("nav_tours") + '</a>' + (window.navToursDrop ? navToursDrop() : "") + '</div>' +
+      '<div class="navit"><a href="#/packages" data-go="packages" class="' + (["packages","package"].indexOf(S.route)>-1?"on":"") + '">' + t("nav_packages") + '</a>' + (window.navPkgDrop ? navPkgDrop() : "") + '</div>' +
+      navLink("cruise", ["cruise"]) + navLink("transfers", ["transfers"]) + navLink("shore", ["shore"]) +
+      navLink("offers", ["offers"]) + navLink("more", ["more", "plan"]) + navLink("blog", ["blog", "post"]) +
+      navLink("faq", ["faq"]) + navLink("contact", ["contact"]) + "</nav>" +
     '<div class="hdr-r"><div class="langsel"><select id="langsel" data-act="lang">' + langs + "</select></div>" +
     '<a class="btn gold sm" href="#/rooms" data-go="rooms">' + t("book_now") + "</a></div>" +
     "</div></header>";
@@ -4458,11 +4621,15 @@ function parseHash() {
   S.route = parts[0] || "home";
   S.params = { id: parts[1] || "" };
 }
+function backHome() {
+  if (S.route === "home") return "";
+  return '<div class="wrap backhome"><a href="#/home" data-go="home">← ' + t("nav_home") + "</a></div>";
+}
 function render() {
   var v = VIEWS[S.route] || VIEWS.home;
   var body = v(S.params.id);
   if (body.indexOf('class="demobar"') < 0) body = demoBanner() + body;
-  var html = header() + "<main>" + body + "</main>" + footer() + tabbar() + (typeof deskbar === "function" ? deskbar() : "");
+  var html = header() + "<main>" + backHome() + body + "</main>" + footer() + tabbar() + (typeof deskbar === "function" ? deskbar() : "");
   if (S.waNote) html += '<div class="wa-note" data-act="closeWa"><b>' + t("wa_demo") + '</b><span>' + t("close") + "</span></div>";
   document.getElementById("app").innerHTML = html;
   var _oldTab = document.querySelector("body > .tabbar"); if (_oldTab) _oldTab.remove();
@@ -4473,6 +4640,8 @@ function render() {
   document.documentElement.dir = (I18N[S.lang].dir === "rtl") ? "rtl" : "ltr";
   var oldLb = document.querySelector(".lb"); if (oldLb) oldLb.remove();
   if (S.lightbox > -1) document.body.insertAdjacentHTML("beforeend", lightboxHTML());
+  var op = (location.search.match(/[?&]open=([a-z]+)/) || [])[1];
+  if (op) { var dd = document.querySelector(op === "pkg" ? ".navdrop-pkg" : ".navdrop-tours"); if (dd) dd.classList.add("open"); }
   inlineImages();
   var sp = document.getElementById("splash");
   if (sp) { sp.classList.add("gone"); setTimeout(function () { if (sp.parentNode) sp.remove(); }, 300); }
@@ -4497,6 +4666,10 @@ function syncScrollLock() {
 document.addEventListener("DOMContentLoaded", function () {
   function start() { parseHash(); render(); }
   if (window.geoReady && window.geoReady.then) window.geoReady.then(start); else start();
+  window.addEventListener("scroll", function () {
+    var h = document.querySelector(".hdr"); if (!h) return;
+    if ((window.pageYOffset || 0) > 8) h.classList.add("stuck"); else h.classList.remove("stuck");
+  }, { passive: true });
   window.addEventListener("hashchange", function () {
     closeOverlays(); parseHash(); render();
   });
@@ -6401,19 +6574,30 @@ tourCard = function (x) {
   /* ---------------- floating pill header ---------------- */
   header = function () {
     var on = function (k, more) { return ((more || [k]).indexOf(S.route) > -1 ? " on" : ""); };
-    var nav = [["rooms", ["rooms", "room", "booking"]], ["tours", ["tours", "tour"]],
-               ["packages", ["packages", "package"]], ["cruise", ["cruise"]],
-               ["transfers", ["transfers", "cars"]], ["offers", ["offers"]]].map(function (l) {
-      return '<a href="#/' + l[0] + '" data-go="' + l[0] + '" class="' + on(l[0], l[1]).trim() + '">' + t("nav_" + l[0]) + "</a>";
-    }).join("") + '<a href="#/more" data-go="more" class="' + on("more", ["more", "shore", "train", "faq", "contact", "plan", "dest", "gallery", "blog"]).trim() + '">' + t("nav_more") + "</a>";
+    var nav = '<div class="navit"><a href="#/tours" data-go="tours" class="' + on("tours", ["tours", "tour", "dest"]).trim() + '">' + t("nav_tours") + "</a>" +
+        (window.navToursDrop ? navToursDrop() : "") + "</div>" +
+      '<div class="navit"><a href="#/packages" data-go="packages" class="' + on("packages", ["packages", "package"]).trim() + '">' + t("nav_packages") + "</a>" +
+        (window.navPkgDrop ? navPkgDrop() : "") + "</div>" +
+      '<a href="#/cruise" data-go="cruise" class="' + on("cruise").trim() + '">' + t("nav_cruise") + "</a>" +
+      '<a href="#/transfers" data-go="transfers" class="' + on("transfers", ["transfers", "cars"]).trim() + '">' + t("nav_transfers") + "</a>" +
+      '<a href="#/offers" data-go="offers" class="' + on("offers").trim() + '">' + t("nav_offers") + "</a>" +
+      '<div class="navit"><a href="#/more" data-go="more" class="' + on("more", ["more", "shore", "train", "faq", "contact", "plan", "gallery", "blog", "post"]).trim() + '">' + t("nav_more") + "</a>" +
+        '<div class="navdrop navdrop-pkg">' +
+          '<a href="#/shore" data-go="shore">' + t("nav_shore") + "</a>" +
+          '<a href="#/train" data-go="train">' + t("nav_train") + "</a>" +
+          '<a href="#/gallery" data-go="gallery">' + t("nav_gallery") + "</a>" +
+          '<a href="#/blog" data-go="blog">' + t("nav_blog") + "</a>" +
+          '<a href="#/faq" data-go="faq">' + t("nav_faq") + "</a>" +
+          '<a href="#/contact" data-go="contact">' + t("nav_contact") + "</a>" +
+        "</div></div>";
     var cc = countryOf(S.country);
     return '<header class="hdr"><div class="hdrpill">' +
+      '<a class="hp-brand" href="#/home" data-go="home"><span class="hp-mark"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn"></span><b>Withaq<i>Pyramids Inn · Giza</i></b></a>' +
+      '<nav class="hp-nav">' + nav + "</nav>" +
       '<div class="hp-l">' +
         '<button class="hp-ic hp-burger" data-act="menuOpen" aria-label="' + t("menu") + '">' + I.menu + "</button>" +
-        '<a class="hp-ic" href="#/search" data-go="search" aria-label="' + t("search_lbl") + '">' + I.search + "</a>" +
-        '<nav class="hp-nav">' + nav + "</nav>" +
+        '<a class="hp-ic hp-search" href="#/search" data-go="search" aria-label="' + t("search_lbl") + '">' + I.search + "</a>" +
       "</div>" +
-      '<a class="hp-brand" href="#/home" data-go="home"><img src="img/logo-ink.png" alt="Withaq Pyramids Inn"><b>Withaq</b></a>' +
       '<div class="hp-r">' +
         '<button class="hp-lang" data-act="openPicker" aria-label="' + t("pick_country") + '">' + S.lang.toUpperCase() + " · " + cc.cur + "</button>" +
         '<a class="hp-ic" href="#/bookings" data-go="bookings" aria-label="' + t("account") + '">' + I.user + "</a>" +
@@ -6769,6 +6953,172 @@ tourCard = function (x) {
 
   window.CART = { add: add, remove: remove, setQty: setQty, clear: clear, count: count, lines: lines, total: cartTotal };
 })();
+
+/* WITHAQ demo — tour types, package durations, and the two-level nav */
+
+(function () {
+  var TYPES = ["full", "half", "night", "desert", "shopping", "food", "water", "unusual"];
+  var SOON = ["layover", "top10", "dinner", "group"];
+  var OVERRIDE = {
+    "hg-dolphin": "water", "hg-giftun": "water", "hg-seascope": "water", "hg-quad": "desert", "hg-marina": "food",
+    "sh-rasmohammed": "water", "sh-tiran": "water", "sh-nabq": "desert", "sh-naama": "night", "sh-thistlegorm": "water",
+    "ma-sataya": "water", "ma-abudabbab": "water", "ma-hamata": "water", "ma-wadigemal": "desert", "ma-stars": "night",
+    "bh-white": "desert", "bh-black": "desert", "bh-agabat": "desert", "bh-oasis": "desert", "bh-daywhite": "desert",
+    "ct-moses": "unusual", "ct-monastery": "half", "ct-canyon": "desert", "ct-trail": "desert", "ct-bedouin": "food",
+    "nb-villages": "half", "nb-kalabsha": "half", "nb-dinner": "food", "nb-crocodile": "unusual", "nb-sehel": "half",
+    "mt-ageeba": "water", "mt-alamein": "half", "mt-rommel": "half", "mt-ubayyad": "water", "mt-seafood": "food",
+    "sf-dive": "water", "sf-panorama": "water", "sf-somabay": "water", "sf-hammamat": "desert", "sf-sunset": "food",
+    "balloon": "unusual", "khan": "shopping", "aswan": "water", "luxor": "full", "giza": "full", "saqqara": "full",
+    "museum": "half", "oldcairo": "full", "hitan": "desert", "siwa-tour": "desert"
+  };
+  function typeOf(t) { return OVERRIDE[t.id] || (t.half ? "half" : "full"); }
+  window.tourType = typeOf;
+  window.TOUR_TYPES = TYPES;
+  window.TOUR_SOON = SOON;
+
+  function count(type) { return DATA.tours.filter(function (t) { return typeOf(t) === type; }).length; }
+  window.tourTypeCount = count;
+
+  /* ---------------- tours: listing with a type filter ---------------- */
+  VIEWS.tours = function (id) {
+    var type = TYPES.indexOf(id) > -1 ? id : "";
+    var list = DATA.tours.filter(function (t) { return !type || typeOf(t) === type; });
+    var chips = [["", "f_all_tours"]].concat(TYPES.map(function (k) { return [k, "ty_" + k]; })).map(function (f) {
+      var n = f[0] ? count(f[0]) : DATA.tours.length;
+      return '<button class="chip' + (type === f[0] ? " on" : "") + '" data-act="fType" data-v="' + f[0] + '">' + t(f[1]) + "<i>" + n + "</i></button>";
+    }).join("");
+    var groups = DATA.cities.map(function (c) {
+      var ts = list.filter(function (x) { return x.city === c.id; });
+      if (!ts.length) return "";
+      return '<section class="sec tight"><div class="wrap"><div class="sechead"><h2>' + esc(L(c.name)) +
+        '</h2><a class="link" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' + ts.length + " " + t("tours_word") + " →</a></div>" +
+        '<div class="grid g3 mt12">' + ts.map(tourCard).join("") + "</div></div></section>";
+    }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_tours") + "</b></div>" +
+      "<h1>" + (type ? esc(t("ty_" + type)) : t("tours_h1")) + '</h1><p class="body">' + t("tours_lead") + "</p></div>" +
+      '<div class="wrap mt24"><div class="chips">' + chips + "</div></div>" +
+      (groups || '<div class="wrap"><div class="note">' + t("tours_none") + "</div></div>");
+  };
+
+  /* ---------------- packages ---------------- */
+  function pkgName(p) {
+    return t("pkg_days", { n: p.days, m: p.nights }) + " · " + esc(L(DATA.pkgVariants[p.variant].name));
+  }
+  function pkgCard(p) {
+    return '<a class="tcard" href="#/package/' + p.id + '" data-go="package/' + p.id + '">' +
+      '<div class="ph"><img src="img/' + p.img + '.webp" alt="' + esc(L(DATA.pkgVariants[p.variant].name)) + '">' +
+      '<div class="tag">' + p.days + " " + t("days_word") + "</div></div>" +
+      '<div class="b"><h3>' + esc(L(DATA.pkgVariants[p.variant].name)) + "</h3>" +
+      '<div class="meta">' + t("pkg_days", { n: p.days, m: p.nights }) + " · " + p.tours.length + " " + t("tours_word") + "</div>" +
+      '<div class="foot"><div class="p"><b>' + t("from") + " " + money(p.price) + "</b><small>" + t("pkg_pp") + " · " + t("illustrative") + "</small></div>" +
+      '<span class="go">→</span></div></div></a>';
+  }
+  VIEWS.packages = function (id) {
+    var d = parseInt(id, 10);
+    var list = DATA.packages.filter(function (p) { return !d || p.days === d; });
+    var chips = [["", "pkg_all"]].concat(DATA.packages.map(function (p) { return [String(p.days), ""]; })
+      .filter(function (v, i, a) { return a.findIndex(function (x) { return x[0] === v[0]; }) === i; }))
+      .map(function (f) {
+        var label = f[1] ? t(f[1]) : f[0] + " " + t("days_word");
+        return '<button class="chip' + (String(d) === f[0] ? " on" : "") + '" data-act="fDays" data-v="' + f[0] + '">' + label + "</button>";
+      }).join("");
+    return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_packages") + "</b></div>" +
+      "<h1>" + (d ? d + " " + t("days_word") + " · " + (d - 1) + " " + t("nights_word") : t("nav_packages")) + "</h1>" +
+      '<p class="body">' + t("pkg_lead") + "</p></div>" +
+      '<div class="wrap mt24"><div class="chips">' + chips + "</div>" +
+      '<div class="grid g3" style="margin-top:16px">' + list.map(pkgCard).join("") + "</div>" +
+      '<div class="note">' + t("illustrative") + "</div></div>";
+  };
+
+  VIEWS.package = function (id) {
+    var p = DATA.packages.filter(function (x) { return x.id === id; })[0] || DATA.packages[0];
+    var V = DATA.pkgVariants[p.variant];
+    var days = p.plan.map(function (k, i) {
+      var day = DATA.pkgDays[k];
+      return '<div class="pkgday"><div class="pkgday-n">' + t("pkg_day", { n: i + 1 }) + "</div>" +
+        '<div><b>' + esc(L(day.title)) + "</b><p>" + esc(L(day.desc)) + "</p></div></div>";
+    }).join("");
+    var tours = p.tours.map(function (tid) {
+      var x = DATA.tours.filter(function (y) { return y.id === tid; })[0];
+      return x ? '<a class="pkgtour" href="#/tour/' + x.id + '" data-go="tour/' + x.id + '"><img src="img/t/' + x.img + '-400.webp" alt=""><span>' + esc(L(x.name)) + "</span><i>" + x.hours + "h</i></a>" : "";
+    }).join("");
+    var inc = ["inc_car", "inc_guide", "inc_pickup", "breakfast_incl", "wifi"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
+    var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips", "exc_flights"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
+    return demoBanner() +
+      '<section class="tphero"><img src="img/' + p.img + '.webp" alt=""><div class="tphero-in"><div class="wrap">' +
+      '<div class="crumb"><a href="#/packages" data-go="packages">' + t("nav_packages") + "</a> / <b>" + esc(L(V.name)) + "</b></div>" +
+      "<h1>" + esc(L(V.name)) + "</h1>" +
+      '<div class="tpmeta"><span class="badge">' + t("pkg_days", { n: p.days, m: p.nights }) + '</span><span class="badge">' + t("from") + " " + money(p.price) + "</span></div>" +
+      "</div></div></section>" +
+      '<div class="wrap mt24"><div class="split"><div>' +
+      '<p class="body">' + esc(L(V.desc)) + "</p>" +
+      '<h3 class="mt32">' + t("pkg_program") + "</h3><div class=\"pkgdays mt12\">" + days + "</div>" +
+      '<h3 class="mt32">' + t("pkg_tours") + '</h3><div class="pkgtours mt12">' + tours + "</div>" +
+      '<h3 class="mt32">' + t("pkg_hotels") + '</h3><p class="body mt8">' + t("pkg_hotels_note") + "</p>" +
+      '<h3 class="mt32">' + t("pkg_transfers") + '</h3><div class="incs mt8">' +
+        ["tr_airport_pickup", "tr_airport_drop", "tr_private_car"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("") + "</div>" +
+      '<h3 class="mt32">' + t("pkg_incl") + '</h3><div class="incs mt8">' + inc + "</div>" +
+      '<h3 class="mt20">' + t("pkg_excl") + '</h3><div class="incs mt8">' + exc + "</div>" +
+      "</div><aside class=\"tpaside\"><div class=\"tpbook\">" +
+      '<div class="tpb-label">' + t("from") + '</div><div class="price-lg">' + money(p.price) + "</div>" +
+      '<span class="ill">' + t("pkg_pp") + " · " + t("illustrative") + "</span>" +
+      '<button class="btn full mt16" data-act="addPkg" data-id="' + p.id + '">' + t("pkg_add") + "</button>" +
+      '<a class="btn ghost full mt8" href="#/contact" data-go="contact">' + t("tp_inquire") + "</a>" +
+      '<p class="small muted center mt8">' + t("rate_note") + "</p></div></aside></div></div>";
+  };
+
+  /* ---------------- two-level nav ---------------- */
+  window.navToursDrop = function () {
+    var cities = DATA.cities.map(function (c) {
+      var types = TYPES.map(function (k) {
+        var n = DATA.tours.filter(function (x) { return x.city === c.id && typeOf(x) === k; }).length;
+        if (!n) return "";
+        return '<a href="#/tours/' + k + '" data-go="tours/' + k + '">' + t("ty_" + k) + "<i>" + n + "</i></a>";
+      }).join("");
+      var total = DATA.tours.filter(function (x) { return x.city === c.id; }).length;
+      if (!total) return "";
+      return '<div class="navcity"><a class="navcity-a" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' +
+        esc(L(c.name)) + "<i>" + total + '</i><span class="car">›</span></a><div class="navtypes">' + types + "</div></div>";
+    }).join("");
+    var soon = SOON.map(function (k) { return '<span class="soonitem">' + t("ty_" + k) + "<em>" + t("soon") + "</em></span>"; }).join("");
+    return '<div class="navdrop navdrop-tours"><div class="navcols">' + cities + "</div>" +
+      '<div class="navsoon">' + soon + "</div></div>";
+  };
+  window.navPkgDrop = function () {
+    var out = "";
+    for (var d = 2; d <= 13; d++) out += '<a href="#/packages/' + d + '" data-go="packages/' + d + '">' + d + " " + t("days_word") + " · " + (d - 1) + " " + t("nights_word") + "</a>";
+    return '<div class="navdrop navdrop-pkg">' + out + "</div>";
+  };
+})();
+
+/* ---------- click handlers for the new controls ---------- */
+document.addEventListener("click", function (e) {
+  var el = e.target.closest && e.target.closest("[data-act]");
+  if (!el) return;
+  var act = el.getAttribute("data-act");
+  if (act === "fType") {
+    e.preventDefault(); e.stopPropagation();
+    var v = el.getAttribute("data-v");
+    location.hash = v ? "#/tours/" + v : "#/tours";
+    return;
+  }
+  if (act === "fDays") {
+    e.preventDefault(); e.stopPropagation();
+    var d = el.getAttribute("data-v");
+    location.hash = d ? "#/packages/" + d : "#/packages";
+    return;
+  }
+  if (act === "addPkg") {
+    e.preventDefault(); e.stopPropagation();
+    var p = DATA.packages.filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
+    if (!p) return;
+    var n = (S.adults || 2) + (S.children || 0);
+    S.basket.push({ title: t("pkg_days", { n: p.days, m: p.nights }) + " · " + L(DATA.pkgVariants[p.variant].name),
+                    sub: t("pkg_pp") + " · " + n + " " + t("guests"), amount: p.price * n });
+    go("checkout");
+    return;
+  }
+}, true);
 
 </script>
 </body>
