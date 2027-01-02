@@ -248,7 +248,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-
 .stepper .lbl{font-size:13px}
 .stepper .lbl span{display:block;font-size:10.5px;color:var(--muted2);margin-top:2px}
 .counter{display:flex;align-items:center;gap:12px;flex:0 0 auto}
-.counter button{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;display:grid;
+.counter button{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;display:grid;
   place-items:center;font-size:15px;color:var(--muted);background:#fff}
 .counter button:disabled{opacity:.35}
 .counter b{font-size:14px;min-width:14px;text-align:center}
@@ -946,7 +946,7 @@ body.route-home .hdr{padding-top:40px}
 .ci .ill,.co-row .ill{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.45}
 .cctl{display:flex;align-items:center;gap:12px;margin-top:9px;flex-wrap:wrap}
 .cstep{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
-.cstep button{width:32px;height:32px;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--ink)}
+.cstep button{width:38px;height:38px;display:grid;place-items:center;font-size:15px;line-height:1;color:var(--ink)}
 .cstep button:active{background:var(--paper2)}
 .cstep b{min-width:26px;text-align:center;font-size:12.5px;font-family:var(--sans);font-weight:600}
 .cprice{text-align:end}
@@ -1216,6 +1216,17 @@ body.route-home main{padding-top:0}
 .mc-type i{font-style:normal;font-size:11px;color:var(--muted2)}
 .mc-type.all{color:var(--gold2);font-weight:600}
 @media (max-width:430px){.mc-cities{grid-template-columns:1fr 1fr;gap:0 6px}.mc-city summary span{font-size:13px}}
+
+/* mobile: comfortable tap targets (>=40px) */
+@media (max-width:640px){
+  .counter button{width:40px;height:40px;border-radius:11px}
+  .cstep button{width:40px;height:40px}
+  .counter{gap:10px}
+  .chip{padding:9px 13px;min-height:38px;display:inline-flex;align-items:center}
+  .picker{min-height:38px}
+  .radd{width:30px;height:30px}
+  .btn.sm{min-height:38px;padding-left:14px;padding-right:14px}
+}
 
 </style>
 </head>
@@ -3022,6 +3033,18 @@ window.pl = function (n, unit) {
   return n === 1 ? row[0] : row[1];
 };
 window.arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; }); };
+window.durTxt = function (str) {
+  var m = String(str || "").match(/(\d+)\s*h\s*(?:(\d+)\s*m)?/i);
+  if (!m) return str;
+  var lang = (window.S && S.lang) || "en";
+  var h = +m[1], mi = m[2] ? +m[2] : 0;
+  var HU = { ar: "\u0633", ru: "\u0447", de: "Std", fr: "h", es: "h", it: "h", pt: "h", en: "h" };
+  var MU = { ar: "\u062f", ru: "\u043c\u0438\u043d", de: "Min", fr: "min", es: "min", it: "min", pt: "min", en: "min" };
+  var nh = lang === "ar" ? window.arNum(h) : h, nm = lang === "ar" ? window.arNum(mi) : mi;
+  var head = nh + "\u00a0" + (HU[lang] || "h");
+  if (!mi) return head;
+  return head + "\u00a0" + nm + "\u00a0" + (MU[lang] || "min");
+};
 window.count2 = function (n, unit) {
   var lang = (window.S && S.lang) || "en";
   var word = pl(n, unit);
@@ -4658,6 +4681,10 @@ function fmtDate(iso, opts) {
     opts || { weekday: "short", day: "numeric", month: "short", year: "numeric" });
 }
 function fmtDateShort(iso) { return fmtDate(iso, { weekday: "short", day: "numeric", month: "short" }); }
+function carLabel(id) {
+  for (var i = 0; i < DATA.cars.length; i++) if (DATA.cars[i].id === id) return L(DATA.cars[i].name);
+  return id;
+}
 function room(id) { for (var i = 0; i < DATA.rooms.length; i++) if (DATA.rooms[i].id === id) return DATA.rooms[i]; return DATA.rooms[0]; }
 function tour(id) { for (var i = 0; i < DATA.tours.length; i++) if (DATA.tours[i].id === id) return DATA.tours[i]; return DATA.tours[0]; }
 function car(id) { for (var i = 0; i < DATA.cars.length; i++) if (DATA.cars[i].id === id) return DATA.cars[i]; return DATA.cars[1]; }
@@ -5126,7 +5153,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<div class="mt16" style="border:1px solid var(--line);border-radius:14px;background:#fff;padding:4px 14px">' +
       stepper(t("adults"), "13+", S.adults, "adults", 1, 6) +
       stepper(t("children"), "0 – 12", S.children, "children", 0, 4) +
-      stepper(t("rooms_word"), "max 4 " + t("guests"), S.roomCount, "roomCount", 1, 3) + "</div>" +
+      stepper(capFirst(t("rooms_word")), "max 4 " + t("guests"), S.roomCount, "roomCount", 1, 3) + "</div>" +
       '<h3 class="mt32" style="font-size:22px">' + t("guest_details") + "</h3>" +
       '<div class="form two">' +
       field("first", t("first_name")) + field("last", t("last_name")) +
@@ -5149,6 +5176,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + days);
     return d.toISOString().slice(0, 10);
   }
+  function capFirst(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
   function stepper(label, sub, val, what, min, max) {
     return '<div class="stepper"><div class="lbl">' + label + "<span>" + sub + "</span></div>" +
       '<div class="counter"><button data-act="dec" data-what="' + what + '"' + (val <= min ? " disabled" : "") + ">−</button>" +
@@ -5398,7 +5426,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* ---------- locales, countries, currency ---------- */
   LOCALES.es = "es-ES"; LOCALES.it = "it-IT"; LOCALES.ru = "ru-RU"; LOCALES.pt = "pt-BR";
-  LOCALES.ar = "ar-EG-u-nu-latn";
+  LOCALES.ar = "ar-EG-u-nu-arab";
   var LANGS = [["en", "English"], ["ar", "العربية"], ["fr", "Français"], ["de", "Deutsch"],
                ["es", "Español"], ["it", "Italiano"], ["ru", "Русский"], ["pt", "Português"]];
   var COUNTRIES = [
@@ -5502,7 +5530,13 @@ document.addEventListener("DOMContentLoaded", function () {
     var opts = { style: "currency", currency: cc.cur, currencyDisplay: "code" };
     opts.maximumFractionDigits = cc.cur === "KWD" ? 2 : 0;
     opts.minimumFractionDigits = 0;
+    var AR_CUR = { EGP: "\u062c.\u0645", USD: "$", EUR: "\u20ac", GBP: "\u00a3", SAR: "\u0631.\u0633", AED: "\u062f.\u0625", RUB: "\u20bd", KWD: "\u062f.\u0643" };
     var out;
+    if (S.lang === "ar") {
+      try { out = new Intl.NumberFormat("ar-EG-u-nu-arab", { maximumFractionDigits: opts.maximumFractionDigits, minimumFractionDigits: 0 }).format(v) + " " + (AR_CUR[cc.cur] || cc.cur); }
+      catch (e2) { out = (AR_CUR[cc.cur] || cc.cur) + " " + Math.round(v); }
+      return "\u2066" + out + "\u2069";
+    }
     try { out = new Intl.NumberFormat(LOCALES[S.lang] || "en", opts).format(v); }
     catch (e) { out = cc.cur + " " + Math.round(v); }
     return "\u2066" + out + "\u2069";
@@ -6189,8 +6223,8 @@ document.addEventListener("DOMContentLoaded", function () {
   VIEWS.transfers = function () {
     var rows = DATA.airports.map(function (a) {
       return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(a.city)) + "</b><span>" + t("tr_airport") + "</span></div>" +
-        '<div class="tp"><div><b>' + money(a.sedan) + '</b><span>Sedan</span></div><div><b>' + money(a.van) + '</b><span>Van</span></div>' +
-        '<div><b>' + money(a.minibus) + '</b><span>Mini bus</span></div></div>' +
+        '<div class="tp"><div><b>' + money(a.sedan) + "</b><span>" + carLabel("sedan") + "</span></div><div><b>" + money(a.van) + "</b><span>" + carLabel("van") + "</span></div>" +
+        '<div><b>' + money(a.minibus) + "</b><span>" + carLabel("minibus") + "</span></div></div>" +
         addBtn("addAirport", ' data-id="' + a.id + '"', t("tr_add")) + "</div>";
     }).join("");
     return demoBanner() + phead(t("nav_transfers"), t("tr_h1"), t("tr_body")) +
@@ -6440,7 +6474,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (act === "addCruise") { e.preventDefault(); var c = DATA.cruises.filter(function (x) { return x.id === id; })[0];
       push({ title: L(c.name), sub: t("pkg_days", { n: c.days, m: c.nights }), amount: c.price * guestCount() }); return; }
     if (act === "addAirport") { e.preventDefault(); var a = DATA.airports.filter(function (x) { return x.id === id; })[0];
-      push({ title: t("tr_airport") + " · " + cityName(a.city), sub: "Sedan", amount: a.sedan }); return; }
+      push({ title: t("tr_airport") + " · " + cityName(a.city), sub: carLabel("sedan"), amount: a.sedan }); return; }
     if (act === "addVip") { e.preventDefault(); push({ title: t("tr_vip"), sub: t("nav_transfers"), amount: 35 }); return; }
     if (act === "addShore") { e.preventDefault(); var po = DATA.ports.filter(function (x) { return x.id === id; })[0];
       push({ title: t("nav_shore") + " · " + cityName(po.city), sub: t("shore_day"), amount: po.day * guestCount() }); return; }
@@ -6986,7 +7020,7 @@ tourCard = function (x) {
           "<b>" + money(a[k]) + "</b><span>" + label + "</span></button>";
       }
       return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(a.city)) + "</b><span>" + t("tr_airport") + "</span></div>" +
-        '<div class="tp">' + cell("sedan", "Sedan") + cell("van", "Van") + cell("minibus", "Mini bus") + "</div>" +
+        '<div class="tp">' + cell("sedan", carLabel("sedan")) + cell("van", carLabel("van")) + cell("minibus", carLabel("minibus")) + "</div>" +
         '<button class="btn sm" data-act="addAirport" data-id="' + a.id + '" data-car="sedan">' + t("add_cart") + "</button></div>";
     }).join("");
     return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_transfers") + "</b></div>" +
@@ -7335,7 +7369,7 @@ tourCard = function (x) {
     }).join("");
     var tours = p.tours.map(function (tid) {
       var x = DATA.tours.filter(function (y) { return y.id === tid; })[0];
-      return x ? '<a class="pkgtour" href="#/tour/' + x.id + '" data-go="tour/' + x.id + '"><img src="img/t/' + x.img + '-400.webp" alt=""><span>' + esc(L(x.name)) + "</span><i>" + x.hours + "h</i></a>" : "";
+      return x ? '<a class="pkgtour" href="#/tour/' + x.id + '" data-go="tour/' + x.id + '"><img src="img/' + x.img + '.webp" alt=""><span>' + esc(L(x.name)) + "</span><i>" + x.hours + "h</i></a>" : "";
     }).join("");
     var inc = ["inc_car", "inc_guide", "inc_pickup", "breakfast_incl", "wifi"].map(function (k) { return '<div class="inc"><span>✓</span>' + t(k) + "</div>"; }).join("");
     var exc = ["exc_tickets", "exc_inside", "exc_lunch", "exc_tips", "exc_flights"].map(function (k) { return '<div class="inc"><span style="color:var(--muted2)">·</span>' + t(k) + "</div>"; }).join("");
@@ -7424,7 +7458,7 @@ document.addEventListener("click", function (e) {
     if (!cars.length) return html;
     var rows = cars.map(function (r, i) {
       return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(r.from)) + " → " + esc(cityName(r.to)) + "</b>" +
-        "<span>" + t("tr_hours", { d: r.dur }) + "</span></div>" +
+        "<span>" + t("tr_hours", { d: durTxt(r.dur) }) + "</span></div>" +
         '<div class="tp"><div><b>' + money(r.price) + "</b><span>" + t("per_car") + "</span></div></div>" +
         '<button class="btn sm" data-act="addRoute" data-i="' + DATA.routes.indexOf(r) + '">' + t("tr_add") + "</button></div>";
     }).join("");
