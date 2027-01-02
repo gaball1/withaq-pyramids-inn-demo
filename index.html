@@ -1057,7 +1057,7 @@ en: {
   loc_title: "Everything is <em>close</em>.", reviews_title: "What guests <em>say</em>.",
   fact_rooms: "rooms", fact_restaurants: "restaurants", fact_score: "guest score", fact_reviews: "reviews", fact_checkin: "check-in", fact_breakfast: "breakfast",
   rooms_h1: "Rooms &amp; <em>suites</em>.", rooms_body: "Some rooms have a balcony; the rooftop looks straight at the Pyramids. Rates below are illustrative placeholders for this demo.",
-  f_all: "All rooms", f_all_tours: "All tours", f_double: "Double", f_twin: "Twin", f_suite: "Suite", f_family: "Family", f_view: "Pyramid side",
+  f_all_types: "All types", f_all_types: "كل الأنواع", f_all_types: "Tous les types", f_all_types: "Alle Typen", f_all: "All rooms", f_all_tours: "All tours", f_double: "Double", f_twin: "Twin", f_suite: "Suite", f_family: "Family", f_view: "Pyramid side",
   rooms_available: "{n} rooms shown", sort_recommended: "Recommended first",
   beds: "Beds", sleeps: "Sleeps", balcony: "Balcony", aircon: "Air-conditioned", wifi: "Free Wi-Fi",
   breakfast_incl: "Continental breakfast", tea: "Tea and coffee tray", desk: "Work desk", tv: "Flat-screen TV",
@@ -1316,7 +1316,7 @@ I18N.es = {
   loc_title: "Todo está <em>cerca</em>.", reviews_title: "Lo que dicen los <em>huéspedes</em>.",
   fact_rooms: "habitaciones", fact_restaurants: "restaurantes", fact_score: "nota de huéspedes", fact_reviews: "opiniones", fact_checkin: "entrada", fact_breakfast: "desayuno",
   rooms_h1: "Habitaciones y <em>suites</em>.", rooms_body: "Algunas habitaciones tienen balcón; la azotea mira directo a las pirámides. Las tarifas de abajo son ilustrativas, solo para esta demo.",
-  f_all_tours: "Todos los tours", f_all: "Todas", f_double: "Doble", f_twin: "Dos camas", f_suite: "Suite", f_family: "Familiar", f_view: "Lado pirámides",
+  f_all_tours: "Todos los tours", f_all_types: "Todos los tipos", f_all_types: "Tutti i tipi", f_all: "Todas", f_double: "Doble", f_twin: "Dos camas", f_suite: "Suite", f_family: "Familiar", f_view: "Lado pirámides",
   rooms_available: "{n} habitaciones", sort_recommended: "Recomendadas primero",
   beds: "Camas", sleeps: "Para", balcony: "Balcón", aircon: "Aire acondicionado", wifi: "Wifi gratis",
   breakfast_incl: "Desayuno continental", tea: "Set de té y café", desk: "Escritorio", tv: "TV plana",
@@ -1446,7 +1446,7 @@ I18N.ru = {
   loc_title: "Всё <em>рядом</em>.", reviews_title: "Что говорят <em>гости</em>.",
   fact_rooms: "номеров", fact_restaurants: "ресторана", fact_score: "оценка гостей", fact_reviews: "отзывов", fact_checkin: "заезд", fact_breakfast: "завтрак",
   rooms_h1: "Номера и <em>люксы</em>.", rooms_body: "В части номеров есть балкон; терраса смотрит прямо на пирамиды. Цены ниже ориентировочные, только для этой демо-версии.",
-  f_all_tours: "Все экскурсии", f_all: "Все", f_double: "Двухместный", f_twin: "Две кровати", f_suite: "Люкс", f_family: "Семейный", f_view: "Сторона пирамид",
+  f_all_tours: "Все экскурсии", f_all_types: "Все типы", f_all_types: "Todos os tipos", f_all: "Все", f_double: "Двухместный", f_twin: "Две кровати", f_suite: "Люкс", f_family: "Семейный", f_view: "Сторона пирамид",
   rooms_available: "Показано номеров: {n}", sort_recommended: "Сначала рекомендуемые",
   beds: "Кровати", sleeps: "Вмещает", balcony: "Балкон", aircon: "Кондиционер", wifi: "Бесплатный Wi-Fi",
   breakfast_incl: "Континентальный завтрак", tea: "Чай и кофе", desk: "Рабочий стол", tv: "Телевизор",
@@ -4389,7 +4389,7 @@ VIEWS.home = function () {
 
 /* ---------- views: rooms ---------- */
 VIEWS.rooms = function () {
-  var filters = [["all", "f_all"], ["double", "f_double"], ["twin", "f_twin"], ["suite", "f_suite"], ["view", "f_view"]];
+  var filters = [["all", "f_all_types"], ["double", "f_double"], ["twin", "f_twin"], ["suite", "f_suite"], ["view", "f_view"]];
   var chips = filters.map(function (f) {
     var n = f[0] === "all" ? DATA.rooms.length : DATA.rooms.filter(function (r) { return r.tags.indexOf(f[0]) > -1; }).length;
     return '<button class="chip' + (S.fRooms === f[0] ? " on" : "") + '" data-act="fRooms" data-v="' + f[0] + '">' + t(f[1]) + "<i>" + n + "</i></button>";
