@@ -1186,6 +1186,37 @@ body.route-home main{padding-top:0}
 @media(max-width:819px){ main{padding-top:0} body.route-home .hdr{padding-top:6px} }
 .phead{padding-top:22px}
 
+/* mobile drawer: two-level tours + package durations */
+.menu-card{max-height:88vh;display:flex;flex-direction:column}
+.mc-scroll{overflow:auto;padding-bottom:8px}
+.mc-sec{padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.mc-h{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin:8px 0 6px}
+.mc-city{border-radius:10px}
+.mc-city summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px;cursor:pointer;list-style:none}
+.mc-city summary::-webkit-details-marker{display:none}
+.mc-city summary span{font-size:14px;color:var(--ink)}
+.mc-city summary i{font-style:normal;font-size:11px;color:var(--muted2)}
+.mc-city[open] summary{background:var(--paper);border-radius:10px}
+.mc-types{padding:4px 0 8px 14px;display:flex;flex-direction:column;gap:2px}
+.mc-type{display:flex;justify-content:space-between;gap:10px;padding:7px 8px;border-radius:8px;font-size:13px;color:rgba(16,28,25,.8)}
+.mc-type i{font-style:normal;color:var(--muted2);font-size:11px}
+.mc-type.all{color:var(--gold);font-size:12px}
+.mc-days{display:flex;flex-wrap:wrap;gap:6px}
+.mc-day{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;background:#fff;color:var(--ink)}
+
+/* drawer: two-level city list in two columns, clear chevron */
+.mc-cities{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}
+.mc-city summary{gap:6px}
+.mc-city summary::after{content:"\203A";font-size:15px;line-height:1;color:var(--muted2);transform:rotate(90deg);transition:transform .18s}
+.mc-city[open] summary::after{transform:rotate(-90deg)}
+.mc-city summary i{min-width:18px;text-align:right}
+.mc-types{padding:4px 0 6px 8px;display:flex;flex-direction:column;gap:1px}
+.mc-type{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;font-size:13px;color:var(--ink2);text-decoration:none;border-radius:8px}
+.mc-type:hover,.mc-type:focus-visible{background:var(--paper)}
+.mc-type i{font-style:normal;font-size:11px;color:var(--muted2)}
+.mc-type.all{color:var(--gold2);font-weight:600}
+@media (max-width:430px){.mc-cities{grid-template-columns:1fr 1fr;gap:0 6px}.mc-city summary span{font-size:13px}}
+
 </style>
 </head>
 <body>
@@ -2955,15 +2986,53 @@ var ITIN_T = {
 /* packages + tour types (8 languages) */
 (function () {
   var K = {
-  "en": {"days_word":"days","nights_word":"nights","ty_full":"Full-day tours","ty_half":"Half-day tours","ty_night":"Night tours","ty_desert":"Desert & adventure","ty_shopping":"Shopping","ty_food":"Food & restaurants","ty_water":"Sailing & water","ty_unusual":"Unusual","ty_layover":"Layover tours","ty_top10":"Top 10","ty_dinner":"Dinner cruise","ty_group":"Group tours","soon":"Coming soon","pkg_all":"All durations","pkg_program":"Day by day","pkg_hotels":"Where you sleep","pkg_hotels_note":"Giza nights are at Withaq. The Luxor and Aswan nights are in a hand-picked hotel, confirmed with your booking.","pkg_tours":"Tours included","pkg_transfers":"Transfers","pkg_incl":"Included","pkg_excl":"Not included","pkg_day":"Day {n}","pkg_add":"Add package to trip","pkg_nights":"{n} nights","pkg_pp":"per person","tr_airport_pickup":"Airport pickup","tr_airport_drop":"Airport drop-off","tr_private_car":"Private car with driver","tr_flights":"Domestic flights","pkg_lead":"Every package starts and ends at the hotel. Pick a length; the days fill in around the plateau.","tours_lead":"Sixty-three tours, sorted by city and by type. Every one leaves from the lobby.","tours_none":"No tours in this section yet.","view_type":"View type"},
-  "ar": {"days_word":"أيام","nights_word":"ليالي","ty_full":"رحلات يوم كامل","ty_half":"رحلات نصف يوم","ty_night":"رحلات ليلية","ty_desert":"صحرا ومغامرة","ty_shopping":"تسوّق","ty_food":"أكل ومطاعم","ty_water":"نيل وبحر","ty_unusual":"رحلات غريبة","ty_layover":"ترانزيت","ty_top10":"أهم ١٠","ty_dinner":"عشاء على مركب","ty_group":"رحلات جماعية","soon":"قريبًا","pkg_all":"كل المدد","pkg_program":"يوم بيوم","pkg_hotels":"هتنام فين","pkg_hotels_note":"ليالي الجيزة في وثاق. ليالي الأقصر وأسوان في فندق مختار، بيتأكد مع الحجز.","pkg_tours":"الرحلات المشمولة","pkg_transfers":"الانتقالات","pkg_incl":"داخل","pkg_excl":"مش داخل","pkg_day":"اليوم {n}","pkg_add":"أضف الباكدج للرحلة","pkg_nights":"{n} ليالي","pkg_pp":"للفرد","tr_airport_pickup":"استقبال في المطار","tr_airport_drop":"توصيل المطار","tr_private_car":"عربية خاصة بسواق","tr_flights":"طيران داخلي","pkg_lead":"كل باكدج بيبدأ وينتهي عند الفندق. اختار المدة، والأيام بتترتب حوالين الهضبة.","tours_lead":"تلاتة وستين رحلة، مرتبة بالمدينة وبالنوع. كلها بتتحرك من اللوبي.","tours_none":"مفيش رحلات في القسم ده لسه.","view_type":"شوف النوع"},
-  "fr": {"days_word":"jours","nights_word":"nuits","ty_full":"Excursions journée","ty_half":"Excursions demi-journée","ty_night":"Excursions nocturnes","ty_desert":"Désert et aventure","ty_shopping":"Shopping","ty_food":"Cuisine et restaurants","ty_water":"Voile et eau","ty_unusual":"Insolites","ty_layover":"Escales","ty_top10":"Top 10","ty_dinner":"Dîner croisière","ty_group":"Groupes","soon":"Bientôt","pkg_all":"Toutes les durées","pkg_program":"Jour par jour","pkg_hotels":"Où vous dormez","pkg_hotels_note":"Les nuits à Gizeh sont à Withaq. Les nuits à Louxor et Assouan se font dans un hôtel sélectionné, confirmé avec votre réservation.","pkg_tours":"Excursions incluses","pkg_transfers":"Transferts","pkg_incl":"Inclus","pkg_excl":"Non inclus","pkg_day":"Jour {n}","pkg_add":"Ajouter le circuit","pkg_nights":"{n} nuits","pkg_pp":"par personne","tr_airport_pickup":"Accueil à l'aéroport","tr_airport_drop":"Transfert aéroport","tr_private_car":"Voiture privée avec chauffeur","tr_flights":"Vols intérieurs","pkg_lead":"Chaque circuit commence et finit à l'hôtel. Choisissez une durée, les journées s'organisent autour du plateau.","tours_lead":"Soixante-trois excursions, classées par ville et par type. Toutes partent du hall.","tours_none":"Pas encore d'excursion dans cette section.","view_type":"Voir le type"},
-  "de": {"days_word":"Tage","nights_word":"Nächte","ty_full":"Ganztagestouren","ty_half":"Halbtagestouren","ty_night":"Nachttouren","ty_desert":"Wüste & Abenteuer","ty_shopping":"Shopping","ty_food":"Essen & Restaurants","ty_water":"Segeln & Wasser","ty_unusual":"Ungewöhnlich","ty_layover":"Zwischenstopps","ty_top10":"Top 10","ty_dinner":"Dinnerfahrt","ty_group":"Gruppentouren","soon":"Demnächst","pkg_all":"Alle Längen","pkg_program":"Tag für Tag","pkg_hotels":"Wo Sie schlafen","pkg_hotels_note":"Die Nächte in Gizeh sind im Withaq. Die Nächte in Luxor und Assuan in einem ausgewählten Hotel, bestätigt mit Ihrer Buchung.","pkg_tours":"Enthaltene Touren","pkg_transfers":"Transfers","pkg_incl":"Inklusive","pkg_excl":"Nicht inklusive","pkg_day":"Tag {n}","pkg_add":"Paket hinzufügen","pkg_nights":"{n} Nächte","pkg_pp":"pro Person","tr_airport_pickup":"Flughafenabholung","tr_airport_drop":"Flughafentransfer","tr_private_car":"Privatwagen mit Fahrer","tr_flights":"Inlandsflüge","pkg_lead":"Jedes Paket beginnt und endet im Hotel. Länge wählen, die Tage ordnen sich um das Plateau.","tours_lead":"Dreiundsechzig Touren, nach Stadt und Typ sortiert. Alle starten in der Lobby.","tours_none":"Noch keine Tour in diesem Bereich.","view_type":"Typ ansehen"},
-  "es": {"days_word":"días","nights_word":"noches","ty_full":"Tours de día completo","ty_half":"Tours de medio día","ty_night":"Tours nocturnos","ty_desert":"Desierto y aventura","ty_shopping":"Compras","ty_food":"Comida y restaurantes","ty_water":"Vela y agua","ty_unusual":"Insólitos","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Cena en crucero","ty_group":"Grupos","soon":"Próximamente","pkg_all":"Todas las duraciones","pkg_program":"Día a día","pkg_hotels":"Dónde duermes","pkg_hotels_note":"Las noches en Giza son en Withaq. Las de Luxor y Asuán, en un hotel seleccionado, confirmado con tu reserva.","pkg_tours":"Tours incluidos","pkg_transfers":"Traslados","pkg_incl":"Incluido","pkg_excl":"No incluido","pkg_day":"Día {n}","pkg_add":"Añadir el paquete","pkg_nights":"{n} noches","pkg_pp":"por persona","tr_airport_pickup":"Recogida en el aeropuerto","tr_airport_drop":"Traslado al aeropuerto","tr_private_car":"Coche privado con conductor","tr_flights":"Vuelos internos","pkg_lead":"Cada paquete empieza y termina en el hotel. Elige una duración y los días se ordenan alrededor de la meseta.","tours_lead":"Sesenta y tres tours, ordenados por ciudad y por tipo. Todos salen del vestíbulo.","tours_none":"Aún no hay tours en esta sección.","view_type":"Ver tipo"},
-  "it": {"days_word":"giorni","nights_word":"notti","ty_full":"Tour giornata intera","ty_half":"Tour mezza giornata","ty_night":"Tour notturni","ty_desert":"Deserto e avventura","ty_shopping":"Shopping","ty_food":"Cibo e ristoranti","ty_water":"Vela e acqua","ty_unusual":"Insoliti","ty_layover":"Scali","ty_top10":"Top 10","ty_dinner":"Cena in crociera","ty_group":"Gruppi","soon":"In arrivo","pkg_all":"Tutte le durate","pkg_program":"Giorno per giorno","pkg_hotels":"Dove dormi","pkg_hotels_note":"Le notti a Giza sono al Withaq. Le notti a Luxor e Assuan in un hotel selezionato, confermato con la prenotazione.","pkg_tours":"Tour inclusi","pkg_transfers":"Transfer","pkg_incl":"Incluso","pkg_excl":"Non incluso","pkg_day":"Giorno {n}","pkg_add":"Aggiungi il pacchetto","pkg_nights":"{n} notti","pkg_pp":"a persona","tr_airport_pickup":"Presa in carico in aeroporto","tr_airport_drop":"Transfer aeroporto","tr_private_car":"Auto privata con autista","tr_flights":"Voli interni","pkg_lead":"Ogni pacchetto inizia e finisce in hotel. Scegli la durata, i giorni si ordinano intorno all'altopiano.","tours_lead":"Sessantatré tour, ordinati per città e per tipo. Partono tutti dalla lobby.","tours_none":"Ancora nessun tour in questa sezione.","view_type":"Vedi il tipo"},
-  "ru": {"days_word":"дней","nights_word":"ночей","ty_full":"Туры на целый день","ty_half":"Туры на полдня","ty_night":"Ночные туры","ty_desert":"Пустыня и приключения","ty_shopping":"Шопинг","ty_food":"Еда и рестораны","ty_water":"Парус и вода","ty_unusual":"Необычные","ty_layover":"Транзитные","ty_top10":"Топ-10","ty_dinner":"Ужин на теплоходе","ty_group":"Групповые","soon":"Скоро","pkg_all":"Все длительности","pkg_program":"День за днём","pkg_hotels":"Где вы спите","pkg_hotels_note":"Ночи в Гизе — в Withaq. Ночи в Луксоре и Асуане — в отобранном отеле, подтверждается с бронью.","pkg_tours":"Включённые туры","pkg_transfers":"Трансферы","pkg_incl":"Включено","pkg_excl":"Не включено","pkg_day":"День {n}","pkg_add":"Добавить пакет","pkg_nights":"{n} ночей","pkg_pp":"с человека","tr_airport_pickup":"Встреча в аэропорту","tr_airport_drop":"Трансфер в аэропорт","tr_private_car":"Автомобиль с водителем","tr_flights":"Внутренние перелёты","pkg_lead":"Каждый пакет начинается и заканчивается в отеле. Выберите длительность — дни выстроятся вокруг плато.","tours_lead":"Шестьдесят три тура, по городам и типам. Все выезжают из лобби.","tours_none":"В этом разделе пока нет туров.","view_type":"Смотреть тип"},
-  "pt": {"days_word":"dias","nights_word":"noites","ty_full":"Passeios de dia inteiro","ty_half":"Passeios de meio dia","ty_night":"Passeios noturnos","ty_desert":"Deserto e aventura","ty_shopping":"Compras","ty_food":"Comida e restaurantes","ty_water":"Vela e água","ty_unusual":"Incomuns","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Jantar em cruzeiro","ty_group":"Grupos","soon":"Em breve","pkg_all":"Todas as durações","pkg_program":"Dia a dia","pkg_hotels":"Onde dorme","pkg_hotels_note":"As noites no Gizé são no Withaq. As noites em Luxor e Assuão num hotel selecionado, confirmado com a reserva.","pkg_tours":"Passeios incluídos","pkg_transfers":"Transfers","pkg_incl":"Incluído","pkg_excl":"Não incluído","pkg_day":"Dia {n}","pkg_add":"Adicionar o pacote","pkg_nights":"{n} noites","pkg_pp":"por pessoa","tr_airport_pickup":"Receção no aeroporto","tr_airport_drop":"Transfer para o aeroporto","tr_private_car":"Carro privado com motorista","tr_flights":"Voos internos","pkg_lead":"Cada pacote começa e termina no hotel. Escolha a duração e os dias organizam-se à volta do planalto.","tours_lead":"Sessenta e três passeios, por cidade e por tipo. Todos saem do lobby.","tours_none":"Ainda não há passeios nesta secção.","view_type":"Ver o tipo"}
+  "en": {"tr_routes":"Private car, city to city","tr_routes_sub":"Fixed price per car, driver waiting, stops on the way if you want them.","tr_hours":"About {d}","days_word":"days","nights_word":"nights","ty_full":"Full-day tours","ty_half":"Half-day tours","ty_night":"Night tours","ty_desert":"Desert & adventure","ty_shopping":"Shopping","ty_food":"Food & restaurants","ty_water":"Sailing & water","ty_unusual":"Unusual","ty_layover":"Layover tours","ty_top10":"Top 10","ty_dinner":"Dinner cruise","ty_group":"Group tours","soon":"Coming soon","pkg_all":"All durations","pkg_program":"Day by day","pkg_hotels":"Where you sleep","pkg_hotels_note":"Giza nights are at Withaq. The Luxor and Aswan nights are in a hand-picked hotel, confirmed with your booking.","pkg_tours":"Tours included","pkg_transfers":"Transfers","pkg_incl":"Included","pkg_excl":"Not included","pkg_day":"Day {n}","pkg_add":"Add package to trip","pkg_nights":"{n} nights","pkg_pp":"per person","tr_airport_pickup":"Airport pickup","tr_airport_drop":"Airport drop-off","tr_private_car":"Private car with driver","tr_flights":"Domestic flights","pkg_lead":"Every package starts and ends at the hotel. Pick a length; the days fill in around the plateau.","tours_lead":"Sixty-three tours, sorted by city and by type. Every one leaves from the lobby.","tours_none":"No tours in this section yet.","view_type":"View type"},
+  "ar": {"tr_routes":"عربية خاصة بين المدن","tr_routes_sub":"سعر ثابت للعربية، والسواق مستنيك، ووقفات في السكة لو عايز.","tr_hours":"حوالي {d}","days_word":"أيام","nights_word":"ليالي","ty_full":"رحلات يوم كامل","ty_half":"رحلات نصف يوم","ty_night":"رحلات ليلية","ty_desert":"صحرا ومغامرة","ty_shopping":"تسوّق","ty_food":"أكل ومطاعم","ty_water":"نيل وبحر","ty_unusual":"رحلات غريبة","ty_layover":"ترانزيت","ty_top10":"أهم ١٠","ty_dinner":"عشاء على مركب","ty_group":"رحلات جماعية","soon":"قريبًا","pkg_all":"كل المدد","pkg_program":"يوم بيوم","pkg_hotels":"هتنام فين","pkg_hotels_note":"ليالي الجيزة في وثاق. ليالي الأقصر وأسوان في فندق مختار، بيتأكد مع الحجز.","pkg_tours":"الرحلات المشمولة","pkg_transfers":"الانتقالات","pkg_incl":"داخل","pkg_excl":"مش داخل","pkg_day":"اليوم {n}","pkg_add":"أضف الباكدج للرحلة","pkg_nights":"{n} ليالي","pkg_pp":"للفرد","tr_airport_pickup":"استقبال في المطار","tr_airport_drop":"توصيل المطار","tr_private_car":"عربية خاصة بسواق","tr_flights":"طيران داخلي","pkg_lead":"كل باكدج بيبدأ وينتهي عند الفندق. اختار المدة، والأيام بتترتب حوالين الهضبة.","tours_lead":"تلاتة وستين رحلة، مرتبة بالمدينة وبالنوع. كلها بتتحرك من اللوبي.","tours_none":"مفيش رحلات في القسم ده لسه.","view_type":"شوف النوع"},
+  "fr": {"tr_routes":"Voiture privée entre villes","tr_routes_sub":"Prix fixe par voiture, chauffeur qui attend, arrêts en route si vous voulez.","tr_hours":"Environ {d}","days_word":"jours","nights_word":"nuits","ty_full":"Excursions journée","ty_half":"Excursions demi-journée","ty_night":"Excursions nocturnes","ty_desert":"Désert et aventure","ty_shopping":"Shopping","ty_food":"Cuisine et restaurants","ty_water":"Voile et eau","ty_unusual":"Insolites","ty_layover":"Escales","ty_top10":"Top 10","ty_dinner":"Dîner croisière","ty_group":"Groupes","soon":"Bientôt","pkg_all":"Toutes les durées","pkg_program":"Jour par jour","pkg_hotels":"Où vous dormez","pkg_hotels_note":"Les nuits à Gizeh sont à Withaq. Les nuits à Louxor et Assouan se font dans un hôtel sélectionné, confirmé avec votre réservation.","pkg_tours":"Excursions incluses","pkg_transfers":"Transferts","pkg_incl":"Inclus","pkg_excl":"Non inclus","pkg_day":"Jour {n}","pkg_add":"Ajouter le circuit","pkg_nights":"{n} nuits","pkg_pp":"par personne","tr_airport_pickup":"Accueil à l'aéroport","tr_airport_drop":"Transfert aéroport","tr_private_car":"Voiture privée avec chauffeur","tr_flights":"Vols intérieurs","pkg_lead":"Chaque circuit commence et finit à l'hôtel. Choisissez une durée, les journées s'organisent autour du plateau.","tours_lead":"Soixante-trois excursions, classées par ville et par type. Toutes partent du hall.","tours_none":"Pas encore d'excursion dans cette section.","view_type":"Voir le type"},
+  "de": {"tr_routes":"Privatwagen von Stadt zu Stadt","tr_routes_sub":"Festpreis pro Wagen, Fahrer wartet, Zwischenstopps wenn Sie möchten.","tr_hours":"Etwa {d}","days_word":"Tage","nights_word":"Nächte","ty_full":"Ganztagestouren","ty_half":"Halbtagestouren","ty_night":"Nachttouren","ty_desert":"Wüste & Abenteuer","ty_shopping":"Shopping","ty_food":"Essen & Restaurants","ty_water":"Segeln & Wasser","ty_unusual":"Ungewöhnlich","ty_layover":"Zwischenstopps","ty_top10":"Top 10","ty_dinner":"Dinnerfahrt","ty_group":"Gruppentouren","soon":"Demnächst","pkg_all":"Alle Längen","pkg_program":"Tag für Tag","pkg_hotels":"Wo Sie schlafen","pkg_hotels_note":"Die Nächte in Gizeh sind im Withaq. Die Nächte in Luxor und Assuan in einem ausgewählten Hotel, bestätigt mit Ihrer Buchung.","pkg_tours":"Enthaltene Touren","pkg_transfers":"Transfers","pkg_incl":"Inklusive","pkg_excl":"Nicht inklusive","pkg_day":"Tag {n}","pkg_add":"Paket hinzufügen","pkg_nights":"{n} Nächte","pkg_pp":"pro Person","tr_airport_pickup":"Flughafenabholung","tr_airport_drop":"Flughafentransfer","tr_private_car":"Privatwagen mit Fahrer","tr_flights":"Inlandsflüge","pkg_lead":"Jedes Paket beginnt und endet im Hotel. Länge wählen, die Tage ordnen sich um das Plateau.","tours_lead":"Dreiundsechzig Touren, nach Stadt und Typ sortiert. Alle starten in der Lobby.","tours_none":"Noch keine Tour in diesem Bereich.","view_type":"Typ ansehen"},
+  "es": {"tr_routes":"Coche privado entre ciudades","tr_routes_sub":"Precio fijo por coche, conductor esperando, paradas por el camino si quieres.","tr_hours":"Unas {d}","days_word":"días","nights_word":"noches","ty_full":"Tours de día completo","ty_half":"Tours de medio día","ty_night":"Tours nocturnos","ty_desert":"Desierto y aventura","ty_shopping":"Compras","ty_food":"Comida y restaurantes","ty_water":"Vela y agua","ty_unusual":"Insólitos","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Cena en crucero","ty_group":"Grupos","soon":"Próximamente","pkg_all":"Todas las duraciones","pkg_program":"Día a día","pkg_hotels":"Dónde duermes","pkg_hotels_note":"Las noches en Giza son en Withaq. Las de Luxor y Asuán, en un hotel seleccionado, confirmado con tu reserva.","pkg_tours":"Tours incluidos","pkg_transfers":"Traslados","pkg_incl":"Incluido","pkg_excl":"No incluido","pkg_day":"Día {n}","pkg_add":"Añadir el paquete","pkg_nights":"{n} noches","pkg_pp":"por persona","tr_airport_pickup":"Recogida en el aeropuerto","tr_airport_drop":"Traslado al aeropuerto","tr_private_car":"Coche privado con conductor","tr_flights":"Vuelos internos","pkg_lead":"Cada paquete empieza y termina en el hotel. Elige una duración y los días se ordenan alrededor de la meseta.","tours_lead":"Sesenta y tres tours, ordenados por ciudad y por tipo. Todos salen del vestíbulo.","tours_none":"Aún no hay tours en esta sección.","view_type":"Ver tipo"},
+  "it": {"tr_routes":"Auto privata tra città","tr_routes_sub":"Prezzo fisso per auto, autista che attende, soste lungo la strada se vuoi.","tr_hours":"Circa {d}","days_word":"giorni","nights_word":"notti","ty_full":"Tour giornata intera","ty_half":"Tour mezza giornata","ty_night":"Tour notturni","ty_desert":"Deserto e avventura","ty_shopping":"Shopping","ty_food":"Cibo e ristoranti","ty_water":"Vela e acqua","ty_unusual":"Insoliti","ty_layover":"Scali","ty_top10":"Top 10","ty_dinner":"Cena in crociera","ty_group":"Gruppi","soon":"In arrivo","pkg_all":"Tutte le durate","pkg_program":"Giorno per giorno","pkg_hotels":"Dove dormi","pkg_hotels_note":"Le notti a Giza sono al Withaq. Le notti a Luxor e Assuan in un hotel selezionato, confermato con la prenotazione.","pkg_tours":"Tour inclusi","pkg_transfers":"Transfer","pkg_incl":"Incluso","pkg_excl":"Non incluso","pkg_day":"Giorno {n}","pkg_add":"Aggiungi il pacchetto","pkg_nights":"{n} notti","pkg_pp":"a persona","tr_airport_pickup":"Presa in carico in aeroporto","tr_airport_drop":"Transfer aeroporto","tr_private_car":"Auto privata con autista","tr_flights":"Voli interni","pkg_lead":"Ogni pacchetto inizia e finisce in hotel. Scegli la durata, i giorni si ordinano intorno all'altopiano.","tours_lead":"Sessantatré tour, ordinati per città e per tipo. Partono tutti dalla lobby.","tours_none":"Ancora nessun tour in questa sezione.","view_type":"Vedi il tipo"},
+  "ru": {"tr_routes":"Автомобиль между городами","tr_routes_sub":"Фиксированная цена за машину, водитель ждёт, остановки по пути по желанию.","tr_hours":"Около {d}","days_word":"дней","nights_word":"ночей","ty_full":"Туры на целый день","ty_half":"Туры на полдня","ty_night":"Ночные туры","ty_desert":"Пустыня и приключения","ty_shopping":"Шопинг","ty_food":"Еда и рестораны","ty_water":"Парус и вода","ty_unusual":"Необычные","ty_layover":"Транзитные","ty_top10":"Топ-10","ty_dinner":"Ужин на теплоходе","ty_group":"Групповые","soon":"Скоро","pkg_all":"Все длительности","pkg_program":"День за днём","pkg_hotels":"Где вы спите","pkg_hotels_note":"Ночи в Гизе — в Withaq. Ночи в Луксоре и Асуане — в отобранном отеле, подтверждается с бронью.","pkg_tours":"Включённые туры","pkg_transfers":"Трансферы","pkg_incl":"Включено","pkg_excl":"Не включено","pkg_day":"День {n}","pkg_add":"Добавить пакет","pkg_nights":"{n} ночей","pkg_pp":"с человека","tr_airport_pickup":"Встреча в аэропорту","tr_airport_drop":"Трансфер в аэропорт","tr_private_car":"Автомобиль с водителем","tr_flights":"Внутренние перелёты","pkg_lead":"Каждый пакет начинается и заканчивается в отеле. Выберите длительность — дни выстроятся вокруг плато.","tours_lead":"Шестьдесят три тура, по городам и типам. Все выезжают из лобби.","tours_none":"В этом разделе пока нет туров.","view_type":"Смотреть тип"},
+  "pt": {"tr_routes":"Carro privado entre cidades","tr_routes_sub":"Preço fixo por carro, motorista à espera, paragens pelo caminho se quiser.","tr_hours":"Cerca de {d}","days_word":"dias","nights_word":"noites","ty_full":"Passeios de dia inteiro","ty_half":"Passeios de meio dia","ty_night":"Passeios noturnos","ty_desert":"Deserto e aventura","ty_shopping":"Compras","ty_food":"Comida e restaurantes","ty_water":"Vela e água","ty_unusual":"Incomuns","ty_layover":"Escalas","ty_top10":"Top 10","ty_dinner":"Jantar em cruzeiro","ty_group":"Grupos","soon":"Em breve","pkg_all":"Todas as durações","pkg_program":"Dia a dia","pkg_hotels":"Onde dorme","pkg_hotels_note":"As noites no Gizé são no Withaq. As noites em Luxor e Assuão num hotel selecionado, confirmado com a reserva.","pkg_tours":"Passeios incluídos","pkg_transfers":"Transfers","pkg_incl":"Incluído","pkg_excl":"Não incluído","pkg_day":"Dia {n}","pkg_add":"Adicionar o pacote","pkg_nights":"{n} noites","pkg_pp":"por pessoa","tr_airport_pickup":"Receção no aeroporto","tr_airport_drop":"Transfer para o aeroporto","tr_private_car":"Carro privado com motorista","tr_flights":"Voos internos","pkg_lead":"Cada pacote começa e termina no hotel. Escolha a duração e os dias organizam-se à volta do planalto.","tours_lead":"Sessenta e três passeios, por cidade e por tipo. Todos saem do lobby.","tours_none":"Ainda não há passeios nesta secção.","view_type":"Ver o tipo"}
   };
+
+/* ---------- plurals for counts (8 languages) ---------- */
+window.PL = {
+  en: { day: ["day","days"], night: ["night","nights"], guest: ["guest","guests"], tour: ["tour","tours"], room: ["room","rooms"] },
+  ar: { day: ["يوم","يومين","أيام"], night: ["ليلة","ليلتين","ليالي"], guest: ["ضيف","ضيفين","ضيوف"], tour: ["رحلة","رحلتين","رحلات"], room: ["غرفة","غرفتين","غرف"] },
+  fr: { day: ["jour","jours"], night: ["nuit","nuits"], guest: ["voyageur","voyageurs"], tour: ["excursion","excursions"], room: ["chambre","chambres"] },
+  de: { day: ["Tag","Tage"], night: ["Nacht","Nächte"], guest: ["Gast","Gäste"], tour: ["Tour","Touren"], room: ["Zimmer","Zimmer"] },
+  es: { day: ["día","días"], night: ["noche","noches"], guest: ["huésped","huéspedes"], tour: ["tour","tours"], room: ["habitación","habitaciones"] },
+  it: { day: ["giorno","giorni"], night: ["notte","notti"], guest: ["ospite","ospiti"], tour: ["tour","tour"], room: ["camera","camere"] },
+  ru: { day: ["день","дня","дней"], night: ["ночь","ночи","ночей"], guest: ["гость","гостя","гостей"], tour: ["тур","тура","туров"], room: ["номер","номера","номеров"] },
+  pt: { day: ["dia","dias"], night: ["noite","noites"], guest: ["hóspede","hóspedes"], tour: ["passeio","passeios"], room: ["quarto","quartos"] }
+};
+window.pl = function (n, unit) {
+  var lang = (window.S && S.lang) || "en";
+  var row = (PL[lang] || PL.en)[unit] || PL.en[unit];
+  n = Math.abs(Number(n) || 0);
+  if (lang === "ar") return n === 1 ? row[0] : (n === 2 ? row[1] : row[2]);
+  if (lang === "ru") {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return row[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return row[1];
+    return row[2];
+  }
+  if (lang === "fr") return n <= 1 ? row[0] : row[1];
+  return n === 1 ? row[0] : row[1];
+};
+window.arNum = function (n) { return String(n).replace(/[0-9]/g, function (d) { return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[+d]; }); };
+window.count2 = function (n, unit) {
+  var lang = (window.S && S.lang) || "en";
+  var word = pl(n, unit);
+  if (lang === "ar") {
+    var k = Math.abs(Number(n) || 0);
+    if (k === 2) return word;              /* dual already carries the number: يومين / ليلتين */
+    return window.arNum(n) + " " + word;
+  }
+  return n + " " + word;
+};
+
   Object.keys(K).forEach(function (lg) {
     if (!I18N[lg]) return;
     Object.keys(K[lg]).forEach(function (k) { I18N[lg][k] = K[lg][k]; });
@@ -4873,7 +4942,9 @@ function syncScrollLock() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-  function start() { parseHash(); render(); }
+  function start() { parseHash(); if (/[?&]drawer=1/.test(location.search)) S.menuOpen = true; render();
+    var mc = (location.search.match(/[?&]city=([a-z0-9-]+)/) || [])[1];
+    if (mc) { var el = document.querySelector('.mc-city[data-c="' + mc + '"]'); if (el) el.open = true; } }
   if (window.geoReady && window.geoReady.then) window.geoReady.then(start); else start();
   window.addEventListener("scroll", function () {
     var h = document.querySelector(".hdr"); if (!h) return;
@@ -5619,7 +5690,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<a class="destcard" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' +
       '<div class="ph"><img src="img/' + c.img + '.webp" alt=""></div>' +
       '<div class="b"><h3>' + esc(L(c.name)) + "</h3><p>" + esc(L(c.tag)) + "</p>" +
-      "<span>" + n + " " + t("tours_word") + " · " + t("city_cars") + "</span></div></a>";
+      "<span>" + count2(n, "tour") + " · " + t("city_cars") + "</span></div></a>";
   }
   VIEWS.dest = function (id) {
     var c = id ? DATA.cities.filter(function (x) { return x.id === id; })[0] : null;
@@ -5630,7 +5701,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<section class="tphero"><img src="img/' + c.img + '.webp" alt="' + esc(L(c.name)) + '"><div class="tphero-in"><div class="wrap">' +
         '<div class="crumb"><a href="#/dest" data-go="dest">' + t("nav_dest") + "</a> / <b>" + esc(L(c.name)) + "</b></div>" +
         "<h1>" + esc(L(c.name)) + "</h1>" +
-        '<div class="tpmeta"><span class="badge">' + list.length + " " + t("tours_word") + '</span><span class="badge">' + t("city_cars") + "</span></div>" +
+        '<div class="tpmeta"><span class="badge">' + count2(list.length, "tour") + '</span><span class="badge">' + t("city_cars") + "</span></div>" +
         "</div></div></section>" +
         '<div class="wrap mt24"><p class="body" style="max-width:60ch">' + esc(L(c.tag)) + "</p></div>" +
         '<section class="sec"><div class="wrap"><div class="sec-head stack">' +
@@ -6819,15 +6890,30 @@ tourCard = function (x) {
   function menuHTML() {
     var alias = { room: "rooms", tour: "tours", package: "packages", post: "blog", dest: "tours", cars: "transfers" };
     var cur = alias[S.route] || S.route;
-    var links = [["rooms", "nav_rooms"], ["tours", "nav_tours"], ["packages", "nav_packages"], ["cruise", "nav_cruise"],
-                 ["transfers", "nav_transfers"], ["offers", "nav_offers"], ["gallery", "nav_gallery"],
-                 ["bookings", "nav_bookings"], ["faq", "nav_faq"], ["contact", "nav_contact"]].map(function (l) {
+    var simple = [["rooms", "nav_rooms"], ["packages", "nav_packages"], ["cruise", "nav_cruise"],
+                  ["transfers", "nav_transfers"], ["offers", "nav_offers"], ["gallery", "nav_gallery"],
+                  ["bookings", "nav_bookings"], ["faq", "nav_faq"], ["contact", "nav_contact"]].map(function (l) {
       return '<a href="#/' + l[0] + '" data-go="' + l[0] + '"' + (cur === l[0] ? ' class="on" aria-current="page"' : "") + ">" + t(l[1]) + "</a>";
     }).join("");
+    var cities = DATA.cities.map(function (c) {
+      var types = (window.TOUR_TYPES || []).map(function (k) {
+        var n = DATA.tours.filter(function (x) { return x.city === c.id && window.tourType(x) === k; }).length;
+        if (!n) return "";
+        return '<a class="mc-type" href="#/tours/' + k + '" data-go="tours/' + k + '">' + t("ty_" + k) + "<i>" + n + "</i></a>";
+      }).join("");
+      if (!types) return "";
+      return '<details class="mc-city" data-c="' + c.id + '"><summary><span>' + esc(L(c.name)) + "</span><i>" + DATA.tours.filter(function (x) { return x.city === c.id; }).length + "</i></summary>" +
+        '<div class="mc-types">' + types + '<a class="mc-type all" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' + t("see_all") + " →</a></div></details>";
+    }).join("");
+    var days = "";
+    for (var d = 2; d <= 13; d++) days += '<a class="mc-day" href="#/packages/' + d + '" data-go="packages/' + d + '">' + count2(d, "day") + "</a>";
     return '<div class="menu-sheet" data-act="menuClose"><div class="menu-card" data-act="noop">' +
       '<div class="mc-top"><b>' + t("menu") + '</b><button class="hp-ic" data-act="menuClose" aria-label="' + t("close") + '">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-      '<nav class="mc-links">' + links + "</nav>" +
+      '<div class="mc-scroll">' +
+      '<div class="mc-sec"><div class="mc-h">' + t("nav_tours") + '</div><div class="mc-cities">' + cities + "</div></div>" +
+      '<div class="mc-sec"><div class="mc-h">' + t("nav_packages") + '</div><div class="mc-days">' + days + "</div></div>" +
+      '<nav class="mc-links">' + simple + "</nav></div>" +
       '<div class="mc-foot"><button class="picker" data-act="openPicker">' + S.lang.toUpperCase() + " · " + countryOf(S.country).cur + "</button>" +
       '<a class="btn gold sm" href="#/cart" data-go="cart">' + t("cart") + " (" + count() + ")</a></div></div></div>";
   }
@@ -7200,7 +7286,7 @@ tourCard = function (x) {
       var ts = list.filter(function (x) { return x.city === c.id; });
       if (!ts.length) return "";
       return '<section class="sec tight"><div class="wrap"><div class="sechead"><h2>' + esc(L(c.name)) +
-        '</h2><a class="link" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' + ts.length + " " + t("tours_word") + " →</a></div>" +
+        '</h2><a class="link" href="#/dest/' + c.id + '" data-go="dest/' + c.id + '">' + count2(ts.length, "tour") + " →</a></div>" +
         '<div class="grid g3 mt12">' + ts.map(tourCard).join("") + "</div></div></section>";
     }).join("");
     return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_tours") + "</b></div>" +
@@ -7211,14 +7297,14 @@ tourCard = function (x) {
 
   /* ---------------- packages ---------------- */
   function pkgName(p) {
-    return t("pkg_days", { n: p.days, m: p.nights }) + " · " + esc(L(DATA.pkgVariants[p.variant].name));
+    return count2(p.days, "day") + " · " + count2(p.nights, "night") + " · " + esc(L(DATA.pkgVariants[p.variant].name));
   }
   function pkgCard(p) {
     return '<a class="tcard" href="#/package/' + p.id + '" data-go="package/' + p.id + '">' +
       '<div class="ph"><img src="img/' + p.img + '.webp" alt="' + esc(L(DATA.pkgVariants[p.variant].name)) + '">' +
-      '<div class="tag">' + p.days + " " + t("days_word") + "</div></div>" +
+      '<div class="tag">' + count2(p.days, "day") + "</div></div>" +
       '<div class="b"><h3>' + esc(L(DATA.pkgVariants[p.variant].name)) + "</h3>" +
-      '<div class="meta">' + t("pkg_days", { n: p.days, m: p.nights }) + " · " + p.tours.length + " " + t("tours_word") + "</div>" +
+      '<div class="meta">' + count2(p.days, "day") + " · " + count2(p.nights, "night") + " · " + count2(p.tours.length, "tour") + "</div>" +
       '<div class="foot"><div class="p"><b>' + t("from") + " " + money(p.price) + "</b><small>" + t("pkg_pp") + " · " + t("illustrative") + "</small></div>" +
       '<span class="go">→</span></div></div></a>';
   }
@@ -7228,11 +7314,11 @@ tourCard = function (x) {
     var chips = [["", "pkg_all"]].concat(DATA.packages.map(function (p) { return [String(p.days), ""]; })
       .filter(function (v, i, a) { return a.findIndex(function (x) { return x[0] === v[0]; }) === i; }))
       .map(function (f) {
-        var label = f[1] ? t(f[1]) : f[0] + " " + t("days_word");
+        var label = f[1] ? t(f[1]) : count2(f[0], "day");
         return '<button class="chip' + (String(d) === f[0] ? " on" : "") + '" data-act="fDays" data-v="' + f[0] + '">' + label + "</button>";
       }).join("");
     return demoBanner() + '<div class="wrap phead"><div class="crumb">' + t("nav_home") + " / <b>" + t("nav_packages") + "</b></div>" +
-      "<h1>" + (d ? d + " " + t("days_word") + " · " + (d - 1) + " " + t("nights_word") : t("nav_packages")) + "</h1>" +
+      "<h1>" + (d ? count2(d, "day") + " · " + count2(d - 1, "night") : t("nav_packages")) + "</h1>" +
       '<p class="body">' + t("pkg_lead") + "</p></div>" +
       '<div class="wrap mt24"><div class="chips">' + chips + "</div>" +
       '<div class="grid g3" style="margin-top:16px">' + list.map(pkgCard).join("") + "</div>" +
@@ -7257,7 +7343,7 @@ tourCard = function (x) {
       '<section class="tphero"><img src="img/' + p.img + '.webp" alt=""><div class="tphero-in"><div class="wrap">' +
       '<div class="crumb"><a href="#/packages" data-go="packages">' + t("nav_packages") + "</a> / <b>" + esc(L(V.name)) + "</b></div>" +
       "<h1>" + esc(L(V.name)) + "</h1>" +
-      '<div class="tpmeta"><span class="badge">' + t("pkg_days", { n: p.days, m: p.nights }) + '</span><span class="badge">' + t("from") + " " + money(p.price) + "</span></div>" +
+      '<div class="tpmeta"><span class="badge">' + count2(p.days, "day") + " · " + count2(p.nights, "night") + '</span><span class="badge">' + t("from") + " " + money(p.price) + "</span></div>" +
       "</div></div></section>" +
       '<div class="wrap mt24"><div class="split"><div>' +
       '<p class="body">' + esc(L(V.desc)) + "</p>" +
@@ -7295,7 +7381,7 @@ tourCard = function (x) {
   };
   window.navPkgDrop = function () {
     var out = "";
-    for (var d = 2; d <= 13; d++) out += '<a href="#/packages/' + d + '" data-go="packages/' + d + '">' + d + " " + t("days_word") + " · " + (d - 1) + " " + t("nights_word") + "</a>";
+    for (var d = 2; d <= 13; d++) out += '<a href="#/packages/' + d + '" data-go="packages/' + d + '">' + count2(d, "day") + " · " + count2(d - 1, "night") + "</a>";
     return '<div class="navdrop navdrop-pkg">' + out + "</div>";
   };
 })();
@@ -7322,12 +7408,31 @@ document.addEventListener("click", function (e) {
     var p = DATA.packages.filter(function (x) { return x.id === el.getAttribute("data-id"); })[0];
     if (!p) return;
     var n = (S.adults || 2) + (S.children || 0);
-    S.basket.push({ title: t("pkg_days", { n: p.days, m: p.nights }) + " · " + L(DATA.pkgVariants[p.variant].name),
-                    sub: t("pkg_pp") + " · " + n + " " + t("guests"), amount: p.price * n });
+    S.basket.push({ title: count2(p.days, "day") + " · " + count2(p.nights, "night") + " · " + L(DATA.pkgVariants[p.variant].name),
+                    sub: t("pkg_pp") + " · " + count2(n, "guest"), amount: p.price * n });
     go("checkout");
     return;
   }
 }, true);
+
+/* ---------- transfers: private car between cities, on top of the airport rows ---------- */
+(function () {
+  var base = VIEWS.transfers;
+  VIEWS.transfers = function () {
+    var html = base.apply(null, arguments);
+    var cars = DATA.routes.filter(function (r) { return r.mode === "car"; });
+    if (!cars.length) return html;
+    var rows = cars.map(function (r, i) {
+      return '<div class="transferrow"><div class="tl"><b>' + esc(cityName(r.from)) + " → " + esc(cityName(r.to)) + "</b>" +
+        "<span>" + t("tr_hours", { d: r.dur }) + "</span></div>" +
+        '<div class="tp"><div><b>' + money(r.price) + "</b><span>" + t("per_car") + "</span></div></div>" +
+        '<button class="btn sm" data-act="addRoute" data-i="' + DATA.routes.indexOf(r) + '">' + t("tr_add") + "</button></div>";
+    }).join("");
+    var block = '<div class="wrap mt32"><h2 style="font-size:24px">' + t("tr_routes") + "</h2>" +
+      '<p class="body mt8">' + t("tr_routes_sub") + '</p><div class="transfers mt16">' + rows + "</div></div>";
+    return html.replace('<div class="note">', block + '<div class="note">');
+  };
+})();
 
 </script>
 </body>
