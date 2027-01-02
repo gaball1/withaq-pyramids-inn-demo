@@ -1172,6 +1172,20 @@ body.route-home main{padding-top:78px}
 }
 @media(max-width:380px){.hp-brand b{display:none}}
 
+/* breadcrumb: single, in flow, never floating */
+.phead-crumb{padding:18px 0 0}
+.phead .crumb a,.crumb a{color:var(--muted2)}
+.crumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.crumb b{color:var(--ink);font-weight:600}
+.backhome{display:none}
+
+/* no dead band under the sticky header */
+main{padding-top:0}
+body.route-home main{padding-top:0}
+@media(min-width:820px){ main{padding-top:0} body.route-home .hdr{padding-top:10px} }
+@media(max-width:819px){ main{padding-top:0} body.route-home .hdr{padding-top:6px} }
+.phead{padding-top:22px}
+
 </style>
 </head>
 <body>
@@ -4351,6 +4365,197 @@ DATA.tours = DATA.tours.concat([
   Object.keys(I).forEach(function (k) { DATA.itin[k] = I[k]; });
 })();
 
+/* WITHAQ demo — multi-day packages, 2 to 13 days, all starting and ending at the hotel.
+   Prices are illustrative placeholders, like the rest of DATA. */
+
+DATA.pkgDays = {
+  arrival: {
+    title: { en: "Arrival and check-in", ar: "الوصول وتسجيل الدخول", fr: "Arrivée et installation", de: "Ankunft und Check-in", es: "Llegada y registro", it: "Arrivo e check-in", ru: "Приезд и заселение", pt: "Chegada e check-in" },
+    desc: { en: "Met at the airport with a sign, private car to Giza, check-in, and the Pyramids from the rooftop before dinner.",
+            ar: "استقبال في المطار بلوحة، وعربية خاصة للجيزة، وتسجيل دخول، والهرم من السطح قبل العشا.",
+            fr: "Accueil à l'aéroport avec une pancarte, voiture privée jusqu'à Gizeh, installation, et les Pyramides depuis la terrasse avant le dîner.",
+            de: "Empfang am Flughafen mit Schild, Privatwagen nach Gizeh, Check-in und die Pyramiden von der Dachterrasse vor dem Abendessen.",
+            es: "Recogida en el aeropuerto con cartel, coche privado a Giza, registro y las pirámides desde la azotea antes de cenar.",
+            it: "Accoglienza in aeroporto con cartello, auto privata per Giza, check-in e le piramidi dalla terrazza prima di cena.",
+            ru: "Встреча в аэропорту с табличкой, приватный автомобиль до Гизы, заселение и пирамиды с террасы до ужина.",
+            pt: "Receção no aeroporto com placa, carro privado até Gizé, check-in e as pirâmides do terraço antes do jantar." } },
+  giza: {
+    title: { en: "Giza Plateau and the Sphinx", ar: "هضبة الجيزة وأبو الهول", fr: "Plateau de Gizeh et le Sphinx", de: "Plateau von Gizeh und die Sphinx", es: "Meseta de Giza y la Esfinge", it: "Altopiano di Giza e la Sfinge", ru: "Плато Гиза и Сфинкс", pt: "Planalto de Gizé e a Esfinge" },
+    desc: { en: "Khufu, Khafre and Menkaure, the panorama point and the Sphinx, with a guide and a private car from the door.",
+            ar: "خوفو وخفرع ومنقرع، ونقطة البانوراما، وأبو الهول، مع مرشد وعربية خاصة من باب الفندق.",
+            fr: "Khéops, Khéphren et Mykérinos, le point panorama et le Sphinx, avec un guide et une voiture privée depuis l'hôtel.",
+            de: "Cheops, Chephren und Mykerinos, der Panoramapunkt und die Sphinx, mit Guide und Privatwagen ab Hotel.",
+            es: "Keops, Kefrén y Micerinos, el punto panorámico y la Esfinge, con guía y coche privado desde el hotel.",
+            it: "Cheope, Chefren e Micerino, il punto panoramico e la Sfinge, con guida e auto privata dall'hotel.",
+            ru: "Хуфу, Хафра и Менкаура, панорамная точка и Сфинкс, с гидом и автомобилем от отеля.",
+            pt: "Quéops, Quéfren e Miquerinos, o miradouro e a Esfinge, com guia e carro privado desde o hotel." } },
+  gem: {
+    title: { en: "Grand Egyptian Museum", ar: "المتحف المصري الكبير", fr: "Grand Musée égyptien", de: "Großes Ägyptisches Museum", es: "Gran Museo Egipcio", it: "Grande Museo Egizio", ru: "Большой Египетский музей", pt: "Grande Museu Egípcio" },
+    desc: { en: "The grand staircase, the Khufu boats and the Tutankhamun galleries, a ten-minute drive from the hotel.",
+            ar: "السلّم الكبير، ومراكب خوفو، وقاعات توت عنخ آمون، على عشر دقايق بالعربية من الفندق.",
+            fr: "Le grand escalier, les barques de Khéops et les salles de Toutânkhamon, à dix minutes de l'hôtel.",
+            de: "Die große Treppe, die Cheops-Barken und die Tutanchamun-Säle, zehn Minuten vom Hotel.",
+            es: "La gran escalera, las barcas de Keops y las salas de Tutankamón, a diez minutos del hotel.",
+            it: "La grande scalinata, le barche di Cheope e le sale di Tutankhamon, a dieci minuti dall'hotel.",
+            ru: "Большая лестница, ладьи Хуфу и залы Тутанхамона, в десяти минутах от отеля.",
+            pt: "A grande escadaria, os barcos de Quéops e as salas de Tutankhamon, a dez minutos do hotel." } },
+  saqqara: {
+    title: { en: "Saqqara and Memphis", ar: "سقارة وممفيس", fr: "Saqqara et Memphis", de: "Sakkara und Memphis", es: "Saqqara y Menfis", it: "Saqqara e Menfi", ru: "Саккара и Мемфис", pt: "Saqqara e Mênfis" },
+    desc: { en: "The Step Pyramid of Djoser, the tomb of Mereruka and the open-air museum at Memphis.",
+            ar: "هرم زوسر المدرج، ومقبرة مرروكا، والمتحف المفتوح في ممفيس.",
+            fr: "La pyramide à degrés de Djéser, la tombe de Mererouka et le musée à ciel ouvert de Memphis.",
+            de: "Die Stufenpyramide des Djoser, das Grab des Mereruka und das Freilichtmuseum in Memphis.",
+            es: "La pirámide escalonada de Zoser, la tumba de Mereruka y el museo al aire libre de Menfis.",
+            it: "La piramide a gradoni di Djoser, la tomba di Mereruka e il museo all'aperto di Menfi.",
+            ru: "Ступенчатая пирамида Джосера, гробница Мерерука и музей под открытым небом в Мемфисе.",
+            pt: "A pirâmide de degraus de Djoser, o túmulo de Mereruka e o museu ao ar livre de Mênfis." } },
+  oldcairo: {
+    title: { en: "Old Cairo and Khan el-Khalili", ar: "القاهرة القديمة وخان الخليلي", fr: "Vieux Caire et Khan el-Khalili", de: "Alt-Kairo und Khan el-Khalili", es: "El Cairo antiguo y Khan el-Khalili", it: "Cairo vecchia e Khan el-Khalili", ru: "Старый Каир и Хан эль-Халили", pt: "Cairo antigo e Khan el-Khalili" },
+    desc: { en: "The Citadel, Al-Muizz Street, a lunch in the old city and the bazaar in the late afternoon.",
+            ar: "القلعة، وشارع المعز، وغدا في البلد القديمة، والبازار آخر النهار.",
+            fr: "La Citadelle, la rue Al-Muizz, un déjeuner dans la vieille ville et le bazar en fin d'après-midi.",
+            de: "Die Zitadelle, die Al-Muizz-Straße, Mittagessen in der Altstadt und der Basar am späten Nachmittag.",
+            es: "La Ciudadela, la calle Al-Muizz, comida en la ciudad vieja y el bazar al final de la tarde.",
+            it: "La Cittadella, via Al-Muizz, pranzo nella città vecchia e il bazar nel tardo pomeriggio.",
+            ru: "Цитадель, улица Аль-Муизз, обед в старом городе и базар ближе к вечеру.",
+            pt: "A Cidadela, a rua Al-Muizz, almoço na cidade velha e o bazar ao fim da tarde." } },
+  museum: {
+    title: { en: "Egyptian Museum, Tahrir", ar: "المتحف المصري بالتحرير", fr: "Musée égyptien du Tahrir", de: "Ägyptisches Museum, Tahrir", es: "Museo Egipcio de Tahrir", it: "Museo Egizio del Tahrir", ru: "Египетский музей на Тахрире", pt: "Museu Egípcio do Tahrir" },
+    desc: { en: "The 1902 museum on Tahrir Square, room by room, with a guide who reads the labels for you.",
+            ar: "متحف ١٩٠٢ في ميدان التحرير، غرفة غرفة، مع مرشد يقرالك اللوحات.",
+            fr: "Le musée de 1902 place Tahrir, salle par salle, avec un guide qui lit les cartels pour vous.",
+            de: "Das Museum von 1902 am Tahrir-Platz, Saal für Saal, mit einem Guide, der die Schilder für Sie liest.",
+            es: "El museo de 1902 en la plaza Tahrir, sala por sala, con un guía que lee los carteles por ti.",
+            it: "Il museo del 1902 a piazza Tahrir, sala per sala, con una guida che legge le didascalie per voi.",
+            ru: "Музей 1902 года на площади Тахрир, зал за залом, с гидом, который читает таблички за вас.",
+            pt: "O museu de 1902 na praça Tahrir, sala a sala, com um guia que lê as legendas por si." } },
+  alex: {
+    title: { en: "Alexandria for the day", ar: "الإسكندرية في يوم", fr: "Alexandrie en un jour", de: "Alexandria an einem Tag", es: "Alejandría en un día", it: "Alessandria in un giorno", ru: "Александрия за день", pt: "Alexandria num dia" },
+    desc: { en: "The library, the Qaitbay fort and a fish lunch on the corniche, back in Giza by the evening.",
+            ar: "المكتبة، وقلعة قايتباي، وغدا سمك على الكورنيش، والرجوع الجيزة بالليل.",
+            fr: "La bibliothèque, le fort de Qaitbay et un déjeuner de poisson sur la corniche, retour à Gizeh le soir.",
+            de: "Die Bibliothek, das Fort Qaitbay und Fisch zum Mittagessen an der Promenade, abends zurück in Gizeh.",
+            es: "La biblioteca, el fuerte de Qaitbay y una comida de pescado en la cornisa, de vuelta a Giza por la noche.",
+            it: "La biblioteca, il forte di Qaitbay e un pranzo di pesce sul lungomare, rientro a Giza la sera.",
+            ru: "Библиотека, форт Кайтбей и рыбный обед на набережной, вечером обратно в Гизу.",
+            pt: "A biblioteca, o forte de Qaitbay e um almoço de peixe na marginal, regresso a Gizé à noite." } },
+  fayoum: {
+    title: { en: "Fayoum and the lakes", ar: "الفيوم والبحيرات", fr: "Fayoum et les lacs", de: "Fayoum und die Seen", es: "Fayum y los lagos", it: "Fayoum e i laghi", ru: "Файюм и озёра", pt: "Faium e os lagos" },
+    desc: { en: "Wadi El Rayan, the waterfalls, the whale fossils at Wadi El Hitan and lunch by Lake Qarun.",
+            ar: "وادي الريان، والشلالات، وحفريات الحيتان في وادي الحيتان، وغدا على بحيرة قارون.",
+            fr: "Wadi El Rayan, les cascades, les fossiles de baleines de Wadi El Hitan et un déjeuner au lac Qarun.",
+            de: "Wadi El Rayan, die Wasserfälle, die Walfossilien von Wadi El Hitan und Mittagessen am Qarun-See.",
+            es: "Wadi El Rayan, las cascadas, los fósiles de ballenas de Wadi El Hitan y comida junto al lago Qarun.",
+            it: "Wadi El Rayan, le cascate, i fossili di balena di Wadi El Hitan e pranzo sul lago Qarun.",
+            ru: "Вади-эр-Раян, водопады, окаменелости китов в Вади-эль-Хитан и обед у озера Карун.",
+            pt: "Wadi El Rayan, as cascatas, os fósseis de baleias de Wadi El Hitan e almoço no lago Qarun." } },
+  luxor: {
+    title: { en: "Luxor: Karnak and the West Bank", ar: "الأقصر: الكرنك والبر الغربي", fr: "Louxor : Karnak et la rive ouest", de: "Luxor: Karnak und das Westufer", es: "Luxor: Karnak y la orilla oeste", it: "Luxor: Karnak e la riva ovest", ru: "Луксор: Карнак и западный берег", pt: "Luxor: Karnak e a margem oeste" },
+    desc: { en: "A morning flight south, the Valley of the Kings, Hatshepsut and Karnak, then a night in Luxor.",
+            ar: "طيران الصبح جنوب، وادي الملوك، وحتشبسوت، والكرنك، وبعدها ليلة في الأقصر.",
+            fr: "Vol matinal vers le sud, la Vallée des Rois, Hatchepsout et Karnak, puis une nuit à Louxor.",
+            de: "Morgenflug nach Süden, das Tal der Könige, Hatschepsut und Karnak, dann eine Nacht in Luxor.",
+            es: "Vuelo matinal al sur, el Valle de los Reyes, Hatshepsut y Karnak, y una noche en Luxor.",
+            it: "Volo mattutino a sud, la Valle dei Re, Hatshepsut e Karnak, poi una notte a Luxor.",
+            ru: "Утренний перелёт на юг, Долина царей, Хатшепсут и Карнак, затем ночь в Луксоре.",
+            pt: "Voo matinal para sul, o Vale dos Reis, Hatshepsut e Karnak, e uma noite em Luxor." } },
+  aswan: {
+    title: { en: "Aswan and Abu Simbel", ar: "أسوان وأبو سمبل", fr: "Assouan et Abou Simbel", de: "Assuan und Abu Simbel", es: "Asuán y Abu Simbel", it: "Assuan e Abu Simbel", ru: "Асуан и Абу-Симбел", pt: "Assuão e Abu Simbel" },
+    desc: { en: "Philae by boat, the High Dam and a Nubian village, with Abu Simbel at sunrise the next morning.",
+            ar: "فيلة بالمركب، والسد العالي، وقرية نوبية، وأبو سمبل عند الشروق تاني يوم.",
+            fr: "Philae en bateau, le Haut Barrage et un village nubien, avec Abou Simbel au lever du soleil le lendemain.",
+            de: "Philae mit dem Boot, der Assuan-Staudamm und ein nubisches Dorf, am nächsten Morgen Abu Simbel bei Sonnenaufgang.",
+            es: "File en barco, la Gran Presa y un pueblo nubio, con Abu Simbel al amanecer a la mañana siguiente.",
+            it: "File in barca, la Grande Diga e un villaggio nubiano, con Abu Simbel all'alba la mattina dopo.",
+            ru: "Филе на лодке, Высотная плотина и нубийская деревня, а утром Абу-Симбел на рассвете.",
+            pt: "Filae de barco, a Grande Barragem e uma aldeia núbia, com Abu Simbel ao amanhecer na manhã seguinte." } },
+  nile: {
+    title: { en: "Nile felucca at sunset", ar: "فلوكة على النيل عند المغرب", fr: "Felouque sur le Nil au coucher du soleil", de: "Felucca auf dem Nil bei Sonnenuntergang", es: "Faluca por el Nilo al atardecer", it: "Felucca sul Nilo al tramonto", ru: "Фелюка по Нилу на закате", pt: "Felucca no Nilo ao pôr do sol" },
+    desc: { en: "An hour and a half under sail, mint tea on board, and the light going down behind the dunes.",
+            ar: "ساعة ونص شراع، وشاي بالنعناع على المركب، والنور بينزل ورا الكثبان.",
+            fr: "Une heure et demie sous voile, thé à la menthe à bord et la lumière qui tombe derrière les dunes.",
+            de: "Anderthalb Stunden unter Segeln, Minztee an Bord und das Licht, das hinter den Dünen verschwindet.",
+            es: "Hora y media a vela, té con menta a bordo y la luz cayendo tras las dunas.",
+            it: "Un'ora e mezza a vela, tè alla menta a bordo e la luce che scende dietro le dune.",
+            ru: "Полтора часа под парусом, мятный чай на борту и свет, уходящий за дюны.",
+            pt: "Hora e meia à vela, chá de menta a bordo e a luz a descer atrás das dunas." } },
+  free: {
+    title: { en: "A free day at the hotel", ar: "يوم حر في الفندق", fr: "Journée libre à l'hôtel", de: "Ein freier Tag im Hotel", es: "Un día libre en el hotel", it: "Un giorno libero in hotel", ru: "Свободный день в отеле", pt: "Um dia livre no hotel" },
+    desc: { en: "Nothing booked: the rooftop, a long breakfast, or a slow walk to the plateau at sunset.",
+            ar: "مفيش حاجة محجوزة: السطح، وفطار طويل، أو مشية على الهضبة عند المغرب.",
+            fr: "Rien de prévu : la terrasse, un long petit-déjeuner, ou une marche lente vers le plateau au coucher du soleil.",
+            de: "Nichts gebucht: die Dachterrasse, ein langes Frühstück oder ein langsamer Spaziergang zum Plateau bei Sonnenuntergang.",
+            es: "Nada reservado: la azotea, un desayuno largo o un paseo lento hasta la meseta al atardecer.",
+            it: "Niente in programma: la terrazza, una colazione lunga o una passeggiata lenta fino all'altopiano al tramonto.",
+            ru: "Ничего не забронировано: терраса, долгий завтрак или неспешная прогулка к плато на закате.",
+            pt: "Nada marcado: o terraço, um pequeno-almoço demorado ou um passeio lento até ao planalto ao pôr do sol." } },
+  departure: {
+    title: { en: "Check-out and the airport", ar: "الخروج والمطار", fr: "Départ et aéroport", de: "Check-out und Flughafen", es: "Salida y aeropuerto", it: "Check-out e aeroporto", ru: "Выезд и аэропорт", pt: "Check-out e aeroporto" },
+    desc: { en: "Breakfast on the roof, check-out at noon, and a private car to the airport when your flight needs it.",
+            ar: "فطار على السطح، وخروج الساعة ١٢، وعربية خاصة للمطار على ميعاد طيارتك.",
+            fr: "Petit-déjeuner sur la terrasse, départ à midi et voiture privée vers l'aéroport selon votre vol.",
+            de: "Frühstück auf dem Dach, Check-out um zwölf und Privatwagen zum Flughafen, wann Ihr Flug es braucht.",
+            es: "Desayuno en la azotea, salida a mediodía y coche privado al aeropuerto según tu vuelo.",
+            it: "Colazione sul tetto, check-out a mezzogiorno e auto privata per l'aeroporto secondo il volo.",
+            ru: "Завтрак на крыше, выезд в полдень и автомобиль в аэропорт под ваш рейс.",
+            pt: "Pequeno-almoço no terraço, check-out ao meio-dia e carro privado para o aeroporto conforme o voo." } }
+};
+
+DATA.pkgVariants = {
+  classic: {
+    name: { en: "Classic Cairo & Giza", ar: "القاهرة والجيزة الكلاسيكية", fr: "Le Caire et Gizeh, classique", de: "Kairo & Gizeh, klassisch", es: "El Cairo y Giza clásicos", it: "Il Cairo e Giza classici", ru: "Классика: Каир и Гиза", pt: "Cairo e Gizé clássicos" },
+    desc: { en: "Pyramids, both museums, Saqqara, the old city, Alexandria and Fayoum, all from the same room.",
+            ar: "الأهرامات والمتحفين وسقارة والبلد القديمة والإسكندرية والفيوم، كله من نفس الأوضة.",
+            fr: "Pyramides, les deux musées, Saqqara, la vieille ville, Alexandrie et Fayoum, depuis la même chambre.",
+            de: "Pyramiden, beide Museen, Sakkara, Altstadt, Alexandria und Fayoum, alles vom selben Zimmer aus.",
+            es: "Pirámides, los dos museos, Saqqara, la ciudad vieja, Alejandría y Fayum, desde la misma habitación.",
+            it: "Piramidi, entrambi i musei, Saqqara, la città vecchia, Alessandria e Fayoum, dalla stessa camera.",
+            ru: "Пирамиды, оба музея, Саккара, старый город, Александрия и Файюм — из одного номера.",
+            pt: "Pirâmides, os dois museus, Saqqara, a cidade velha, Alexandria e Faium, a partir do mesmo quarto." },
+    cycle: ["giza", "gem", "saqqara", "oldcairo", "museum", "alex", "fayoum", "free"],
+    tours: ["giza", "gem", "saqqara", "oldcairo", "museum", "alex", "fayoum"]
+  },
+  nile: {
+    name: { en: "Cairo & the Nile", ar: "القاهرة والنيل", fr: "Le Caire et le Nil", de: "Kairo & der Nil", es: "El Cairo y el Nilo", it: "Il Cairo e il Nilo", ru: "Каир и Нил", pt: "Cairo e o Nilo" },
+    desc: { en: "The plateau and the museum first, then a flight south for Luxor, Aswan and a felucca on the river.",
+            ar: "الهضبة والمتحف الأول، وبعدها طيران جنوب للأقصر وأسوان وفلوكة على النيل.",
+            fr: "Le plateau et le musée d'abord, puis un vol vers le sud pour Louxor, Assouan et une felouque sur le fleuve.",
+            de: "Erst Plateau und Museum, dann ein Flug nach Süden nach Luxor, Assuan und eine Feluke auf dem Fluss.",
+            es: "Primero la meseta y el museo, luego un vuelo al sur para Luxor, Asuán y una faluca en el río.",
+            it: "Prima l'altopiano e il museo, poi un volo a sud per Luxor, Assuan e una felucca sul fiume.",
+            ru: "Сначала плато и музей, затем перелёт на юг: Луксор, Асуан и фелюка по реке.",
+            pt: "Primeiro o planalto e o museu, depois um voo para sul: Luxor, Assuão e uma felucca no rio." },
+    cycle: ["giza", "gem", "luxor", "luxor", "aswan", "nile", "free", "oldcairo"],
+    tours: ["giza", "gem", "luxor", "aswan"]
+  }
+};
+
+(function () {
+  var IMG = { classic: ["tour-pyramids", "tour-sphinx", "d-cairo-museum", "d-cairo-oldcairo", "tour-khan", "d-alex-qaitbay", "d-fayoum-rayan"],
+              nile: ["tour-pyramids", "d-cairo-museum", "d-luxor-valley", "tour-karnak", "d-aswan-philae", "d-aswan-abusimbel", "d-aswan-felucca"] };
+  DATA.packages = [];
+  for (var d = 2; d <= 13; d++) {
+    Object.keys(DATA.pkgVariants).forEach(function (v, vi) {
+      var V = DATA.pkgVariants[v];
+      var plan = ["arrival"];
+      var middle = d - 2;
+      for (var i = 0; i < middle; i++) plan.push(V.cycle[i % V.cycle.length]);
+      plan.push("departure");
+      var tours = V.tours.filter(function (id) { return DATA.tours.some(function (t) { return t.id === id; }); });
+      var tourSum = 0;
+      tours.forEach(function (id) { tourSum += (DATA.tours.filter(function (t) { return t.id === id; })[0] || {}).price || 0; });
+      var price = Math.round((d - 1) * 45 + tourSum * 0.85);
+      DATA.packages.push({
+        id: "p" + d + "-" + v, days: d, nights: d - 1, variant: v,
+        price: price, img: IMG[v][(d + vi) % IMG[v].length],
+        plan: plan, tours: tours,
+        transfers: ["airport_pickup", "airport_drop", "private_car"],
+        hotels: "giza"
+      });
+    });
+  }
+})();
+
 /* WITHAQ demo — core: state, i18n helpers, router, chrome, home, rooms, room */
 var S = {
   lang: "en", route: "home", params: {},
@@ -4623,13 +4828,13 @@ function parseHash() {
 }
 function backHome() {
   if (S.route === "home") return "";
-  return '<div class="wrap backhome"><a href="#/home" data-go="home">← ' + t("nav_home") + "</a></div>";
+  return '<a href="#/home" data-go="home">← ' + t("nav_home") + "</a>";
 }
 function render() {
   var v = VIEWS[S.route] || VIEWS.home;
   var body = v(S.params.id);
   if (body.indexOf('class="demobar"') < 0) body = demoBanner() + body;
-  var html = header() + "<main>" + backHome() + body + "</main>" + footer() + tabbar() + (typeof deskbar === "function" ? deskbar() : "");
+  var html = header() + "<main>" + body + "</main>" + footer() + tabbar() + (typeof deskbar === "function" ? deskbar() : "");
   if (S.waNote) html += '<div class="wa-note" data-act="closeWa"><b>' + t("wa_demo") + '</b><span>' + t("close") + "</span></div>";
   document.getElementById("app").innerHTML = html;
   var _oldTab = document.querySelector("body > .tabbar"); if (_oldTab) _oldTab.remove();
@@ -4642,9 +4847,13 @@ function render() {
   if (S.lightbox > -1) document.body.insertAdjacentHTML("beforeend", lightboxHTML());
   var op = (location.search.match(/[?&]open=([a-z]+)/) || [])[1];
   if (op) { var dd = document.querySelector(op === "pkg" ? ".navdrop-pkg" : ".navdrop-tours"); if (dd) dd.classList.add("open"); }
-  inlineImages();
+  var mm = document.querySelector("main");
+  if (mm && S.route !== "home" && !mm.querySelector(".crumb")) {
+    mm.insertAdjacentHTML("afterbegin", '<div class="wrap phead-crumb"><div class="crumb">' + backHome() + "</div></div>");
+  }
   var sp = document.getElementById("splash");
-  if (sp) { sp.classList.add("gone"); setTimeout(function () { if (sp.parentNode) sp.remove(); }, 300); }
+  if (sp) { sp.classList.add("gone"); sp.style.display = "none"; setTimeout(function () { if (sp.parentNode) sp.remove(); }, 300); }
+  try { inlineImages(); } catch (err) { if (window.console && console.warn) console.warn("img opt", err); }
   window.scrollTo(0, 0);
 }
 function go(route) {
